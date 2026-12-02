@@ -137,7 +137,14 @@ const tradePages = (() => {
       return Object.hasOwn(similar, id) ? json(similar[id]) : missing();
     }
     if (route.startsWith("ai/")) {
-      return json({error: "تتطلب هذه الميزة نسخة Flask المتصلة بخدمة الذكاء الاصطناعي."}, 503);
+      const {aiBackend} = await load("config");
+      if (!aiBackend) return json({error: "خدمة الذكاء الاصطناعي غير مفعّلة حاليًا."}, 503);
+      return window.fetch(new URL(url.pathname, aiBackend), {
+        ...options,
+        credentials: "omit",
+        redirect: "error",
+        signal: AbortSignal.timeout(30000),
+      });
     }
     const routes = await load("routes");
     if (route === "saudi-watch") {

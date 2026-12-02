@@ -718,7 +718,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 كيف أساعدك؟</div>
     </div>
     <div class="chat-inp">
-      <textarea class="chat-input" id="cinp" rows="2" placeholder="اسأل عن قضية WTO، اتفاقية، تأثير على المملكة..." onkeydown="chatKey(event)"></textarea>
+      <textarea class="chat-input" id="cinp" rows="2" maxlength="1000" placeholder="اسأل عن قضية WTO، اتفاقية، تأثير على المملكة..." onkeydown="chatKey(event)"></textarea>
       <button class="btn btn-primary" onclick="sendChat()">إرسال</button>
     </div>
   </div>
@@ -1278,7 +1278,7 @@ async function aiPost(url,body,panelId){
     const d=await r.json();
     const txt=d.analysis||d.comparison||d.memo||d.risk_analysis||d.error||'—';
     p.textContent=txt;
-  }catch(e){p.textContent='⚠️ '+e.message+'\nتحقق من ANTHROPIC_API_KEY في Render → Environment Variables';}
+  }catch(e){p.textContent='تعذّر الاتصال بخدمة الذكاء الاصطناعي. حاول لاحقًا.';}
 }
 
 function genAI(lang=chatLang){if(!cur)return;aiPost('/api/ai/analyze',{ds_number:cur.ds_number,language:lang},'ai-panel-main');}
@@ -1491,17 +1491,22 @@ function setLang(l){chatLang=l;document.getElementById('l-ar').style.borderColor
 function preset(t){document.getElementById('cinp').value=t;showSec('chat');sendChat();}
 function chatKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();}}
 
+let chatPending=false;
 async function sendChat(){
   const inp=document.getElementById('cinp');
-  const txt=inp.value.trim();if(!txt)return;
-  inp.value='';addMsg('u',txt);chatH.push({role:'user',content:txt});
+  const txt=inp.value.trim();
+  if(!txt||chatPending)return;
+  chatPending=true;
+  inp.value='';addMsg('u',txt);
   const lid=addMsg('a','<div class="ai-loading"><div class="spin"></div> يُحلل...</div>',true);
   try{
-    const r=await fetch('/api/ai/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:chatH,language:chatLang})});
+    const user={role:'user',content:txt};
+    const r=await fetch('/api/ai/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[...chatH.slice(-8),user],language:chatLang})});
     const d=await r.json();
-    const reply=d.response||d.error||'حدث خطأ';
-    updateMsg(lid,reply);chatH.push({role:'assistant',content:reply});
-  }catch(e){updateMsg(lid,'⚠️ تحقق من ANTHROPIC_API_KEY في Render → Environment Variables');}
+    updateMsg(lid,d.response||d.error||'حدث خطأ');
+    if(r.ok&&d.response)chatH=[...chatH.slice(-6),user,{role:'assistant',content:d.response.slice(0,1600)}];
+  }catch(e){updateMsg(lid,'تعذّر الاتصال بخدمة الذكاء الاصطناعي. حاول لاحقًا.');}
+  finally{chatPending=false;}
 }
 
 let msgId=0;

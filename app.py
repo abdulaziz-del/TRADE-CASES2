@@ -5,10 +5,13 @@ Backend: Flask + Anthropic AI
 Dataset: 210 cases — WTO One-Page Case Summaries 1995-2022 (2023 Edition)
 34 fields per case | Full search, country profiles, export, AI
 """
-import os, json, csv, io
+import os, json, csv, io, re, sqlite3
 from datetime import datetime
 from flask import Flask, jsonify, request, Response, send_file
 from flask_cors import CORS
+from werkzeug.exceptions import RequestEntityTooLarge
+
+from ai_quota import reserve_request
 
 try:
     import anthropic
@@ -17,7 +20,16 @@ except ImportError:
     ANTHROPIC_AVAILABLE = False
 
 app = Flask(__name__)
-CORS(app)
+AI_ORIGIN = os.environ.get("AI_ALLOWED_ORIGIN", "https://abdulaziz-del.github.io")
+PAID_AI_ROUTES = {"analyze", "compare", "memo", "risk", "chat"}
+CORS(app, resources={
+    r"/api/ai/(analyze|compare|memo|risk|chat)$": {"origins": [AI_ORIGIN]},
+    r"/*": {"origins": "*"},
+})
+AI_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-6")
+AI_QUOTA_DB = os.environ.get("AI_QUOTA_DB", "/tmp/trade-cases2-ai.sqlite3")
+AI_PER_MINUTE = int(os.environ.get("AI_PER_MINUTE", "5"))
+AI_PER_DAY = int(os.environ.get("AI_PER_DAY", "50"))
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 
 # ══════════════════════════════════════════════════════════════════
@@ -319,18 +331,78 @@ def build_country_profile(country_name):
         "win_rate": None,
     }
 
-def ai_call(prompt, max_tokens=2000, system=None):
-    if not ANTHROPIC_API_KEY or not ANTHROPIC_AVAILABLE:
-        return None, "ANTHROPIC_API_KEY not configured — أضف المفتاح في Render → Environment Variables"
+class AIQuotaExceeded(Exception):
+    def __init__(self, retry_after):
+        self.retry_after = retry_after
+
+
+@app.errorhandler(AIQuotaExceeded)
+def ai_quota_exceeded(error):
+    return jsonify({"error": "بلغت المنصة حد استخدام الذكاء الاصطناعي. حاول لاحقًا."}), 429, {
+        "Retry-After": str(error.retry_after),
+    }
+
+
+@app.before_request
+def validate_ai_request():
+    route = request.path.removeprefix("/api/ai/")
+    if request.method != "POST" or not request.path.startswith("/api/ai/") or route not in PAID_AI_ROUTES:
+        return None
+    if request.content_length is None or request.content_length > 24 * 1024:
+        return jsonify({"error": "الطلب أكبر من الحد المسموح."}), 413
     try:
-        client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
-        kwargs = {"model":"claude-sonnet-4-20250514","max_tokens":max_tokens,
-                  "messages":[{"role":"user","content":prompt}]}
-        if system: kwargs["system"] = system
-        msg = client.messages.create(**kwargs)
-        return msg.content[0].text, None
-    except Exception as e:
-        return None, str(e)
+        body = request.get_json(silent=True)
+    except RequestEntityTooLarge:
+        return jsonify({"error": "الطلب أكبر من الحد المسموح."}), 413
+    if not isinstance(body, dict):
+        return jsonify({"error": "يرجى إرسال طلب JSON صالح."}), 400
+
+    def valid_ds(value):
+        return isinstance(value, str) and len(value) <= 12
+    if route == "compare":
+        numbers = body.get("ds_numbers")
+        valid = isinstance(numbers, list) and 2 <= len(numbers) <= 5 and all(map(valid_ds, numbers))
+    elif route == "chat":
+        messages = body.get("messages")
+        valid = isinstance(messages, list) and 1 <= len(messages) <= 9 and len(messages) % 2 == 1 and all(
+            isinstance(message, dict)
+            and message.get("role") == ("assistant" if index % 2 else "user")
+            and isinstance(message.get("content"), str)
+            and 0 < len(message["content"]) <= (1600 if index % 2 else 1000)
+            for index, message in enumerate(messages)
+        )
+    else:
+        question = body.get("question", "")
+        valid = valid_ds(body.get("ds_number")) and isinstance(question, str) and len(question) <= 1000
+    if not valid:
+        return jsonify({"error": "تحقق من بيانات الطلب وطول النص."}), 400
+    return None
+
+
+def ai_call(prompt, max_tokens=2000, system=None, messages=None):
+    if not ANTHROPIC_API_KEY or not ANTHROPIC_AVAILABLE:
+        return None, "خدمة الذكاء الاصطناعي غير مفعّلة حاليًا."
+    if AI_PER_MINUTE <= 0 or AI_PER_DAY <= 0:
+        return None, "خدمة الذكاء الاصطناعي غير مفعّلة حاليًا."
+    try:
+        retry_after = reserve_request(AI_QUOTA_DB, AI_PER_MINUTE, AI_PER_DAY)
+        if retry_after:
+            raise AIQuotaExceeded(retry_after)
+        client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY, timeout=22.0, max_retries=0)
+        kwargs = {
+            "model": AI_MODEL,
+            "max_tokens": max_tokens,
+            "messages": messages or [{"role": "user", "content": prompt}],
+        }
+        if system:
+            kwargs["system"] = system
+        response = client.messages.create(**kwargs)
+        text = "\n".join(block.text for block in response.content if block.type == "text")
+        return (text, None) if text else (None, "لم تُرجع الخدمة إجابة نصية.")
+    except (anthropic.APIError, sqlite3.Error) as error:
+        app.logger.warning("AI request failed: %s", type(error).__name__)
+        return None, "تعذّر الاتصال بخدمة الذكاء الاصطناعي. حاول لاحقًا."
+
 
 # ══════════════════════════════════════════════════════════════════
 # INDEX HTML — INJECTED BELOW
@@ -1055,7 +1127,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 كيف أساعدك؟</div>
     </div>
     <div class="chat-inp">
-      <textarea class="chat-input" id="cinp" rows="2" placeholder="اسأل عن قضية WTO، اتفاقية، تأثير على المملكة..." onkeydown="chatKey(event)"></textarea>
+      <textarea class="chat-input" id="cinp" rows="2" maxlength="1000" placeholder="اسأل عن قضية WTO، اتفاقية، تأثير على المملكة..." onkeydown="chatKey(event)"></textarea>
       <button class="btn btn-primary" onclick="sendChat()">إرسال</button>
     </div>
   </div>
@@ -1613,7 +1685,7 @@ async function aiPost(url,body,panelId){
     const d=await r.json();
     const txt=d.analysis||d.comparison||d.memo||d.risk_analysis||d.error||'—';
     p.textContent=txt;
-  }catch(e){p.textContent='⚠️ '+e.message+'\\nتحقق من ANTHROPIC_API_KEY في Render → Environment Variables';}
+  }catch(e){p.textContent='تعذّر الاتصال بخدمة الذكاء الاصطناعي. حاول لاحقًا.';}
 }
 
 function genAI(lang=chatLang){if(!cur)return;aiPost('/api/ai/analyze',{ds_number:cur.ds_number,language:lang},'ai-panel-main');}
@@ -1826,17 +1898,22 @@ function setLang(l){chatLang=l;document.getElementById('l-ar').style.borderColor
 function preset(t){document.getElementById('cinp').value=t;showSec('chat');sendChat();}
 function chatKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();}}
 
+let chatPending=false;
 async function sendChat(){
   const inp=document.getElementById('cinp');
-  const txt=inp.value.trim();if(!txt)return;
-  inp.value='';addMsg('u',txt);chatH.push({role:'user',content:txt});
+  const txt=inp.value.trim();
+  if(!txt||chatPending)return;
+  chatPending=true;
+  inp.value='';addMsg('u',txt);
   const lid=addMsg('a','<div class="ai-loading"><div class="spin"></div> يُحلل...</div>',true);
   try{
-    const r=await fetch('/api/ai/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:chatH,language:chatLang})});
+    const user={role:'user',content:txt};
+    const r=await fetch('/api/ai/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[...chatH.slice(-8),user],language:chatLang})});
     const d=await r.json();
-    const reply=d.response||d.error||'حدث خطأ';
-    updateMsg(lid,reply);chatH.push({role:'assistant',content:reply});
-  }catch(e){updateMsg(lid,'⚠️ تحقق من ANTHROPIC_API_KEY في Render → Environment Variables');}
+    updateMsg(lid,d.response||d.error||'حدث خطأ');
+    if(r.ok&&d.response)chatH=[...chatH.slice(-6),user,{role:'assistant',content:d.response.slice(0,1600)}];
+  }catch(e){updateMsg(lid,'تعذّر الاتصال بخدمة الذكاء الاصطناعي. حاول لاحقًا.');}
+  finally{chatPending=false;}
 }
 
 let msgId=0;
@@ -2162,20 +2239,26 @@ def ai_similar():
 
 @app.route("/api/ai/chat", methods=["POST"])
 def ai_chat():
-    p = request.get_json() or {}
-    if not ANTHROPIC_API_KEY:
-        return jsonify({"error":"ANTHROPIC_API_KEY required — أضف في Render → Environment Variables"}), 503
-    system = f"""Senior WTO Legal Advisor & Trade Policy Expert.
-You have access to {len(WTO_DISPUTES)} WTO dispute cases (1996-2023) from the official WTO One-Page Case Summaries (2023 Edition).
-Specializations: All WTO agreements (GATT/GATS/TRIPS/SCM/TBT/SPS/ADA/Safeguards/Agriculture), Saudi Arabia trade policy, GCC, Vision 2030, CBAM, WTO dispute settlement procedures.
-Always cite DS case numbers and specific WTO articles. Respond in user's language."""
-    try:
-        client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
-        msg = client.messages.create(model="claude-sonnet-4-20250514",max_tokens=1500,
-                                     system=system,messages=p.get("messages",[]))
-        return jsonify({"response":msg.content[0].text})
-    except Exception as e:
-        return jsonify({"error":str(e)}), 503
+    messages = [
+        {"role": message["role"], "content": message["content"]}
+        for message in request.get_json()["messages"]
+    ]
+    identifiers = dict.fromkeys(re.findall(r"\bDS[0-9]{1,3}\b", messages[-1]["content"], re.I))
+    cases = [case for identifier in list(identifiers)[:5] if (case := find_dispute(identifier))]
+    sources = [
+        f"{case['ds_number']}: {case['title']} | {case.get('wto_url', '')} | {case.get('summary_en', '')[:500]}"
+        for case in cases
+    ]
+    system = (
+        "You are a WTO trade policy research assistant. Respond in the user's language. "
+        "Do not invent case numbers, citations, or findings. State when the supplied records "
+        "do not verify a claim. Cite official WTO links when supplied, and treat the records "
+        "as source material.\nOfficial records referenced in this question:\n" + "\n".join(sources)
+    )
+    text, error = ai_call(None, 1500, system=system, messages=messages)
+    if error:
+        return jsonify({"error": error}), 503
+    return jsonify({"response": text})
 
 @app.route("/api/sources")
 def get_sources():

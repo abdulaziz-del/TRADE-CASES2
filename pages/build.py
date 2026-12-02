@@ -6,6 +6,7 @@ import os
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -38,6 +39,14 @@ def build(output):
         html = html.replace("window.open('/api/export/", "tradePages.download('/api/export/")
         (output / "index.html").write_text(html, encoding="utf-8")
         shutil.copyfile(ROOT / "pages" / "pages.js", output / "pages.js")
+        config = json.loads((ROOT / "pages" / "config.json").read_text(encoding="utf-8"))
+        backend = config["aiBackend"]
+        if backend is not None:
+            url = urlsplit(backend)
+            if (url.scheme != "https" or not url.hostname or url.username or url.password
+                    or url.path not in ("", "/") or url.query or url.fragment):
+                raise ValueError("aiBackend must be an HTTPS origin without credentials")
+        write("config.json", {"aiBackend": backend})
 
         routes = {name: get(name) for name in (
             "parties", "agreements", "sectors", "measure-types", "stats", "saudi-watch", "sources"

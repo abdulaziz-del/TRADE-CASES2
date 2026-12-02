@@ -72,7 +72,11 @@ def build(output):
             if result.status_code != 200:
                 raise RuntimeError(f"Failed to build related cases for {ds}")
             similar[ds] = result.get_json()
+        for result in similar.values():
+            for match in result["similar"]:
+                match["shared_agreements"].sort()
         write("similar.json", similar)
+        (output / ".nojekyll").touch()
         print(f"Built GitHub Pages site with {len(cases)} official WTO disputes")
 
 

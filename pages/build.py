@@ -1,0 +1,80 @@
+"""Build the GitHub Pages site from the Flask template and official WTO data."""
+import csv
+import io
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+
+def build(output):
+    os.environ["WTO_AUTO_FETCH"] = "0"
+    os.environ.setdefault("WTO_OFFICIAL_DATA", str(ROOT / "data/wto_disputes_official.json"))
+    from app import app
+
+    output.mkdir(parents=True, exist_ok=True)
+
+    def write(name, payload):
+        (output / name).write_text(
+            json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        )
+
+    with app.test_client() as client:
+        def get(path):
+            response = client.get("/api/" + path)
+            if not response.is_json or response.status_code != 200:
+                raise RuntimeError(f"Failed to build {path}: HTTP {response.status_code}")
+            return response.get_json()
+
+        html = client.get("/").get_data(as_text=True)
+        marker = "<script>\n"
+        if html.count(marker) != 1:
+            raise RuntimeError("Expected one main script in the Flask page")
+        html = html.replace(marker, '<script src="./pages.js"></script>\n<script>\nconst fetch = tradePages.request;\n')
+        html = html.replace("window.open('/api/export/", "tradePages.download('/api/export/")
+        (output / "index.html").write_text(html, encoding="utf-8")
+        shutil.copyfile(ROOT / "pages" / "pages.js", output / "pages.js")
+
+        routes = {name: get(name) for name in (
+            "parties", "agreements", "sectors", "measure-types", "stats", "saudi-watch", "sources"
+        )}
+        health = get("health")
+        cases = get("disputes?sort_by=ds&per_page=10000")["disputes"]
+        if not health["official_data_loaded"] or len(cases) != health["total_disputes"]:
+            raise RuntimeError("The official WTO dataset did not load completely")
+        countries = sorted(set(routes["parties"]["all"]) | {"Korea"})
+        profiles = {}
+        for country in countries:
+            profile = get("country/" + country)
+            for role in ("as_complainant", "as_respondent", "as_third_party"):
+                profile[role]["cases"] = [case["ds_number"] for case in profile[role]["cases"]]
+            profiles[country] = profile
+        routes["saudi-watch"]["disputes"] = [
+            case["ds_number"] for case in routes["saudi-watch"]["disputes"]
+        ]
+
+        export = client.get("/api/export/csv?sort_by=ds&per_page=10000")
+        if export.status_code != 200:
+            raise RuntimeError("Failed to build CSV export")
+        header, *rows = csv.reader(io.StringIO(export.get_data(as_text=True)))
+        write("disputes.json", cases)
+        write("routes.json", routes)
+        write("countries.json", profiles)
+        write("csv.json", {"header": header, "rows": {row[0]: row for row in rows}})
+        similar = {}
+        for case in cases:
+            ds = case["ds_number"]
+            result = client.post("/api/ai/similar", json={"ds_number": ds})
+            if result.status_code != 200:
+                raise RuntimeError(f"Failed to build related cases for {ds}")
+            similar[ds] = result.get_json()
+        write("similar.json", similar)
+        print(f"Built GitHub Pages site with {len(cases)} official WTO disputes")
+
+
+if __name__ == "__main__":
+    build(Path(sys.argv[1]))

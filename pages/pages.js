@@ -1,12 +1,21 @@
 /* Serve the existing interface from generated data on a static host. */
 const tradePages = (() => {
-  const base = new URL(".", document.currentScript.src);
+  const scriptUrl = new URL(document.currentScript.src);
+  const base = new URL(".", scriptUrl);
+  const version = scriptUrl.searchParams.get("v");
   const files = new Map();
   const load = (name) => {
     if (!files.has(name)) {
-      files.set(name, window.fetch(new URL(name + ".json", base)).then((response) => {
+      const url = new URL(name + ".json", base);
+      if (version) url.searchParams.set("v", version);
+      files.set(name, window.fetch(url, {cache: "no-cache"}).then((response) => {
         if (!response.ok) throw new Error("HTTP " + response.status);
         return response.json();
+      }).then((data) => {
+        if (name === "routes" && (!Array.isArray(data?.parties?.members) || !data.parties.members.length)) {
+          throw new Error("Missing WTO member registry");
+        }
+        return data;
       }).catch((error) => {
         files.delete(name);
         throw error;

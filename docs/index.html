@@ -856,7 +856,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 
 <div class="toast" id="toast"></div>
 
-<script src="./pages.js"></script>
+<script src="./pages.js?v=00c8faef7f3e28e6"></script>
 <script>
 const fetch = tradePages.request;
 // ══════════════════════════════════════════════════════════
@@ -902,8 +902,8 @@ function toggleAdvanced(){
 function getParams(){
   return {
     q: g('sq'),
-    agreement: getMsValues('ms-agreement').join(','),
-    sector: getMsValues('ms-sector').join(','),
+    agreements: getMsValues('ms-agreement').join(','),
+    sectors: getMsValues('ms-sector').join(','),
     complainant_id: getMsValues('ms-complainant'),
     respondent_id: getMsValues('ms-respondent'),
     third_party_id: getMsValues('ms-third-party'),
@@ -1147,28 +1147,38 @@ document.addEventListener('click',e=>{
 // LOAD FILTERS FROM API
 // ══════════════════════════════════════════════════════════
 async function loadFilters(){
-  try{
-    const [partyR,agR,secR,mtR]=await Promise.all([
-      fetch('/api/parties'),fetch('/api/agreements'),fetch('/api/sectors'),fetch('/api/measure-types')
-    ]);
-    const parties=await partyR.json();
-    const ags=await agR.json();
-    const sectors=await secR.json();
-    const mts=await mtR.json();
-
-    const members=[...parties.members,{
-      id:'EU-EC',english_name:'European Union and European Communities (combined)',
-      arabic_name:'الاتحاد الأوروبي والجماعات الأوروبية (بحث مشترك)',
-    }];
-    for(const id of ['ms-complainant','ms-respondent','ms-third-party','ms-participant'])initMs(id,members);
-    initMs('ms-agreement', Object.keys(ags));
-    initMs('ms-sector', sectors);
-
-    document.getElementById('filter-info-txt').textContent=
-      `${parties.dispute_count} قضية رسمية • ${parties.members.filter(m=>m.kind==='member').length} عضو في منظمة التجارة العالمية`;
-    document.getElementById('total-badge').textContent=`${parties.dispute_count} قضية`;
-    buildCountryList(members);
-  }catch(e){console.error('loadFilters',e);}
+  const status=document.getElementById('filter-info-txt');
+  status.textContent='جارٍ تحميل خيارات البحث…';
+  const sources=[
+    ['parties',data=>{
+      if(!Array.isArray(data.members)||!data.members.length)throw new Error('Missing WTO member registry');
+      const members=[...data.members,{
+        id:'EU-EC',english_name:'European Union and European Communities (combined)',
+        arabic_name:'الاتحاد الأوروبي والجماعات الأوروبية (بحث مشترك)',
+      }];
+      for(const id of ['ms-complainant','ms-respondent','ms-third-party','ms-participant'])initMs(id,members);
+      document.getElementById('total-badge').textContent=`${data.dispute_count} قضية`;
+      buildCountryList(members);
+      return `${data.dispute_count} قضية رسمية • ${data.members.filter(m=>m.kind==='member').length} عضو في منظمة التجارة العالمية`;
+    }],
+    ['agreements',data=>initMs('ms-agreement',Object.keys(data))],
+    ['sectors',data=>initMs('ms-sector',data)],
+  ];
+  const results=await Promise.allSettled(sources.map(async ([route,render])=>{
+    const response=await fetch('/api/'+route);
+    if(!response.ok)throw new Error(route+': HTTP '+response.status);
+    return render(await response.json());
+  }));
+  if(results.every(result=>result.status==='fulfilled')){
+    status.textContent=results[0].value;
+  }else{
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='btn btn-ghost btn-sm';
+    button.textContent='إعادة تحميل الخيارات';
+    button.onclick=async()=>{await loadFilters();runSearch();};
+    status.replaceChildren('تعذّر تحميل بعض خيارات البحث. ',button);
+  }
 }
 
 // ══════════════════════════════════════════════════════════

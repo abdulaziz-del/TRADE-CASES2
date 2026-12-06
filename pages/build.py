@@ -1,5 +1,6 @@
 """Build the GitHub Pages site from the Flask template and official WTO data."""
 import csv
+from hashlib import sha256
 import io
 import json
 import os
@@ -18,11 +19,12 @@ def build(output):
     from app import app
 
     output.mkdir(parents=True, exist_ok=True)
+    digest = sha256()
 
     def write(name, payload):
-        (output / name).write_text(
-            json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-        )
+        content = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        digest.update(content)
+        (output / name).write_bytes(content)
 
     with app.test_client() as client:
         def get(path):
@@ -37,7 +39,6 @@ def build(output):
             raise RuntimeError("Expected one main script in the Flask page")
         html = html.replace(marker, '<script src="./pages.js"></script>\n<script>\nconst fetch = tradePages.request;\n')
         html = html.replace("window.open('/api/export/", "tradePages.download('/api/export/")
-        (output / "index.html").write_text(html, encoding="utf-8")
         shutil.copyfile(ROOT / "pages" / "pages.js", output / "pages.js")
         config = json.loads((ROOT / "pages" / "config.json").read_text(encoding="utf-8"))
         backend = config["aiBackend"]
@@ -85,6 +86,10 @@ def build(output):
             for match in result["similar"]:
                 match["shared_agreements"].sort()
         write("similar.json", similar)
+        digest.update((output / "pages.js").read_bytes())
+        version = digest.hexdigest()[:16]
+        html = html.replace('src="./pages.js"', f'src="./pages.js?v={version}"', 1)
+        (output / "index.html").write_text(html, encoding="utf-8")
         (output / ".nojekyll").touch()
         print(f"Built GitHub Pages site with {len(cases)} official WTO disputes")
 

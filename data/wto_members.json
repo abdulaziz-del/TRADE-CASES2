@@ -1,0 +1,1928 @@
+[
+  {
+    "id": "AFG",
+    "wto_code": "AFG",
+    "source_name": "Afghanistan",
+    "english_name": "Afghanistan",
+    "arabic_name": "أفغانستان",
+    "iso_code": "AF",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "AGO",
+    "wto_code": "AGO",
+    "source_name": "Angola",
+    "english_name": "Angola",
+    "arabic_name": "أنغولا",
+    "iso_code": "AO",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "ALB",
+    "wto_code": "ALB",
+    "source_name": "Albania",
+    "english_name": "Albania",
+    "arabic_name": "ألبانيا",
+    "iso_code": "AL",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "ARE",
+    "wto_code": "ARE",
+    "source_name": "United Arab Emirates",
+    "english_name": "United Arab Emirates",
+    "arabic_name": "الإمارات العربيّة المتحدّة",
+    "iso_code": "AE",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "ARG",
+    "wto_code": "ARG",
+    "source_name": "Argentina",
+    "english_name": "Argentina",
+    "arabic_name": "الأرجنتين",
+    "iso_code": "AR",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "ARM",
+    "wto_code": "ARM",
+    "source_name": "Armenia",
+    "english_name": "Armenia",
+    "arabic_name": "أرمينيا",
+    "iso_code": "AM",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "ATG",
+    "wto_code": "ATG",
+    "source_name": "Antigua and Barbuda",
+    "english_name": "Antigua and Barbuda",
+    "arabic_name": "أنتيغوا و باربودا",
+    "iso_code": "AG",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "AUS",
+    "wto_code": "AUS",
+    "source_name": "Australia",
+    "english_name": "Australia",
+    "arabic_name": "أستراليا",
+    "iso_code": "AU",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "AUT",
+    "wto_code": "AUT",
+    "source_name": "Austria",
+    "english_name": "Austria",
+    "arabic_name": "النّمسا",
+    "iso_code": "AT",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "BDI",
+    "wto_code": "BDI",
+    "source_name": "Burundi",
+    "english_name": "Burundi",
+    "arabic_name": "بوروندي",
+    "iso_code": "BI",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "BEL",
+    "wto_code": "BEL",
+    "source_name": "Belgium",
+    "english_name": "Belgium",
+    "arabic_name": "بلجيكا",
+    "iso_code": "BE",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "BEN",
+    "wto_code": "BEN",
+    "source_name": "Benin",
+    "english_name": "Benin",
+    "arabic_name": "بنين",
+    "iso_code": "BJ",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "BFA",
+    "wto_code": "BFA",
+    "source_name": "Burkina Faso",
+    "english_name": "Burkina Faso",
+    "arabic_name": "بوركينا فاصو",
+    "iso_code": "BF",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "BGD",
+    "wto_code": "BGD",
+    "source_name": "Bangladesh",
+    "english_name": "Bangladesh",
+    "arabic_name": "بنغلادش",
+    "iso_code": "BD",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "BGR",
+    "wto_code": "BGR",
+    "source_name": "Bulgaria",
+    "english_name": "Bulgaria",
+    "arabic_name": "بلغاريا",
+    "iso_code": "BG",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "BHR",
+    "wto_code": "BHR",
+    "source_name": "Bahrain, Kingdom of",
+    "english_name": "Bahrain",
+    "arabic_name": "البحرين",
+    "iso_code": "BH",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "BLZ",
+    "wto_code": "BLZ",
+    "source_name": "Belize",
+    "english_name": "Belize",
+    "arabic_name": "بيليز",
+    "iso_code": "BZ",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "BOL",
+    "wto_code": "BOL",
+    "source_name": "Bolivia, Plurinational State of",
+    "english_name": "Bolivia",
+    "arabic_name": "جمهورية بوليفيا",
+    "iso_code": "BO",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "BRA",
+    "wto_code": "BRA",
+    "source_name": "Brazil",
+    "english_name": "Brazil",
+    "arabic_name": "البرازيل",
+    "iso_code": "BR",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "BRB",
+    "wto_code": "BRB",
+    "source_name": "Barbados",
+    "english_name": "Barbados",
+    "arabic_name": "بربادوس",
+    "iso_code": "BB",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "BRN",
+    "wto_code": "BRN",
+    "source_name": "Brunei Darussalam",
+    "english_name": "Brunei Darussalam",
+    "arabic_name": "بروناي دار السّلام",
+    "iso_code": "BN",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "BWA",
+    "wto_code": "BWA",
+    "source_name": "Botswana",
+    "english_name": "Botswana",
+    "arabic_name": "بوتسوانا",
+    "iso_code": "BW",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "CAF",
+    "wto_code": "CAF",
+    "source_name": "Central African Republic",
+    "english_name": "Central African Republic",
+    "arabic_name": "جمهورية إفريقيّا الوسطى",
+    "iso_code": "CF",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "CAN",
+    "wto_code": "CAN",
+    "source_name": "Canada",
+    "english_name": "Canada",
+    "arabic_name": "كندا",
+    "iso_code": "CA",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "CHE",
+    "wto_code": "CHE",
+    "source_name": "Switzerland",
+    "english_name": "Switzerland",
+    "arabic_name": "سويسرا",
+    "iso_code": "CH",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "CHL",
+    "wto_code": "CHL",
+    "source_name": "Chile",
+    "english_name": "Chile",
+    "arabic_name": "تشيلي",
+    "iso_code": "CL",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "CHN",
+    "wto_code": "CHN",
+    "source_name": "China",
+    "english_name": "China",
+    "arabic_name": "الصّين",
+    "iso_code": "CN",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "CHT",
+    "wto_code": "CHT",
+    "source_name": "Chinese Taipei",
+    "english_name": "Chinese Taipei",
+    "arabic_name": "تايبيه الصينية",
+    "iso_code": null,
+    "alternative_names": [
+      "Separate Customs Territory of Taiwan, Penghu, Kinmen and Matsu"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "CIV",
+    "wto_code": "CIV",
+    "source_name": "Côte d'Ivoire",
+    "english_name": "Côte d’Ivoire",
+    "arabic_name": "كوت ديفوار",
+    "iso_code": "CI",
+    "alternative_names": [
+      "Côte d'Ivoire",
+      "Ivory Coast"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "CMR",
+    "wto_code": "CMR",
+    "source_name": "Cameroon",
+    "english_name": "Cameroon",
+    "arabic_name": "الكاميرون",
+    "iso_code": "CM",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "COD",
+    "wto_code": "COD",
+    "source_name": "Democratic Republic of the Congo",
+    "english_name": "Democratic Republic of the Congo",
+    "arabic_name": "جمهورية الكونغو الديمقراطية",
+    "iso_code": "CD",
+    "alternative_names": [
+      "DR Congo"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "COG",
+    "wto_code": "COG",
+    "source_name": "Congo",
+    "english_name": "Republic of the Congo",
+    "arabic_name": "جمهورية الكونغو",
+    "iso_code": "CG",
+    "alternative_names": [
+      "Congo"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "COL",
+    "wto_code": "COL",
+    "source_name": "Colombia",
+    "english_name": "Colombia",
+    "arabic_name": "كولومبيا",
+    "iso_code": "CO",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "COM",
+    "wto_code": "COM",
+    "source_name": "Comoros",
+    "english_name": "Comoros",
+    "arabic_name": "جزر القمر",
+    "iso_code": "KM",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "CPV",
+    "wto_code": "CPV",
+    "source_name": "Cabo Verde",
+    "english_name": "Cabo Verde",
+    "arabic_name": "الرأس الأخضر",
+    "iso_code": "CV",
+    "alternative_names": [
+      "Cape Verde"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "CRI",
+    "wto_code": "CRI",
+    "source_name": "Costa Rica",
+    "english_name": "Costa Rica",
+    "arabic_name": "كوستاريكا",
+    "iso_code": "CR",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "CUB",
+    "wto_code": "CUB",
+    "source_name": "Cuba",
+    "english_name": "Cuba",
+    "arabic_name": "كوبا",
+    "iso_code": "CU",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "CYP",
+    "wto_code": "CYP",
+    "source_name": "Cyprus",
+    "english_name": "Cyprus",
+    "arabic_name": "قبرص",
+    "iso_code": "CY",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "CZE",
+    "wto_code": "CZE",
+    "source_name": "Czech Republic",
+    "english_name": "Czechia",
+    "arabic_name": "التشيك",
+    "iso_code": "CZ",
+    "alternative_names": [],
+    "historical_names": [
+      "Czech Republic"
+    ],
+    "kind": "member"
+  },
+  {
+    "id": "DEU",
+    "wto_code": "DEU",
+    "source_name": "Germany",
+    "english_name": "Germany",
+    "arabic_name": "ألمانيا",
+    "iso_code": "DE",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "DJI",
+    "wto_code": "DJI",
+    "source_name": "Djibouti",
+    "english_name": "Djibouti",
+    "arabic_name": "جيبوتي",
+    "iso_code": "DJ",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "DMA",
+    "wto_code": "DMA",
+    "source_name": "Dominica",
+    "english_name": "Dominica",
+    "arabic_name": "دومينيكا",
+    "iso_code": "DM",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "DNK",
+    "wto_code": "DNK",
+    "source_name": "Denmark",
+    "english_name": "Denmark",
+    "arabic_name": "الدّنمارك",
+    "iso_code": "DK",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "DOM",
+    "wto_code": "DOM",
+    "source_name": "Dominican Republic",
+    "english_name": "Dominican Republic",
+    "arabic_name": "جمهوريّة الدّومينيكان",
+    "iso_code": "DO",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "EC",
+    "wto_code": "EEC",
+    "source_name": "European Communities",
+    "english_name": "European Communities",
+    "arabic_name": "الجماعات الأوروبية",
+    "iso_code": null,
+    "alternative_names": [
+      "European Community"
+    ],
+    "historical_names": [],
+    "kind": "historical"
+  },
+  {
+    "id": "ECU",
+    "wto_code": "ECU",
+    "source_name": "Ecuador",
+    "english_name": "Ecuador",
+    "arabic_name": "الإكوادور",
+    "iso_code": "EC",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "EGY",
+    "wto_code": "EGY",
+    "source_name": "Egypt",
+    "english_name": "Egypt",
+    "arabic_name": "مصر",
+    "iso_code": "EG",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "ESP",
+    "wto_code": "ESP",
+    "source_name": "Spain",
+    "english_name": "Spain",
+    "arabic_name": "إسبانيا",
+    "iso_code": "ES",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "EST",
+    "wto_code": "EST",
+    "source_name": "Estonia",
+    "english_name": "Estonia",
+    "arabic_name": "إستونيا",
+    "iso_code": "EE",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "EU",
+    "wto_code": "EEC",
+    "source_name": "European Union",
+    "english_name": "European Union",
+    "arabic_name": "الاتحاد الأوروبي",
+    "iso_code": null,
+    "alternative_names": [
+      "EU"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "EU-MEMBERS",
+    "wto_code": null,
+    "source_name": "European Union and its Member States",
+    "english_name": "European Union and its Member States",
+    "arabic_name": "الاتحاد الأوروبي ودوله الأعضاء",
+    "iso_code": null,
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "collective"
+  },
+  {
+    "id": "FIN",
+    "wto_code": "FIN",
+    "source_name": "Finland",
+    "english_name": "Finland",
+    "arabic_name": "فنلندا",
+    "iso_code": "FI",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "FJI",
+    "wto_code": "FJI",
+    "source_name": "Fiji",
+    "english_name": "Fiji",
+    "arabic_name": "فيجي",
+    "iso_code": "FJ",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "FRA",
+    "wto_code": "FRA",
+    "source_name": "France",
+    "english_name": "France",
+    "arabic_name": "فرنسا",
+    "iso_code": "FR",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "FRO-WTO",
+    "wto_code": null,
+    "source_name": "Denmark in respect of the Faroe Islands",
+    "english_name": "Denmark in respect of the Faroe Islands",
+    "arabic_name": "الدنمارك فيما يتعلق بجزر فارو",
+    "iso_code": null,
+    "alternative_names": [
+      "Denmark, in respect of the Faroe Islands"
+    ],
+    "historical_names": [],
+    "kind": "procedural"
+  },
+  {
+    "id": "GAB",
+    "wto_code": "GAB",
+    "source_name": "Gabon",
+    "english_name": "Gabon",
+    "arabic_name": "الغابون",
+    "iso_code": "GA",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "GBR",
+    "wto_code": "GBR",
+    "source_name": "United Kingdom",
+    "english_name": "United Kingdom",
+    "arabic_name": "المملكة المتحدة",
+    "iso_code": "GB",
+    "alternative_names": [
+      "United Kingdom of Great Britain and Northern Ireland",
+      "UK"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "GEO",
+    "wto_code": "GEO",
+    "source_name": "Georgia",
+    "english_name": "Georgia",
+    "arabic_name": "جورجيا",
+    "iso_code": "GE",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "GHA",
+    "wto_code": "GHA",
+    "source_name": "Ghana",
+    "english_name": "Ghana",
+    "arabic_name": "غانا",
+    "iso_code": "GH",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "GIN",
+    "wto_code": "GIN",
+    "source_name": "Guinea",
+    "english_name": "Guinea",
+    "arabic_name": "غينيا",
+    "iso_code": "GN",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "GMB",
+    "wto_code": "GMB",
+    "source_name": "Gambia",
+    "english_name": "Gambia",
+    "arabic_name": "غامبيا",
+    "iso_code": "GM",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "GNB",
+    "wto_code": "GNB",
+    "source_name": "Guinea-Bissau",
+    "english_name": "Guinea-Bissau",
+    "arabic_name": "غينيا بيساو",
+    "iso_code": "GW",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "GRC",
+    "wto_code": "GRC",
+    "source_name": "Greece",
+    "english_name": "Greece",
+    "arabic_name": "اليونان",
+    "iso_code": "GR",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "GRD",
+    "wto_code": "GRD",
+    "source_name": "Grenada",
+    "english_name": "Grenada",
+    "arabic_name": "غرينادا",
+    "iso_code": "GD",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "GTM",
+    "wto_code": "GTM",
+    "source_name": "Guatemala",
+    "english_name": "Guatemala",
+    "arabic_name": "غواتيمالا",
+    "iso_code": "GT",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "GUY",
+    "wto_code": "GUY",
+    "source_name": "Guyana",
+    "english_name": "Guyana",
+    "arabic_name": "غويانا",
+    "iso_code": "GY",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "HKG",
+    "wto_code": "HKG",
+    "source_name": "Hong Kong, China",
+    "english_name": "Hong Kong, China",
+    "arabic_name": "هونغ كونغ، الصين",
+    "iso_code": null,
+    "alternative_names": [
+      "Hong Kong"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "HND",
+    "wto_code": "HND",
+    "source_name": "Honduras",
+    "english_name": "Honduras",
+    "arabic_name": "هندوراس",
+    "iso_code": "HN",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "HRV",
+    "wto_code": "HRV",
+    "source_name": "Croatia",
+    "english_name": "Croatia",
+    "arabic_name": "كرواتيا",
+    "iso_code": "HR",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "HTI",
+    "wto_code": "HTI",
+    "source_name": "Haiti",
+    "english_name": "Haiti",
+    "arabic_name": "هايتي",
+    "iso_code": "HT",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "HUN",
+    "wto_code": "HUN",
+    "source_name": "Hungary",
+    "english_name": "Hungary",
+    "arabic_name": "المجر (هنغاريا)",
+    "iso_code": "HU",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "IDN",
+    "wto_code": "IDN",
+    "source_name": "Indonesia",
+    "english_name": "Indonesia",
+    "arabic_name": "إندونيسيا",
+    "iso_code": "ID",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "IND",
+    "wto_code": "IND",
+    "source_name": "India",
+    "english_name": "India",
+    "arabic_name": "الهند",
+    "iso_code": "IN",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "IRL",
+    "wto_code": "IRL",
+    "source_name": "Ireland",
+    "english_name": "Ireland",
+    "arabic_name": "أيرلندا",
+    "iso_code": "IE",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "ISL",
+    "wto_code": "ISL",
+    "source_name": "Iceland",
+    "english_name": "Iceland",
+    "arabic_name": "آيسلندا",
+    "iso_code": "IS",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "ISR",
+    "wto_code": "ISR",
+    "source_name": "Israel",
+    "english_name": "Israel",
+    "arabic_name": "إسرائيل",
+    "iso_code": "IL",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "ITA",
+    "wto_code": "ITA",
+    "source_name": "Italy",
+    "english_name": "Italy",
+    "arabic_name": "إيطاليا",
+    "iso_code": "IT",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "JAM",
+    "wto_code": "JAM",
+    "source_name": "Jamaica",
+    "english_name": "Jamaica",
+    "arabic_name": "جامايكا",
+    "iso_code": "JM",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "JOR",
+    "wto_code": "JOR",
+    "source_name": "Jordan",
+    "english_name": "Jordan",
+    "arabic_name": "الأردن",
+    "iso_code": "JO",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "JPN",
+    "wto_code": "JPN",
+    "source_name": "Japan",
+    "english_name": "Japan",
+    "arabic_name": "اليابان",
+    "iso_code": "JP",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "KAZ",
+    "wto_code": "KAZ",
+    "source_name": "Kazakhstan",
+    "english_name": "Kazakhstan",
+    "arabic_name": "كازاخستان",
+    "iso_code": "KZ",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "KEN",
+    "wto_code": "KEN",
+    "source_name": "Kenya",
+    "english_name": "Kenya",
+    "arabic_name": "كينيا",
+    "iso_code": "KE",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "KGZ",
+    "wto_code": "KGZ",
+    "source_name": "Kyrgyz Republic",
+    "english_name": "Kyrgyz Republic",
+    "arabic_name": "قيرغزستان",
+    "iso_code": "KG",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "KHM",
+    "wto_code": "KHM",
+    "source_name": "Cambodia",
+    "english_name": "Cambodia",
+    "arabic_name": "كمبوديا",
+    "iso_code": "KH",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "KNA",
+    "wto_code": "KNA",
+    "source_name": "Saint Kitts and Nevis",
+    "english_name": "Saint Kitts and Nevis",
+    "arabic_name": "سانت كيتس ونيفيس",
+    "iso_code": "KN",
+    "alternative_names": [
+      "St. Kitts and Nevis"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "KOR",
+    "wto_code": "KOR",
+    "source_name": "Korea, Republic of",
+    "english_name": "Republic of Korea",
+    "arabic_name": "جمهورية كوريا",
+    "iso_code": "KR",
+    "alternative_names": [
+      "Korea",
+      "South Korea"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "KWT",
+    "wto_code": "KWT",
+    "source_name": "Kuwait, the State of",
+    "english_name": "Kuwait, the State of",
+    "arabic_name": "الكويت",
+    "iso_code": "KW",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "LAO",
+    "wto_code": "LAO",
+    "source_name": "Lao People’s Democratic Republic",
+    "english_name": "Lao People’s Democratic Republic",
+    "arabic_name": "جمهورية لاو الديمقراطية الشعبية",
+    "iso_code": "LA",
+    "alternative_names": [
+      "Laos",
+      "Lao PDR"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "LBR",
+    "wto_code": "LBR",
+    "source_name": "Liberia",
+    "english_name": "Liberia",
+    "arabic_name": "ليبيريا",
+    "iso_code": "LR",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "LCA",
+    "wto_code": "LCA",
+    "source_name": "Saint Lucia",
+    "english_name": "Saint Lucia",
+    "arabic_name": "سانت لوسيا",
+    "iso_code": "LC",
+    "alternative_names": [
+      "St. Lucia"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "LIE",
+    "wto_code": "LIE",
+    "source_name": "Liechtenstein",
+    "english_name": "Liechtenstein",
+    "arabic_name": "ليشتنشتاين",
+    "iso_code": "LI",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "LKA",
+    "wto_code": "LKA",
+    "source_name": "Sri Lanka",
+    "english_name": "Sri Lanka",
+    "arabic_name": "سريلانكا",
+    "iso_code": "LK",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "LSO",
+    "wto_code": "LSO",
+    "source_name": "Lesotho",
+    "english_name": "Lesotho",
+    "arabic_name": "ليسوتو",
+    "iso_code": "LS",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "LTU",
+    "wto_code": "LTU",
+    "source_name": "Lithuania",
+    "english_name": "Lithuania",
+    "arabic_name": "لثوانيا",
+    "iso_code": "LT",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "LUX",
+    "wto_code": "LUX",
+    "source_name": "Luxembourg",
+    "english_name": "Luxembourg",
+    "arabic_name": "لوكسمبورغ",
+    "iso_code": "LU",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "LVA",
+    "wto_code": "LVA",
+    "source_name": "Latvia",
+    "english_name": "Latvia",
+    "arabic_name": "لاتفيا",
+    "iso_code": "LV",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "MAC",
+    "wto_code": "MAC",
+    "source_name": "Macao, China",
+    "english_name": "Macao, China",
+    "arabic_name": "ماكاو، الصين",
+    "iso_code": null,
+    "alternative_names": [
+      "Macao",
+      "Macau"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "MAR",
+    "wto_code": "MAR",
+    "source_name": "Morocco",
+    "english_name": "Morocco",
+    "arabic_name": "المغرب",
+    "iso_code": "MA",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "MDA",
+    "wto_code": "MDA",
+    "source_name": "Moldova, Republic of",
+    "english_name": "Moldova, Republic of",
+    "arabic_name": "جمهورية مولدوفا",
+    "iso_code": "MD",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "MDG",
+    "wto_code": "MDG",
+    "source_name": "Madagascar",
+    "english_name": "Madagascar",
+    "arabic_name": "مدغشقر",
+    "iso_code": "MG",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "MDV",
+    "wto_code": "MDV",
+    "source_name": "Maldives",
+    "english_name": "Maldives",
+    "arabic_name": "جزر المالديف",
+    "iso_code": "MV",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "MEX",
+    "wto_code": "MEX",
+    "source_name": "Mexico",
+    "english_name": "Mexico",
+    "arabic_name": "المكسيك",
+    "iso_code": "MX",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "MKD",
+    "wto_code": "MKD",
+    "source_name": "North Macedonia",
+    "english_name": "North Macedonia",
+    "arabic_name": "مقدونيا الشمالية",
+    "iso_code": "MK",
+    "alternative_names": [],
+    "historical_names": [
+      "The former Yugoslav Republic of Macedonia"
+    ],
+    "kind": "member"
+  },
+  {
+    "id": "MLI",
+    "wto_code": "MLI",
+    "source_name": "Mali",
+    "english_name": "Mali",
+    "arabic_name": "مالي",
+    "iso_code": "ML",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "MLT",
+    "wto_code": "MLT",
+    "source_name": "Malta",
+    "english_name": "Malta",
+    "arabic_name": "مالطة",
+    "iso_code": "MT",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "MMR",
+    "wto_code": "MMR",
+    "source_name": "Myanmar",
+    "english_name": "Myanmar",
+    "arabic_name": "ميانمار",
+    "iso_code": "MM",
+    "alternative_names": [],
+    "historical_names": [
+      "Burma"
+    ],
+    "kind": "member"
+  },
+  {
+    "id": "MNE",
+    "wto_code": "MNE",
+    "source_name": "Montenegro",
+    "english_name": "Montenegro",
+    "arabic_name": "المنتنيغرو",
+    "iso_code": "ME",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "MNG",
+    "wto_code": "MNG",
+    "source_name": "Mongolia",
+    "english_name": "Mongolia",
+    "arabic_name": "منغوليا",
+    "iso_code": "MN",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "MOZ",
+    "wto_code": "MOZ",
+    "source_name": "Mozambique",
+    "english_name": "Mozambique",
+    "arabic_name": "موزمبيق",
+    "iso_code": "MZ",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "MRT",
+    "wto_code": "MRT",
+    "source_name": "Mauritania",
+    "english_name": "Mauritania",
+    "arabic_name": "موريتانيا",
+    "iso_code": "MR",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "MUS",
+    "wto_code": "MUS",
+    "source_name": "Mauritius",
+    "english_name": "Mauritius",
+    "arabic_name": "موريشيوس",
+    "iso_code": "MU",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "MWI",
+    "wto_code": "MWI",
+    "source_name": "Malawi",
+    "english_name": "Malawi",
+    "arabic_name": "ملاوي",
+    "iso_code": "MW",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "MYS",
+    "wto_code": "MYS",
+    "source_name": "Malaysia",
+    "english_name": "Malaysia",
+    "arabic_name": "ماليزيا",
+    "iso_code": "MY",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "NAM",
+    "wto_code": "NAM",
+    "source_name": "Namibia",
+    "english_name": "Namibia",
+    "arabic_name": "ناميبيا",
+    "iso_code": "NA",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "NER",
+    "wto_code": "NER",
+    "source_name": "Niger",
+    "english_name": "Niger",
+    "arabic_name": "النّيجر",
+    "iso_code": "NE",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "NGA",
+    "wto_code": "NGA",
+    "source_name": "Nigeria",
+    "english_name": "Nigeria",
+    "arabic_name": "نيجيريا",
+    "iso_code": "NG",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "NIC",
+    "wto_code": "NIC",
+    "source_name": "Nicaragua",
+    "english_name": "Nicaragua",
+    "arabic_name": "نيكاراجوا",
+    "iso_code": "NI",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "NLD",
+    "wto_code": "NLD",
+    "source_name": "Netherlands",
+    "english_name": "Netherlands",
+    "arabic_name": "هولندا",
+    "iso_code": "NL",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "NOR",
+    "wto_code": "NOR",
+    "source_name": "Norway",
+    "english_name": "Norway",
+    "arabic_name": "النّرويج",
+    "iso_code": "NO",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "NPL",
+    "wto_code": "NPL",
+    "source_name": "Nepal",
+    "english_name": "Nepal",
+    "arabic_name": "نيبال",
+    "iso_code": "NP",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "NZL",
+    "wto_code": "NZL",
+    "source_name": "New Zealand",
+    "english_name": "New Zealand",
+    "arabic_name": "نيوزيلاندا",
+    "iso_code": "NZ",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "OMN",
+    "wto_code": "OMN",
+    "source_name": "Oman",
+    "english_name": "Oman",
+    "arabic_name": "عمان",
+    "iso_code": "OM",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "PAK",
+    "wto_code": "PAK",
+    "source_name": "Pakistan",
+    "english_name": "Pakistan",
+    "arabic_name": "باكستان",
+    "iso_code": "PK",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "PAN",
+    "wto_code": "PAN",
+    "source_name": "Panama",
+    "english_name": "Panama",
+    "arabic_name": "بنما",
+    "iso_code": "PA",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "PER",
+    "wto_code": "PER",
+    "source_name": "Peru",
+    "english_name": "Peru",
+    "arabic_name": "البيرو",
+    "iso_code": "PE",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "PHL",
+    "wto_code": "PHL",
+    "source_name": "Philippines",
+    "english_name": "Philippines",
+    "arabic_name": "الفلبّين",
+    "iso_code": "PH",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "PNG",
+    "wto_code": "PNG",
+    "source_name": "Papua New Guinea",
+    "english_name": "Papua New Guinea",
+    "arabic_name": "بابوا غينيا الجديدة",
+    "iso_code": "PG",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "POL",
+    "wto_code": "POL",
+    "source_name": "Poland",
+    "english_name": "Poland",
+    "arabic_name": "بولندا",
+    "iso_code": "PL",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "PRT",
+    "wto_code": "PRT",
+    "source_name": "Portugal",
+    "english_name": "Portugal",
+    "arabic_name": "البرتغال",
+    "iso_code": "PT",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "PRY",
+    "wto_code": "PRY",
+    "source_name": "Paraguay",
+    "english_name": "Paraguay",
+    "arabic_name": "الباراغواي",
+    "iso_code": "PY",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "QAT",
+    "wto_code": "QAT",
+    "source_name": "Qatar",
+    "english_name": "Qatar",
+    "arabic_name": "قطر",
+    "iso_code": "QA",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "ROM",
+    "wto_code": "ROM",
+    "source_name": "Romania",
+    "english_name": "Romania",
+    "arabic_name": "رومانيا",
+    "iso_code": "RO",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "RUS",
+    "wto_code": "RUS",
+    "source_name": "Russian Federation",
+    "english_name": "Russian Federation",
+    "arabic_name": "الاتحاد الروسي",
+    "iso_code": "RU",
+    "alternative_names": [
+      "Russia"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "RWA",
+    "wto_code": "RWA",
+    "source_name": "Rwanda",
+    "english_name": "Rwanda",
+    "arabic_name": "رواندا",
+    "iso_code": "RW",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "SAU",
+    "wto_code": "SAU",
+    "source_name": "Saudi Arabia, Kingdom of",
+    "english_name": "Saudi Arabia",
+    "arabic_name": "المملكة العربية السعودية",
+    "iso_code": "SA",
+    "alternative_names": [
+      "Kingdom of Saudi Arabia"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "SEN",
+    "wto_code": "SEN",
+    "source_name": "Senegal",
+    "english_name": "Senegal",
+    "arabic_name": "السّنغال",
+    "iso_code": "SN",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "SGP",
+    "wto_code": "SGP",
+    "source_name": "Singapore",
+    "english_name": "Singapore",
+    "arabic_name": "سنغافورة",
+    "iso_code": "SG",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "SLB",
+    "wto_code": "SLB",
+    "source_name": "Solomon Islands",
+    "english_name": "Solomon Islands",
+    "arabic_name": "جزر سولومن",
+    "iso_code": "SB",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "SLE",
+    "wto_code": "SLE",
+    "source_name": "Sierra Leone",
+    "english_name": "Sierra Leone",
+    "arabic_name": "سيراليون",
+    "iso_code": "SL",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "SLV",
+    "wto_code": "SLV",
+    "source_name": "El Salvador",
+    "english_name": "El Salvador",
+    "arabic_name": "السّلفادور",
+    "iso_code": "SV",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "SUR",
+    "wto_code": "SUR",
+    "source_name": "Suriname",
+    "english_name": "Suriname",
+    "arabic_name": "سورينام",
+    "iso_code": "SR",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "SVK",
+    "wto_code": "SVK",
+    "source_name": "Slovak Republic",
+    "english_name": "Slovakia",
+    "arabic_name": "سلوفاكيا",
+    "iso_code": "SK",
+    "alternative_names": [
+      "Slovak Republic"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "SVN",
+    "wto_code": "SVN",
+    "source_name": "Slovenia",
+    "english_name": "Slovenia",
+    "arabic_name": "سلوفينيا",
+    "iso_code": "SI",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "SWE",
+    "wto_code": "SWE",
+    "source_name": "Sweden",
+    "english_name": "Sweden",
+    "arabic_name": "السّويد",
+    "iso_code": "SE",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "SWZ",
+    "wto_code": "SWZ",
+    "source_name": "Eswatini",
+    "english_name": "Eswatini",
+    "arabic_name": "إسواتيني",
+    "iso_code": "SZ",
+    "alternative_names": [],
+    "historical_names": [
+      "Swaziland"
+    ],
+    "kind": "member"
+  },
+  {
+    "id": "SYC",
+    "wto_code": "SYC",
+    "source_name": "Seychelles",
+    "english_name": "Seychelles",
+    "arabic_name": "السّيشل",
+    "iso_code": "SC",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "TCD",
+    "wto_code": "TCD",
+    "source_name": "Chad",
+    "english_name": "Chad",
+    "arabic_name": "تشاد",
+    "iso_code": "TD",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "TGO",
+    "wto_code": "TGO",
+    "source_name": "Togo",
+    "english_name": "Togo",
+    "arabic_name": "توغو",
+    "iso_code": "TG",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "THA",
+    "wto_code": "THA",
+    "source_name": "Thailand",
+    "english_name": "Thailand",
+    "arabic_name": "تايلاند",
+    "iso_code": "TH",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "TJK",
+    "wto_code": "TJK",
+    "source_name": "Tajikistan",
+    "english_name": "Tajikistan",
+    "arabic_name": "طاجيكستان",
+    "iso_code": "TJ",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "TLS",
+    "wto_code": "TLS",
+    "source_name": "Timor-Leste",
+    "english_name": "Timor-Leste",
+    "arabic_name": "تيمور الشرقية",
+    "iso_code": "TL",
+    "alternative_names": [
+      "East Timor"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "TON",
+    "wto_code": "TON",
+    "source_name": "Tonga",
+    "english_name": "Tonga",
+    "arabic_name": "تونغا",
+    "iso_code": "TO",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "TTO",
+    "wto_code": "TTO",
+    "source_name": "Trinidad and Tobago",
+    "english_name": "Trinidad and Tobago",
+    "arabic_name": "ترينيداد و توباغو",
+    "iso_code": "TT",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "TUN",
+    "wto_code": "TUN",
+    "source_name": "Tunisia",
+    "english_name": "Tunisia",
+    "arabic_name": "تونس",
+    "iso_code": "TN",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "TUR",
+    "wto_code": "TUR",
+    "source_name": "Türkiye",
+    "english_name": "Türkiye",
+    "arabic_name": "تركيا",
+    "iso_code": "TR",
+    "alternative_names": [
+      "Turkiye"
+    ],
+    "historical_names": [
+      "Turkey"
+    ],
+    "kind": "member"
+  },
+  {
+    "id": "TZA",
+    "wto_code": "TZA",
+    "source_name": "Tanzania",
+    "english_name": "United Republic of Tanzania",
+    "arabic_name": "جمهورية تنزانيا المتحدة",
+    "iso_code": "TZ",
+    "alternative_names": [
+      "Tanzania"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "UGA",
+    "wto_code": "UGA",
+    "source_name": "Uganda",
+    "english_name": "Uganda",
+    "arabic_name": "أوغندا",
+    "iso_code": "UG",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "UKR",
+    "wto_code": "UKR",
+    "source_name": "Ukraine",
+    "english_name": "Ukraine",
+    "arabic_name": "أوكرانيا",
+    "iso_code": "UA",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "URY",
+    "wto_code": "URY",
+    "source_name": "Uruguay",
+    "english_name": "Uruguay",
+    "arabic_name": "الأوروغواي",
+    "iso_code": "UY",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "USA",
+    "wto_code": "USA",
+    "source_name": "United States",
+    "english_name": "United States",
+    "arabic_name": "الولايات المتحدة",
+    "iso_code": "US",
+    "alternative_names": [
+      "United States of America",
+      "US",
+      "USA"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "VCT",
+    "wto_code": "VCT",
+    "source_name": "Saint Vincent and the Grenadines",
+    "english_name": "Saint Vincent and the Grenadines",
+    "arabic_name": "سانت فنسنت وجزر غرينادين",
+    "iso_code": "VC",
+    "alternative_names": [
+      "Saint Vincent",
+      "St. Vincent",
+      "St. Vincent and the Grenadines"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "VEN",
+    "wto_code": "VEN",
+    "source_name": "Venezuela, Bolivarian Republic of",
+    "english_name": "Venezuela",
+    "arabic_name": "جمهورية فنزويلا البوليفارية",
+    "iso_code": "VE",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "VNM",
+    "wto_code": "VNM",
+    "source_name": "Viet Nam",
+    "english_name": "Viet Nam",
+    "arabic_name": "فيت نام",
+    "iso_code": "VN",
+    "alternative_names": [
+      "Vietnam"
+    ],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "VUT",
+    "wto_code": "VUT",
+    "source_name": "Vanuatu",
+    "english_name": "Vanuatu",
+    "arabic_name": "فانواتو",
+    "iso_code": "VU",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "WSM",
+    "wto_code": "WSM",
+    "source_name": "Samoa",
+    "english_name": "Samoa",
+    "arabic_name": "صاموا",
+    "iso_code": "WS",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "YEM",
+    "wto_code": "YEM",
+    "source_name": "Yemen",
+    "english_name": "Yemen",
+    "arabic_name": "اليمن",
+    "iso_code": "YE",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "ZAF",
+    "wto_code": "ZAF",
+    "source_name": "South Africa",
+    "english_name": "South Africa",
+    "arabic_name": "جنوب إفريقيا",
+    "iso_code": "ZA",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "ZMB",
+    "wto_code": "ZMB",
+    "source_name": "Zambia",
+    "english_name": "Zambia",
+    "arabic_name": "زامبيا",
+    "iso_code": "ZM",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  },
+  {
+    "id": "ZWE",
+    "wto_code": "ZWE",
+    "source_name": "Zimbabwe",
+    "english_name": "Zimbabwe",
+    "arabic_name": "زمبابوي",
+    "iso_code": "ZW",
+    "alternative_names": [],
+    "historical_names": [],
+    "kind": "member"
+  }
+]

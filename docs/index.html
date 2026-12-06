@@ -316,7 +316,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
       <button class="nb" id="nb-src" onclick="showSec('src')">📚 المصادر</button>
     </nav>
     <div class="hdr-right">
-      <span class="status-badge" id="total-badge">210 قضية</span>
+      <span class="status-badge" id="total-badge">—</span>
     </div>
   </div>
 </header>
@@ -329,7 +329,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 <div class="sec" id="sec-dashboard">
   <div class="sec-head">
     <div class="sec-title">📊 لوحة التحكم التحليلية</div>
-    <div class="sec-sub">WTO One-Page Case Summaries 1995–2022 (2023 Edition) — 210 قضية رسمية</div>
+    <div class="sec-sub">قاعدة بيانات تسوية المنازعات الرسمية لمنظمة التجارة العالمية</div>
   </div>
 
   <!-- KPIs -->
@@ -374,7 +374,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 <div class="sec act" id="sec-search">
   <div class="sec-head">
     <div class="sec-title">🔍 البحث المتقدم في قضايا WTO</div>
-    <div class="sec-sub">210 قضية رسمية • 34 حقل لكل قضية • بحث AND / OR / NOT</div>
+    <div class="sec-sub">بحث في القضايا الرسمية بالأطراف والموضوع • AND / OR</div>
   </div>
 
   <div class="search-container">
@@ -476,7 +476,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
         <label class="form-label">🇸🇦 الصلة بالمملكة</label>
         <select class="select" id="f-saudi" onchange="runSearch()">
           <option value="">الكل</option>
-          <option value="HIGH">HIGH — طرف مباشر</option>
+          <option value="HIGH">HIGH — مشاركة موثّقة</option>
           <option value="MEDIUM">MEDIUM — يستحق المتابعة</option>
           <option value="LOW">LOW — تأثير محدود</option>
         </select>
@@ -513,7 +513,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
     <div class="filter-row">
       <div class="filter-info">
         <span style="color:var(--ae)">●</span>
-        <span id="filter-info-txt">210 قضية رسمية • منشور WTO 2023</span>
+        <span id="filter-info-txt">قضايا منظمة التجارة العالمية</span>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="btn btn-ghost btn-sm" onclick="toggleAdvanced()" id="adv-toggle">⚙️ خيارات إضافية</button>
@@ -541,8 +541,17 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label">الطرف الثالث</label>
-          <input class="input" id="f-third" placeholder="اسم الدولة..." oninput="debounce()">
+          <label class="form-label">أي مشارك في النزاع</label>
+        <div class="ms-container" id="ms-participant">
+          <div class="ms-display" onclick="toggleMs('ms-participant')">
+            <div class="ms-tags" id="ms-participant-tags"><span style="color:var(--t2);font-size:11px">الكل</span></div>
+            <span style="color:var(--t2);font-size:10px">▼</span>
+          </div>
+          <div class="ms-dropdown" id="ms-participant-drop" style="display:none">
+            <input class="ms-search" placeholder="بحث..." oninput="filterMs(this,'ms-participant-drop')">
+            <div class="ms-options" id="ms-participant-opts"></div>
+          </div>
+        </div>
         </div>
       </div>
     </div>
@@ -875,11 +884,11 @@ function showSec(n){
 // SEARCH
 // ══════════════════════════════════════════════════════════
 function g(id){const e=document.getElementById(id);return e?e.value:'';}
-function setLogic(l){
+function setLogic(l,search=true){
   logic=l;
   document.getElementById('la').classList.toggle('act',l==='AND');
   document.getElementById('lo').classList.toggle('act',l==='OR');
-  runSearch();
+  if(search)runSearch();
 }
 function debounce(){clearTimeout(dbt);dbt=setTimeout(runSearch,400);}
 function toggleAdvanced(){
@@ -895,9 +904,10 @@ function getParams(){
     q: g('sq'),
     agreement: getMsValues('ms-agreement').join(','),
     sector: getMsValues('ms-sector').join(','),
-    complainant: getMsValues('ms-complainant').join(','),
-    respondent: getMsValues('ms-respondent').join(','),
-    third_parties: getMsValues('ms-third-party').join(','),
+    complainant_id: getMsValues('ms-complainant'),
+    respondent_id: getMsValues('ms-respondent'),
+    third_party_id: getMsValues('ms-third-party'),
+    participant_id: getMsValues('ms-participant'),
     measure_type: g('f-measure'),
     status: g('f-stage'),
     saudi_relevance: g('f-saudi'),
@@ -905,29 +915,31 @@ function getParams(){
     year_to: g('f-yr-to'),
     has_ab: g('f-ab'),
     has_compliance: g('f-compliance'),
-    third_party: g('f-third'),
     logic: logic,
     sort_by: g('sort-by')||'year_desc',
   };
 }
 
-function clearAll(){
+function clearAll(search=true){
   document.getElementById('sq').value='';
-  ['f-measure','f-stage','f-saudi','f-yr-from','f-yr-to','f-ab','f-compliance','f-third'].forEach(id=>{
+  ['f-measure','f-stage','f-saudi','f-yr-from','f-yr-to','f-ab','f-compliance'].forEach(id=>{
     const e=document.getElementById(id);if(e)e.value='';
   });
-  clearMs('ms-agreement');clearMs('ms-sector');clearMs('ms-complainant');clearMs('ms-respondent');clearMs('ms-third-party');
-  runSearch();
+  clearMs('ms-agreement');clearMs('ms-sector');clearMs('ms-complainant');clearMs('ms-respondent');clearMs('ms-third-party');clearMs('ms-participant');
+  if(search)runSearch();
 }
 
+let searchRevision=0;
 async function runSearch(page=1){
+  const revision=++searchRevision;
   curPage=page;
   const params={...getParams(),page,per_page:PER_PAGE};
-  const qs=new URLSearchParams(Object.fromEntries(Object.entries(params).filter(([,v])=>v)));
+  const qs=searchParams(params);
   try{
     const r=await fetch('/api/disputes?'+qs);
     if(!r.ok) throw new Error('HTTP '+r.status);
     const data=await r.json();
+    if(revision!==searchRevision)return;
     document.getElementById('r-count').textContent=data.total;
     document.getElementById('tbl-count').textContent=data.total;
     renderCards(data.disputes);
@@ -935,7 +947,7 @@ async function runSearch(page=1){
     renderPgnCards(data.total,data.page,data.pages);
     renderPgnTable(data.total,data.page,data.pages);
   }catch(e){
-    showError('cards-grid',e.message);
+    if(revision===searchRevision)showError('cards-grid',e.message);
   }
 }
 
@@ -1030,19 +1042,30 @@ function sortTable(col){
 // ══════════════════════════════════════════════════════════
 // MULTI-SELECT
 // ══════════════════════════════════════════════════════════
+const msLabels=new Map();
 function initMs(id, options){
-  // Single clean sorted list — no duplicates, no green dots
-  if(!msState[id]) msState[id] = new Set();
-  const optEl = document.getElementById(id+'-opts');
-  if(!optEl) return;
-  // Deduplicate and sort
-  const unique = [...new Set(options)].sort((a,b)=>a.localeCompare(b,'ar'));
-  optEl.innerHTML = unique.map(o => {
-    const esc = o.replace(/'/g,"\'");
-    return `<div class="ms-option ${msState[id].has(o)?'selected':''}" onclick="toggleMsOption('${id}','${esc}')">
-      <input type="checkbox" ${msState[id].has(o)?'checked':''} onclick="event.stopPropagation()"> ${o}
-    </div>`;
-  }).join('');
+  if(!msState[id])msState[id]=new Set();
+  const optEl=document.getElementById(id+'-opts');
+  const entries=options.map(option=>typeof option==='string'?{id:option,english_name:option}:option);
+  const labels=new Map();
+  msLabels.set(id,labels);
+  optEl.replaceChildren();
+  for(const member of entries.sort((a,b)=>a.english_name.localeCompare(b.english_name))){
+    if(labels.has(member.id))continue;
+    const label=[member.english_name,member.arabic_name].filter(Boolean).join(' — ');
+    labels.set(member.id,label);
+    const row=document.createElement('label');
+    row.className='ms-option';
+    row.dataset.value=member.id;
+    row.dataset.search=[label,member.source_name,...(member.alternative_names||[]),...(member.historical_names||[])].join(' ').toLowerCase();
+    const box=document.createElement('input');
+    box.type='checkbox';
+    box.checked=msState[id].has(member.id);
+    row.classList.toggle('selected',box.checked);
+    box.addEventListener('change',()=>toggleMsOption(id,member.id));
+    row.append(box,document.createTextNode(' '+label));
+    optEl.append(row);
+  }
 }
 
 function toggleMs(id){
@@ -1058,7 +1081,7 @@ function toggleMs(id){
 function filterMs(input,dropId){
   const q=input.value.toLowerCase();
   document.querySelectorAll(`#${dropId} .ms-option`).forEach(opt=>{
-    opt.style.display=opt.textContent.toLowerCase().includes(q)?'flex':'none';
+    opt.style.display=opt.dataset.search.includes(q)?'flex':'none';
   });
 }
 
@@ -1069,7 +1092,7 @@ function toggleMsOption(id,value){
   updateMsTags(id);
   // Update checkbox
   document.querySelectorAll(`#${id}-opts .ms-option`).forEach(opt=>{
-    if(opt.textContent.trim()===value||opt.textContent.trim().startsWith(value)){
+    if(opt.dataset.value===value){
       const cb=opt.querySelector('input');
       if(cb)cb.checked=msState[id].has(value);
       opt.classList.toggle('selected',msState[id].has(value));
@@ -1082,7 +1105,23 @@ function updateMsTags(id){
   const tagsEl=document.getElementById(id+'-tags');
   const vals=msState[id]?Array.from(msState[id]):[];
   if(vals.length===0){tagsEl.innerHTML='<span style="color:var(--t2);font-size:11px">الكل</span>';return;}
-  tagsEl.innerHTML=vals.slice(0,3).map(v=>`<span class="ms-tag">${v.substring(0,12)} <span class="ms-tag-x" onclick="event.stopPropagation();toggleMsOption('${id}','${v.replace(/'/g,"\\'")}')">×</span></span>`).join('')+(vals.length>3?`<span style="font-size:10px;color:var(--t2)">+${vals.length-3}</span>`:'');
+  tagsEl.replaceChildren();
+  for(const value of vals.slice(0,3)){
+    const tag=document.createElement('span');
+    tag.className='ms-tag';
+    const label=msLabels.get(id)?.get(value)||value;
+    tag.title=label;
+    tag.textContent=label.slice(0,18)+' ';
+    const remove=document.createElement('button');
+    remove.type='button';
+    remove.className='ms-tag-x';
+    remove.setAttribute('aria-label','إزالة '+label);
+    remove.textContent='×';
+    remove.addEventListener('click',event=>{event.stopPropagation();toggleMsOption(id,value);});
+    tag.append(remove);
+    tagsEl.append(tag);
+  }
+  if(vals.length>3)tagsEl.append('+'+(vals.length-3));
 }
 
 function getMsValues(id){
@@ -1117,22 +1156,18 @@ async function loadFilters(){
     const sectors=await secR.json();
     const mts=await mtR.json();
 
-    // All 164 WTO members in dropdowns, with ● for those with actual cases
-    initMs('ms-complainant', parties.complainants||[]);
-    initMs('ms-respondent', parties.respondents||[]);
-    initMs('ms-third-party', parties.third_parties||[]);
+    const members=[...parties.members,{
+      id:'EU-EC',english_name:'European Union and European Communities (combined)',
+      arabic_name:'الاتحاد الأوروبي والجماعات الأوروبية (بحث مشترك)',
+    }];
+    for(const id of ['ms-complainant','ms-respondent','ms-third-party','ms-participant'])initMs(id,members);
     initMs('ms-agreement', Object.keys(ags));
     initMs('ms-sector', sectors);
 
-    const total = parties.complainants?.length || 0;
-    const withCases = (parties.with_cases_comp||[]).length + (parties.with_cases_resp||[]).length;
     document.getElementById('filter-info-txt').textContent=
-      `237 قضية (210 PDF + 27 جديدة) • 34 حقل • ${parties.complainants?.length||0} دولة • WTO 2026`;
-    document.getElementById('total-badge').textContent=`237 قضية`;
-    document.getElementById('total-badge').textContent=`${data.total || total} قضية`;
-
-    // Build country list for profiles section (use all WTO members)
-    buildCountryList(parties.all||[]);
+      `${parties.dispute_count} قضية رسمية • ${parties.members.filter(m=>m.kind==='member').length} عضو في منظمة التجارة العالمية`;
+    document.getElementById('total-badge').textContent=`${parties.dispute_count} قضية`;
+    buildCountryList(members);
   }catch(e){console.error('loadFilters',e);}
 }
 
@@ -1156,6 +1191,10 @@ async function openModal(ds){
       ['Circulation of AB Report',tl.ab_report],
       ['Adoption',tl.adoption],
     ].filter(([,v])=>v);
+    const roleText=role=>{
+      const values=cur.parties?.[role];
+      return values==null?'غير متاح في المصدر':values.map(party=>party.name).join('؛ ')||'لا يوجد';
+    };
     const compList=cur.complainant_list||[cur.complainant||'—'];
     const agHtml=(cur.agreements||[]).map(a=>`<span class="ag-chip" style="display:block;margin-bottom:2px">${a}</span>`).join('');
 
@@ -1179,6 +1218,10 @@ async function openModal(ds){
     document.getElementById('m-fields-grid').innerHTML=[
       ['الدولة الشاكية',cur.complainant||'—'],
       ['الدولة المدعى عليها',cur.respondent||'—'],
+      ['الأطراف الثالثة في الإجراءات الأصلية',roleText('original_third_parties')],
+      ['الأطراف الثالثة في إجراءات الامتثال',roleText('compliance_third_parties')],
+      ['طلبات الانضمام إلى المشاورات',roleText('other_participants')],
+      ['تاريخ التحقق من الأطراف',cur.party_verification?.verified_on||'—'],
       ['سنة الاعتماد',cur.year||'—'],
       ['رمز DS',cur.ds_number],
       ['الاسم المختصر',cur.short_title||cur.title||'—'],
@@ -1371,7 +1414,7 @@ function filterSaudi(q){
   document.querySelectorAll('#sec-saudi .btn').forEach(b=>b.classList.remove('act'));
   event.target.classList.add('act');
   if(!q){loadSaudi();return;}
-  fetch('/api/disputes?q='+encodeURIComponent(q)+'&per_page=50').then(r=>r.json()).then(d=>renderCards2(d.disputes||[],'saudi-grid'));
+  fetch('/api/disputes?q='+encodeURIComponent(q)+'&participant_id=SAU&per_page=50').then(r=>r.json()).then(d=>renderCards2(d.disputes||[],'saudi-grid'));
 }
 
 function renderCards2(arr,id){
@@ -1380,6 +1423,7 @@ function renderCards2(arr,id){
   const roleBadge = r => {
     if(r==='complainant') return '<span class="badge badge-red" style="font-size:9px">⚔️ شاكية</span>';
     if(r==='respondent')  return '<span class="badge badge-orange" style="font-size:9px">🛡️ مدعى عليها</span>';
+    if(r==='participant') return '<span class="badge badge-blue">مشارك إجرائي</span>';
     if(r==='third_party') return '<span class="badge badge-blue" style="font-size:9px">👁️ طرف ثالث</span>';
     return '';
   };
@@ -1407,35 +1451,48 @@ function renderCards2(arr,id){
 // COUNTRY PROFILES
 // ══════════════════════════════════════════════════════════
 let allCountries=[];
-function buildCountryList(countries){
-  if(countries&&countries.length) allCountries=countries;
-  if(!allCountries.length) return;
-  const quick=['United States','China','European Union','India','Saudi Arabia','Brazil','Japan','Korea'];
-  document.getElementById('quick-countries').innerHTML=quick.map(c=>`<button class="btn btn-ghost btn-sm" onclick="loadCountry('${c}')">${c}</button>`).join('');
-  renderCountryList(allCountries);
+function buildCountryList(members){
+  if(members)allCountries=members;
+  const quick=['USA','CHN','EU','IND','SAU','BRA','JPN','KOR'];
+  const parent=document.getElementById('quick-countries');
+  parent.replaceChildren();
+  for(const id of quick){
+    const member=allCountries.find(item=>item.id===id);
+    if(member)parent.append(countryButton(member));
+  }
+  filterCountryList();
+}
+
+function countryButton(member){
+  const button=document.createElement('button');
+  button.className='btn btn-ghost btn-sm';
+  button.textContent=member.english_name;
+  button.onclick=()=>loadCountry(member.id);
+  return button;
 }
 
 function filterCountryList(){
   const q=document.getElementById('country-search').value.toLowerCase();
-  renderCountryList(allCountries.filter(c=>c.toLowerCase().includes(q)));
+  const matches=allCountries.filter(member=>[
+    member.english_name,member.arabic_name,member.source_name,
+    ...(member.alternative_names||[]),...(member.historical_names||[]),
+  ].some(label=>label?.toLowerCase().includes(q)));
+  document.getElementById('country-list').replaceChildren(...matches.slice(0,60).map(countryButton));
 }
 
-function renderCountryList(countries){
-  document.getElementById('country-list').innerHTML=countries.slice(0,60).map(c=>`
-    <button onclick="loadCountry('${c}')" style="padding:6px 10px;background:rgba(255,255,255,.03);border:1px solid var(--b0);border-radius:var(--r);color:var(--t1);font-size:12px;cursor:pointer;text-align:right;font-family:var(--font-ar);transition:all .15s" onmouseover="this.style.borderColor='var(--b1)'" onmouseout="this.style.borderColor='var(--b0)'">${c}</button>`).join('');
-}
-
-async function loadCountry(name){
+async function loadCountry(id){
+  const name=allCountries.find(item=>item.id===id)?.english_name||id;
   document.getElementById('country-profile').style.display='block';
   document.getElementById('cp-header').innerHTML=`<div class="spin"></div><div style="font-size:14px;color:var(--t1);margin-right:10px">جارٍ تحميل ملف ${name}...</div>`;
   try{
-    const r=await fetch('/api/country/'+encodeURIComponent(name));
+    const r=await fetch('/api/country/'+encodeURIComponent(id));
     const d=await r.json();
     // Header
     const roles=[];
     if(d.as_complainant.total) roles.push(`شاكية (${d.as_complainant.total})`);
     if(d.as_respondent.total) roles.push(`مدعى عليها (${d.as_respondent.total})`);
     if(d.as_third_party.total) roles.push(`طرف ثالث (${d.as_third_party.total})`);
+    if(d.as_other_participant.total) roles.push(`مشارك إجرائي (${d.as_other_participant.total})`);
     document.getElementById('cp-header').innerHTML=`
       <div style="font-size:2rem">🌍</div>
       <div style="flex:1">
@@ -1448,9 +1505,10 @@ async function loadCountry(name){
       {v:d.as_complainant.total,l:'كشاكية'},
       {v:d.as_respondent.total,l:'مدعى عليها'},
       {v:d.as_third_party.total,l:'طرف ثالث'},
+      {v:d.as_other_participant.total,l:'مشارك إجرائي'},
       {v:d.total_involvement,l:'إجمالي المشاركة'},
       {v:d.active_cases,l:'قضايا نشطة'},
-    ].map(({v,l})=>`<div class="cstat" onclick="filterByCountry('${name}')"><div class="cstat-val">${v}</div><div class="cstat-lbl">${l}</div></div>`).join('');
+    ].map(({v,l})=>`<div class="cstat" onclick="filterByCountry('${id}')"><div class="cstat-val">${v}</div><div class="cstat-lbl">${l}</div></div>`).join('');
 
     // Charts
     renderBar('cp-vs',d.opponents_vs,7);
@@ -1463,6 +1521,7 @@ async function loadCountry(name){
       ...d.as_complainant.cases.map(c=>({...c,role:'شاكية'})),
       ...d.as_respondent.cases.map(c=>({...c,role:'مدعى عليها'})),
       ...d.as_third_party.cases.map(c=>({...c,role:'طرف ثالث'})),
+      ...d.as_other_participant.cases.map(c=>({...c,role:'مشارك إجرائي'})),
     ].sort((a,b)=>(b.year||0)-(a.year||0));
     document.getElementById('cp-tbody').innerHTML=allCases.map(c=>`
       <tr onclick="openModal('${c.ds_number}')" style="cursor:pointer">
@@ -1478,10 +1537,11 @@ async function loadCountry(name){
   }catch(e){document.getElementById('cp-header').innerHTML=`<p style="color:var(--ar)">خطأ: ${e.message}</p>`;}
 }
 
-function filterByCountry(name){
+function filterByCountry(id){
   showSec('search');
-  document.getElementById('sq').value=name;
-  runSearch();
+  clearAll(false);
+  setLogic('AND',false);
+  toggleMsOption('ms-participant', id);
 }
 
 // ══════════════════════════════════════════════════════════
@@ -1522,10 +1582,14 @@ function updateMsg(id,txt){const el=document.getElementById(id);if(el){el.textCo
 // ══════════════════════════════════════════════════════════
 // EXPORT
 // ══════════════════════════════════════════════════════════
-function buildExportQS(){
-  const p=getParams();
-  return new URLSearchParams(Object.fromEntries(Object.entries(p).filter(([,v])=>v))).toString();
+function searchParams(values){
+  const params=new URLSearchParams();
+  for(const [key,value] of Object.entries(values)){
+    for(const item of Array.isArray(value)?value:[value])if(item)params.append(key,item);
+  }
+  return params;
 }
+function buildExportQS(){return searchParams(getParams()).toString();}
 function exportCSV(){tradePages.download('/api/export/csv?'+buildExportQS()+'&per_page=999');}
 function exportJSON(){tradePages.download('/api/export/json?'+buildExportQS()+'&per_page=999');}
 function printResults(){window.print();}

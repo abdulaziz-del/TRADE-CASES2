@@ -1,0 +1,59 @@
+name: Verify and synchronize WTO dispute parties
+
+on:
+  schedule:
+    - cron: '21 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: wto-party-sync
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Fetch every official case and verify parties
+        run: |
+          python wto_party_audit.py --report "$RUNNER_TEMP/wto-party-audit.json"
+          cp "$RUNNER_TEMP/wto-party-audit.json" data/wto_party_audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wto-party-audit
+          path: ${{ runner.temp }}/wto-party-audit.json
+          if-no-files-found: ignore
+      - run: python -m unittest discover -s tests
+      - run: python pages/build.py docs
+      - run: node tests/pages-party-search.cjs docs
+      - name: Open a review pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data docs; then exit 0; fi
+          if gh pr list --state open --json headRefName --jq '.[] | .headRefName' | grep -q '^automation/wto-parties-'; then
+            echo "A WTO synchronization pull request is already open."
+            exit 0
+          fi
+          branch="automation/wto-parties-${GITHUB_RUN_ID}"
+          git switch -c "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/wto_disputes_official.json data/wto_party_audit.json docs
+          git commit -m "Verify and synchronize WTO dispute parties"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Verify and synchronize WTO dispute parties" \
+            --body "Every indexed WTO case page was retrieved and the party checks and Pages tests passed. Review the attached audit metrics and dataset before merging."

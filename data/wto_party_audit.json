@@ -1,0 +1,29 @@
+{
+  "verified_on": "2026-12-06",
+  "official_index": "https://www.wto.org/english/tratop_e/dispu_e/find_dispu_cases_e.htm",
+  "structured_sources": {
+    "cases": "/library/disputes/dispute_case_arrays_e.js",
+    "dates": "/library/disputes/ds_dates_array.js",
+    "arrays": "/library/disputes/dispute_arrays_e.js",
+    "countries": "/library/news/news_vars_e.js",
+    "renderer": "/library/disputes/dispute_code.js"
+  },
+  "audited": 646,
+  "verified_structured_roles": 646,
+  "corrected_complainants": 378,
+  "corrected_respondents": 477,
+  "corrected_third_parties": 377,
+  "corrected_source_links": 0,
+  "duplicates_removed": 84,
+  "unresolved_records": {},
+  "failed_case_pages": [],
+  "source_gaps": {
+    "DS95": {
+      "reason": "Key facts lists Japan, the DS95 complainant. WTO's DS88 summary identifies Japan as a third party in DS88. No independent DS95 original-panel list is identified on the DS95 page.",
+      "related_source": "https://www.wto.org/english/tratop_e/dispu_e/cases_e/ds88_e.htm",
+      "evidence": "On 8 September 1998, Japan requested the establishment of a panel. At its meeting on 21 October 1998, the DSB established a panel. The DSB agreed that pursuant to Article 9.1 of the DSU, a single panel would examine this dispute together with DS88. On 10 February 1999, the Chair of the panel informed the DSB that, at the request of the complainants, the panel agreed, pursuant to Article 12.12 of the DSU, to suspend the panel proceedings. The Chair of the panel noted that this request was made in the context of the issuance of a court ruling in the United States barring the implementation of the measure at issue."
+    }
+  },
+  "fully_verified": 645,
+  "unresolved_count": 1
+}

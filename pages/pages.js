@@ -31,6 +31,11 @@ const tradePages = (() => {
     };
   }
 
+  function resolveMember(value, aliases) {
+    const key = value.normalize("NFKC").toLowerCase().trim().replace(/\s+/g," ");
+    return Object.hasOwn(aliases,key) ? aliases[key] : undefined;
+  }
+
   async function search(params) {
     const param = (name) => params.get(name) || "";
     const checks = [];
@@ -64,18 +69,21 @@ const tradePages = (() => {
     ));
 
     const sector = (item, value) => lower(item.sector).includes(lower(value));
-    const exact = (left, right) => lower(left).trim() === lower(right).trim();
-    const complainant = (item, value) => (item.complainant_list || []).some((name) => exact(name, value));
-    const respondent = (item, value) => exact(item.respondent, value);
-    const thirdParty = (item, value) => (item.third_parties || []).some((name) => exact(name, value));
     add("sector", sector);
     addList("sectors", sector);
-    add("complainant", complainant);
-    addList("complainants", complainant);
-    add("respondent", respondent);
-    addList("respondents", respondent);
-    add("third_party", thirdParty);
-    addList("third_parties", thirdParty);
+    const {aliases,groups,role_filters} = (await load("routes")).parties;
+    for (const [key,roles] of Object.entries(role_filters)) {
+      const plural = key === "third_party" ? "third_parties" : key + "s";
+      const values = [...params.getAll(key + "_id"), param(key), ...param(plural).split(";")]
+        .map(value => value.trim()).filter(Boolean);
+      if (values.length) {
+        const ids = new Set(values.flatMap(value => Object.hasOwn(groups,value) ?
+          groups[value] : [resolveMember(value,aliases)]));
+        ids.delete(undefined);
+        checks.push(item => roles.some(role => (item.parties[role] || [])
+          .some(party => ids.has(party.member_id))));
+      }
+    }
     add("status", (item, value) => lower(item.stage ?? item.status).includes(lower(value)));
     add("measure_type", (item, value) => lower(item.measure_type).includes(lower(value)));
     add("saudi_relevance", (item, value) => item.saudi_relevance === value.toUpperCase());
@@ -123,10 +131,12 @@ const tradePages = (() => {
     if (route.startsWith("country/")) {
       const name = decodeURIComponent(route.slice("country/".length));
       const countries = await load("countries");
-      if (!Object.hasOwn(countries, name)) return missing();
-      const profile = structuredClone(countries[name]);
+      const {aliases} = (await load("routes")).parties;
+      const id = Object.hasOwn(countries, name) ? name : resolveMember(name, aliases);
+      if (!id || !Object.hasOwn(countries, id)) return missing();
+      const profile = structuredClone(countries[id]);
       const index = await caseIndex();
-      for (const role of ["as_complainant", "as_respondent", "as_third_party"]) {
+      for (const role of ["as_complainant", "as_respondent", "as_third_party", "as_other_participant"]) {
         profile[role].cases = profile[role].cases.map((id) => index.get(id));
       }
       return json(profile);
@@ -149,7 +159,7 @@ const tradePages = (() => {
     const routes = await load("routes");
     if (route === "saudi-watch") {
       const index = await caseIndex();
-      return json({...routes[route], disputes: routes[route].disputes.map((id) => index.get(id))});
+      return json({...routes[route], disputes: routes[route].disputes.map(([id,role]) => ({...index.get(id),_sa_role:role}))});
     }
     return Object.hasOwn(routes, route) ? json(routes[route]) : missing();
   }

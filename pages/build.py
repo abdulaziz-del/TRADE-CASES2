@@ -55,15 +55,15 @@ def build(output):
         cases = get("disputes?sort_by=ds&per_page=10000")["disputes"]
         if not health["official_data_loaded"] or len(cases) != health["total_disputes"]:
             raise RuntimeError("The official WTO dataset did not load completely")
-        countries = sorted(set(routes["parties"]["all"]) | {"Korea"})
+        countries = sorted({member["id"] for member in routes["parties"]["members"]} | routes["parties"]["groups"].keys())
         profiles = {}
         for country in countries:
             profile = get("country/" + country)
-            for role in ("as_complainant", "as_respondent", "as_third_party"):
+            for role in ("as_complainant", "as_respondent", "as_third_party", "as_other_participant"):
                 profile[role]["cases"] = [case["ds_number"] for case in profile[role]["cases"]]
             profiles[country] = profile
         routes["saudi-watch"]["disputes"] = [
-            case["ds_number"] for case in routes["saudi-watch"]["disputes"]
+            (case["ds_number"], case["_sa_role"]) for case in routes["saudi-watch"]["disputes"]
         ]
 
         export = client.get("/api/export/csv?sort_by=ds&per_page=10000")

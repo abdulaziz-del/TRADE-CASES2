@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-06",
+  "verified_on": "2026-12-07",
   "official_index": "https://www.wto.org/english/tratop_e/dispu_e/find_dispu_cases_e.htm",
   "structured_sources": {
     "cases": "/library/disputes/dispute_case_arrays_e.js",
@@ -10,9 +10,9 @@
   },
   "audited": 646,
   "verified_structured_roles": 646,
-  "corrected_complainants": 378,
-  "corrected_respondents": 477,
-  "corrected_third_parties": 377,
+  "corrected_complainants": 0,
+  "corrected_respondents": 0,
+  "corrected_third_parties": 0,
   "corrected_source_links": 0,
   "duplicates_removed": 84,
   "unresolved_records": {},

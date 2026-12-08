@@ -346,6 +346,10 @@ const ITAD = (() => {
             source.status+" · "+t("المستورد","Imported")+" "+source.imported+
             " · "+t("حجم المصدر","Source inventory")+" "+(source.inventory??missing()));
     }
+    const template = el("a",t("تنزيل قالب Excel للمراجعة","Download Excel intake template"),"btn btn-ghost btn-sm");
+    template.href="./itad-intake.xlsx";
+    template.download="itad-intake.xlsx";
+    box.append(template);
     box.append(el("p",t("النصوص المفهرسة مقتطفات. الملفات الخاصة تراجع محليًا خارج الموقع العام.",
       "Indexed text consists of excerpts. Private drafts are reviewed locally outside the public site.")));
   }

@@ -2277,6 +2277,15 @@ def itad_snapshot():
         return jsonify({"error": "Agreement snapshot unavailable"}), 503
 
 
+@app.route("/itad-intake.xlsx")
+def itad_intake_template():
+    from itad.template import workbook
+
+    return send_file(io.BytesIO(workbook()),
+                     mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                     as_attachment=True, download_name="itad-intake.xlsx")
+
+
 @app.route("/itad.js")
 def itad_script():
     return send_file("itad/explorer.js", mimetype="application/javascript")

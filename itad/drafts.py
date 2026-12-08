@@ -1,5 +1,6 @@
 """Local, opt-in intake of unpublished documents. No drafts enter the public snapshot."""
 import argparse
+from io import BytesIO
 from contextlib import closing
 from hashlib import sha256
 import json
@@ -7,6 +8,8 @@ from pathlib import Path
 import re
 import sqlite3
 import subprocess
+import xml.etree.ElementTree as ET
+from zipfile import BadZipFile, ZipFile
 from tempfile import TemporaryDirectory
 
 from bs4 import BeautifulSoup
@@ -15,7 +18,67 @@ MAX_SIZE = 8 * 1024 * 1024
 MAX_TEXT = 500_000
 
 
-def extract(path):
+def read_xml(archive, filename):
+    entry = archive.getinfo(filename)
+    if entry.file_size > MAX_SIZE:
+        raise ValueError("Office XML member exceeds expanded size limit")
+    value = archive.read(entry).decode("utf-8-sig")
+    if re.search(r"<!DOCTYPE|<!ENTITY", value, re.I):
+        raise ValueError("Office XML declarations may not define entities")
+    return ET.fromstring(value)
+
+
+def office_text(content, suffix):
+    # Inspect standard text XML only. Never extract archives to disk or fetch relationships.
+    try:
+        with ZipFile(BytesIO(content)) as archive:
+            entries = archive.infolist()
+            if len(entries) > 400 or sum(entry.file_size for entry in entries) > 32 * 1024 * 1024:
+                raise ValueError("Office archive exceeds expansion limits")
+            if suffix == ".docx":
+                root = read_xml(archive,"word/document.xml")
+                return "\n".join("".join(node.text or "" for node in paragraph.findall(".//{*}t"))
+                                  for paragraph in root.findall(".//{*}p"))
+            shared = []
+            names = set(archive.namelist())
+            if "xl/sharedStrings.xml" in names:
+                for item in read_xml(archive,"xl/sharedStrings.xml").findall("{*}si"):
+                    shared.append("".join(node.text or "" for node in item.findall(".//{*}t")))
+            sheets = sorted(name for name in names if re.fullmatch(r"xl/worksheets/sheet\d+\.xml",name))
+            if not sheets:
+                raise ValueError("No worksheet XML found")
+            rows = []
+            for name in sheets:
+                for row in read_xml(archive,name).findall(".//{*}row"):
+                    values = []
+                    for cell in row.findall("{*}c"):
+                        value = cell.findtext("{*}v",default="")
+                        if cell.get("t") == "s":
+                            value = shared[int(value)]
+                        elif cell.get("t") == "inlineStr":
+                            value = "".join(node.text or "" for node in cell.findall(".//{*}t"))
+                        values.append(value)
+                    rows.append("\t".join(values))
+            return "\n".join(rows)
+    except (BadZipFile, KeyError, IndexError, ET.ParseError) as exc:
+        raise ValueError("Invalid Office package") from exc
+
+
+def ocr_first_pages(pdf, directory, language):
+    if not re.fullmatch(r"[a-z]{3}(?:\+[a-z]{3}){0,2}",language):
+        raise ValueError("Specify installed OCR language codes such as eng or ara+eng")
+    image_prefix = Path(directory) / "ocr"
+    subprocess.run(["pdftoppm","-f","1","-l","10","-scale-to","1800","-gray","-png",
+                    str(pdf),str(image_prefix)],check=True,capture_output=True,timeout=20)
+    pages = []
+    for image in sorted(Path(directory).glob("ocr-*.png")):
+        process = subprocess.run(["tesseract",str(image),"stdout","-l",language],
+                                 check=True,capture_output=True,timeout=10)
+        pages.append(process.stdout.decode("utf-8"))
+    return "\n".join(pages)
+
+
+def extract(path, *, ocr_language=None):
     with path.open("rb") as handle:
         content = handle.read(MAX_SIZE + 1)
     if len(content) > MAX_SIZE:
@@ -32,7 +95,11 @@ def extract(path):
                 ["pdftotext","-f","1","-l","100","-enc","UTF-8",str(staged),"-"],
                 check=True,capture_output=True,timeout=15,
             )
-        text = process.stdout.decode("utf-8")
+            text = process.stdout.decode("utf-8")
+            if not text.strip() and ocr_language:
+                text = ocr_first_pages(staged, dir_path, ocr_language)
+    elif suffix in {".docx",".xlsx"}:
+        text = office_text(content,suffix)
     elif suffix in {".txt",".csv",".json",".html"}:
         text = content.decode("utf-8-sig", errors="strict")
         if suffix == ".json":
@@ -43,7 +110,7 @@ def extract(path):
                 tag.decompose()
             text = soup.get_text("\n", strip=True)
     else:
-        raise ValueError("Supported local formats are PDF, TXT, CSV, JSON and HTML")
+        raise ValueError("Supported local formats are PDF, DOCX, XLSX, TXT, CSV, JSON and HTML")
     if not text.strip():
         raise ValueError("No extractable text. Review or OCR this document separately.")
     if len(text) > MAX_TEXT:
@@ -71,6 +138,7 @@ def main():
     commands = parser.add_subparsers(dest="command",required=True)
     stage = commands.add_parser("stage")
     stage.add_argument("files",type=Path,nargs="+")
+    stage.add_argument("--ocr-language",help="Optional OCR of the first ten pages of an image-only PDF")
     review = commands.add_parser("review")
     review.add_argument("sha256")
     review.add_argument("--corrections",type=Path)
@@ -80,7 +148,7 @@ def main():
         parser.error("Keep the private database outside the repository and hosting roots.")
     args.db.touch(mode=0o600,exist_ok=True)
     if args.command == "stage":
-        staged = [extract(path) for path in args.files]
+        staged = [extract(path, ocr_language=args.ocr_language) for path in args.files]
         print(json.dumps({"staged":store(args.db,staged),"files":[{k:v for k,v in row.items() if k!="text"} for row in staged]},ensure_ascii=False))
         return
     with closing(sqlite3.connect(args.db)) as db, db:

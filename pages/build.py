@@ -90,6 +90,11 @@ def build(output):
         write("similar.json", similar)
         shutil.copyfile(ROOT / "saudi_watch" / "watch.js", output / "saudi-watch.js")
         shutil.copyfile(ROOT / "itad" / "explorer.js", output / "itad.js")
+        with client.get("/itad-intake.xlsx") as template:
+            if template.status_code != 200:
+                raise RuntimeError("Failed to build the ITAD intake template")
+            (output / "itad-intake.xlsx").write_bytes(template.data)
+            digest.update(template.data)
         digest.update((output / "itad.js").read_bytes())
         digest.update((output / "pages.js").read_bytes())
         digest.update((output / "saudi-watch.js").read_bytes())

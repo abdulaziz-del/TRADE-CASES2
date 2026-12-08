@@ -3,6 +3,7 @@ from pathlib import Path
 import shutil
 import sqlite3
 from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 import unittest
 from unittest.mock import patch
 
@@ -13,6 +14,7 @@ from itad import DB, public_snapshot
 from itad.drafts import extract, store
 from itad.research import answer, retrieve
 from itad.sync import extract_articles, publish
+from itad.template import HEADERS, workbook
 
 
 def sample_pdf():
@@ -109,6 +111,26 @@ class ITADTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 extract(pdf)
         self.assertNotIn("Test PDF",str(public_snapshot()))
+
+    def test_private_office_extraction_ignores_relationships_and_rejects_entities(self):
+        with TemporaryDirectory() as directory:
+            file = Path(directory) / "sample.docx"
+            with ZipFile(file,"w") as archive:
+                archive.writestr("word/document.xml", '<document><p><r><t>Article 1 – Draft</t></r></p></document>')
+                archive.writestr("word/_rels/document.xml.rels", "https://example.invalid/untrusted")
+            self.assertEqual(extract(file)["headings"], ["Article 1 – Draft"])
+            sheet = Path(directory) / "sample.xlsx"
+            with ZipFile(sheet,"w") as archive:
+                archive.writestr("xl/sharedStrings.xml", '<sst><si><t>Agreement</t></si></sst>')
+                archive.writestr("xl/worksheets/sheet1.xml", '<worksheet><sheetData><row><c t="s"><v>0</v></c><c t="inlineStr"><is><t>Saudi Arabia</t></is></c></row></sheetData></worksheet>')
+            self.assertEqual(extract(sheet)["text"], "Agreement\tSaudi Arabia")
+            sheet.write_bytes(workbook())
+            self.assertEqual(extract(sheet)["text"].split("\t"),list(HEADERS))
+            self.assertEqual(workbook(),sheet.read_bytes())
+            with ZipFile(file,"w") as archive:
+                archive.writestr("word/document.xml", '<!DOCTYPE doc [<!ENTITY bad "value">]><doc/>')
+            with self.assertRaisesRegex(ValueError,"entities"):
+                extract(file)
 
     def test_new_routes_and_preservation(self):
         baseline=copy.deepcopy(app.WTO_DISPUTES)

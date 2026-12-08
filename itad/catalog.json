@@ -1,0 +1,238 @@
+[
+  {
+    "id": "WTO",
+    "title": "Marrakesh Agreement Establishing the World Trade Organization",
+    "arabic": "اتفاق مراكش المنشئ لمنظمة التجارة العالمية",
+    "index_link": "/english/docs_e/legal_e/marag_e.htm",
+    "identity": "establishing the world trade organization",
+    "types": [
+      "wto-multilateral"
+    ]
+  },
+  {
+    "id": "GATT",
+    "title": "General Agreement on Tariffs and Trade 1994",
+    "arabic": "الاتفاق العام بشأن التعريفات الجمركية والتجارة 1994",
+    "index_link": "/english/docs_e/legal_e/gatt94_e.htm",
+    "identity": "general agreement on tariffs and trade 1994",
+    "types": [
+      "wto-multilateral"
+    ]
+  },
+  {
+    "id": "AG",
+    "title": "Agreement on Agriculture",
+    "arabic": "اتفاق الزراعة",
+    "index_link": "/english/docs_e/legal_e/ag_e.htm",
+    "identity": "agreement on agriculture",
+    "types": [
+      "wto-multilateral"
+    ]
+  },
+  {
+    "id": "SPS",
+    "title": "Agreement on the Application of Sanitary and Phytosanitary Measures",
+    "arabic": "اتفاق تدابير الصحة والصحة النباتية",
+    "index_link": "/english/docs_e/legal_e/sps_e.htm",
+    "identity": "sanitary and phytosanitary measures",
+    "types": [
+      "wto-multilateral"
+    ]
+  },
+  {
+    "id": "TBT",
+    "title": "Agreement on Technical Barriers to Trade",
+    "arabic": "اتفاق العوائق الفنية أمام التجارة",
+    "index_link": "/english/docs_e/legal_e/tbt_e.htm",
+    "identity": "technical barriers to trade",
+    "types": [
+      "wto-multilateral"
+    ]
+  },
+  {
+    "id": "TRIMS",
+    "title": "Agreement on Trade-Related Investment Measures",
+    "arabic": "اتفاق تدابير الاستثمار المتصلة بالتجارة",
+    "index_link": "/english/docs_e/legal_e/trims_e.htm",
+    "identity": "trade-related investment measures",
+    "types": [
+      "wto-multilateral",
+      "investment-provisions"
+    ]
+  },
+  {
+    "id": "ADA",
+    "title": "Agreement on Implementation of Article VI of GATT 1994",
+    "arabic": "اتفاق مكافحة الإغراق",
+    "index_link": "/english/docs_e/legal_e/adp_e.htm",
+    "identity": "implementation of article vi",
+    "types": [
+      "wto-multilateral"
+    ]
+  },
+  {
+    "id": "CVA",
+    "title": "Agreement on Implementation of Article VII of GATT 1994",
+    "arabic": "اتفاق التقييم الجمركي",
+    "index_link": "/english/docs_e/legal_e/cv_e.htm",
+    "identity": "implementation of article vii",
+    "types": [
+      "wto-multilateral"
+    ]
+  },
+  {
+    "id": "PSI",
+    "title": "Agreement on Preshipment Inspection",
+    "arabic": "اتفاق التفتيش قبل الشحن",
+    "index_link": "/english/docs_e/legal_e/psi_e.htm",
+    "identity": "preshipment inspection",
+    "types": [
+      "wto-multilateral"
+    ]
+  },
+  {
+    "id": "ROO",
+    "title": "Agreement on Rules of Origin",
+    "arabic": "اتفاق قواعد المنشأ",
+    "index_link": "/english/docs_e/legal_e/ro_e.htm",
+    "identity": "rules of origin",
+    "types": [
+      "wto-multilateral"
+    ]
+  },
+  {
+    "id": "ILP",
+    "title": "Agreement on Import Licensing Procedures",
+    "arabic": "اتفاق إجراءات تراخيص الاستيراد",
+    "index_link": "/english/docs_e/legal_e/lic_e.htm",
+    "identity": "import licensing procedures",
+    "types": [
+      "wto-multilateral"
+    ]
+  },
+  {
+    "id": "SCM",
+    "title": "Agreement on Subsidies and Countervailing Measures",
+    "arabic": "اتفاق الدعم والتدابير التعويضية",
+    "index_link": "/english/docs_e/legal_e/scm_e.htm",
+    "identity": "subsidies and countervailing measures",
+    "types": [
+      "wto-multilateral"
+    ]
+  },
+  {
+    "id": "SG",
+    "title": "Agreement on Safeguards",
+    "arabic": "اتفاق التدابير الوقائية",
+    "index_link": "/english/docs_e/legal_e/sg_e.htm",
+    "identity": "agreement on safeguards",
+    "types": [
+      "wto-multilateral"
+    ]
+  },
+  {
+    "id": "TFA",
+    "title": "Agreement on Trade Facilitation",
+    "arabic": "اتفاق تيسير التجارة",
+    "index_link": "/english/docs_e/legal_e/tfa_e.htm",
+    "identity": "trade facilitation",
+    "types": [
+      "wto-multilateral"
+    ]
+  },
+  {
+    "id": "GATS",
+    "title": "General Agreement on Trade in Services",
+    "arabic": "الاتفاق العام بشأن التجارة في الخدمات",
+    "index_link": "/english/docs_e/legal_e/gats_e.htm",
+    "identity": "general agreement on trade in services",
+    "types": [
+      "wto-multilateral",
+      "services"
+    ]
+  },
+  {
+    "id": "TRIPS",
+    "title": "Agreement on Trade-Related Aspects of Intellectual Property Rights",
+    "arabic": "اتفاق جوانب حقوق الملكية الفكرية المتصلة بالتجارة",
+    "index_link": "/english/docs_e/legal_e/31bis_trips_01_e.htm",
+    "identity": "trade-related aspects of intellectual property rights",
+    "types": [
+      "wto-multilateral",
+      "ip"
+    ]
+  },
+  {
+    "id": "DSU",
+    "title": "Understanding on Rules and Procedures Governing the Settlement of Disputes",
+    "arabic": "تفاهم تسوية المنازعات",
+    "index_link": "/english/docs_e/legal_e/dsu_e.htm",
+    "identity": "rules and procedures governing the settlement of disputes",
+    "types": [
+      "wto-multilateral",
+      "dispute-settlement"
+    ]
+  },
+  {
+    "id": "TPRM",
+    "title": "Trade Policy Review Mechanism",
+    "arabic": "آلية استعراض السياسات التجارية",
+    "index_link": "/english/docs_e/legal_e/tprm_e.htm",
+    "identity": "trade policy review mechanism",
+    "types": [
+      "wto-multilateral"
+    ]
+  },
+  {
+    "id": "GPA",
+    "title": "Revised Agreement on Government Procurement",
+    "arabic": "اتفاق المشتريات الحكومية المعدّل",
+    "index_link": "/english/docs_e/legal_e/gpa_e.htm",
+    "identity": "agreement on government procurement",
+    "types": [
+      "wto-plurilateral",
+      "procurement"
+    ]
+  },
+  {
+    "id": "TCA",
+    "title": "Agreement on Trade in Civil Aircraft",
+    "arabic": "اتفاق التجارة في الطائرات المدنية",
+    "index_link": "/english/docs_e/legal_e/tca_e.htm",
+    "identity": "trade in civil aircraft",
+    "types": [
+      "wto-plurilateral"
+    ]
+  },
+  {
+    "id": "FISH",
+    "title": "Agreement on Fisheries Subsidies",
+    "arabic": "اتفاق دعم مصايد الأسماك",
+    "index_link": "/english/docs_e/legal_e/fish_e.htm",
+    "identity": "fisheries subsidies",
+    "types": [
+      "wto-multilateral",
+      "amendment-protocol"
+    ]
+  },
+  {
+    "id": "MP",
+    "title": "Marrakesh Protocol to the General Agreement on Tariffs and Trade 1994",
+    "arabic": "بروتوكول مراكش الملحق باتفاقية الجات 1994",
+    "index_link": "/english/docs_e/legal_e/marrakesh_protocol_e.htm",
+    "identity": "marrakesh protocol",
+    "types": [
+      "protocol"
+    ]
+  },
+  {
+    "id": "ATC",
+    "title": "Agreement on Textiles and Clothing",
+    "arabic": "اتفاق المنسوجات والملابس",
+    "index_link": "/english/docs_e/legal_e/16-tex_e.htm",
+    "identity": "agreement on textiles and clothing",
+    "types": [
+      "wto-multilateral"
+    ]
+  }
+]

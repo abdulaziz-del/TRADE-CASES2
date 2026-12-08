@@ -42,6 +42,7 @@ jobs:
       - run: python pages/build.py docs
       - run: node tests/pages-party-search.cjs docs
       - run: node tests/saudi-watch-pages.cjs docs
+      - run: node tests/itad-pages.cjs docs
       - name: Open a review pull request
         env:
           GH_TOKEN: ${{ github.token }}

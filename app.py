@@ -23,9 +23,9 @@ except ImportError:
 
 app = Flask(__name__)
 AI_ORIGIN = os.environ.get("AI_ALLOWED_ORIGIN", "https://abdulaziz-del.github.io")
-PAID_AI_ROUTES = {"analyze", "compare", "memo", "risk", "chat"}
+PAID_AI_ROUTES = {"analyze", "compare", "memo", "risk", "chat", "legal-research"}
 CORS(app, resources={
-    r"/api/ai/(analyze|compare|memo|risk|chat)$": {"origins": [AI_ORIGIN]},
+    r"/api/ai/(analyze|compare|memo|risk|chat|legal-research)$": {"origins": [AI_ORIGIN]},
     r"/*": {"origins": "*"},
 })
 AI_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-6")
@@ -325,7 +325,17 @@ def validate_ai_request():
 
     def valid_ds(value):
         return isinstance(value, str) and len(value) <= 12
-    if route == "compare":
+    if route == "legal-research":
+        from itad.research import MODES
+
+        query, ids, mode = body.get("question"), body.get("agreements", []), body.get("mode", "research")
+        valid = (
+            isinstance(mode, str) and mode in MODES and isinstance(query, str) and 2 <= len(query.strip()) <= 1800
+            and isinstance(ids, list) and len(ids) <= 5
+            and all(isinstance(item, str) and re.fullmatch(r"[A-Z0-9-]{1,24}", item) for item in ids)
+            and (mode != "comparison" or len(set(ids)) >= 2)
+        )
+    elif route == "compare":
         numbers = body.get("ds_numbers")
         valid = isinstance(numbers, list) and 2 <= len(numbers) <= 5 and all(map(valid_ds, numbers))
     elif route == "chat":
@@ -378,7 +388,8 @@ INDEX_HTML = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WTO Dispute Intelligence Platform — Professional Edition</title>
+<title>International Trade Agreements &amp; Disputes Platform | منصة الاتفاقيات وقضايا التجارة الدولية</title>
+<meta name="description" content="International Trade Agreements &amp; Disputes Platform (ITAD): official treaty texts, WTO trade disputes and Saudi Watch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -680,6 +691,23 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 .sw-chart-row meter{width:100%}
 .sw-filters{margin:12px 0}
 .sw-filters select[multiple]{min-height:78px;max-width:100%}
+
+.itad-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.itad-footer{padding:20px;text-align:center;color:var(--t1);font-size:12px}
+.itad-card{margin:12px 0;color:var(--t1);line-height:1.65}
+.itad-overlay{max-width:min(880px,94vw);max-height:88vh;overflow:auto;margin:auto;color:var(--t0);background:var(--bg2);border:1px solid var(--b1);border-radius:12px;padding:18px}
+.itad-overlay::backdrop{background:rgba(0,0,0,.7)}
+.itad-excerpt{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}
+.main-nav{min-width:0}
+.logo-tx{min-width:0}
+@media(max-width:768px){
+  .hdr{height:auto;min-height:56px;flex-wrap:wrap;padding-block:8px;gap:6px}
+  .hdr .logo{flex:1;min-width:0}
+  .hdr .logo-em{flex:none}
+  .hdr .main-nav{order:3;flex:0 0 100%;max-width:100%}
+  .hdr .nb{flex:none}
+}
+.itad-card a,.itad-overlay a{color:var(--ae);overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -689,15 +717,16 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 <header>
   <div class="hdr">
     <a class="logo" href="#" onclick="showSec('dashboard')">
-      <div class="logo-em">W</div>
+      <div class="logo-em">ITAD</div>
       <div class="logo-tx">
-        <span class="logo-main">WTO Dispute Intelligence</span>
-        <span class="logo-sub">Professional Edition v4</span>
+        <span class="logo-main">منصة الاتفاقيات وقضايا التجارة الدولية</span>
+        <span class="logo-sub">International Trade Agreements &amp; Disputes Platform</span>
       </div>
     </a>
     <nav class="main-nav">
       <button class="nb" id="nb-dashboard" onclick="showSec('dashboard')">📊 لوحة التحكم</button>
-      <button class="nb act" id="nb-search" onclick="showSec('search')">🔍 البحث المتقدم</button>
+      <button class="nb" id="nb-itad" onclick="showSec('itad')">الاتفاقيات الدولية</button>
+      <button class="nb act" id="nb-search" onclick="showSec('search')">قضايا منظمة التجارة العالمية</button>
       <button class="nb sa" id="nb-saudi" onclick="showSec('saudi')">🇸🇦 Saudi Watch</button>
       <button class="nb" id="nb-country" onclick="showSec('country')">🌍 ملفات الدول</button>
       <button class="nb" id="nb-chat" onclick="showSec('chat')">🤖 المساعد القانوني <span class="ai-dot"></span></button>
@@ -715,6 +744,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
      DASHBOARD
 ═══════════════════════════════════════════════════════════ -->
 <div class="sec" id="sec-dashboard">
+  <div id="itad-dashboard"></div>
   <div class="sec-head">
     <div class="sec-title">📊 لوحة التحكم التحليلية</div>
     <div class="sec-sub">قاعدة بيانات تسوية المنازعات الرسمية لمنظمة التجارة العالمية</div>
@@ -1000,6 +1030,10 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 <!-- ══════════════════════════════════════════════════════════
      SAUDI WATCH
 ═══════════════════════════════════════════════════════════ -->
+<div class="sec" id="sec-itad">
+  <div id="itad-explorer"></div>
+</div>
+
 <div class="sec" id="sec-saudi">
   <div class="saudi-hero">
     <div class="saudi-flag"><div class="sf sfG"></div><div class="sf sfAu"></div><div class="sf sfG"></div></div>
@@ -1007,6 +1041,9 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
     <div style="font-size:12px;color:var(--t1)">قضايا WTO ذات الصلة بمصالح المملكة العربية السعودية ودول مجلس التعاون الخليجي</div>
   </div>
 
+  <div class="card" id="itad-saudi">
+    <button type="button" class="btn btn-ghost" onclick="openItad('saudi')">اتفاقيات السعودية والخليج</button>
+  </div>
   <div id="saudi-intelligence" aria-live="polite"></div>
 
 </div>
@@ -1224,6 +1261,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 <div class="toast" id="toast"></div>
 
 <script src="./saudi-watch.js"></script>
+<script src="./itad.js"></script>
 <script>
 // ══════════════════════════════════════════════════════════
 // STATE
@@ -1240,13 +1278,19 @@ function showSec(n){
   document.querySelectorAll('.nb').forEach(b=>b.classList.remove('act'));
   document.getElementById('sec-'+n).classList.add('act');
   document.getElementById('nb-'+n).classList.add('act');
-  if(n==='dashboard')loadDashboard();
+  if(n==='dashboard'){loadDashboard();ITAD.dashboard(fetch,openItad);}
+  if(n==='itad')ITAD.load(fetch,openModal);
   if(n==='saudi')loadSaudi();
   if(n==='src')loadSources();
   if(n==='country')buildCountryList();
 }
 
 // ══════════════════════════════════════════════════════════
+function openItad(filter){
+  showSec('itad');
+  ITAD.open(filter);
+}
+
 // SEARCH
 // ══════════════════════════════════════════════════════════
 function g(id){const e=document.getElementById(id);return e?e.value:'';}
@@ -1961,6 +2005,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   showSec('search');
 });
 </script>
+<footer class="itad-footer">منصة الاتفاقيات وقضايا التجارة الدولية · International Trade Agreements &amp; Disputes Platform</footer>
 </body>
 </html>
 """
@@ -2220,6 +2265,46 @@ def ai_similar():
          "similarity_score":s,
          "shared_agreements":list(target_ags&set(a.split()[0] for a in o.get("agreements",[])))}
         for s,o in scored[:8]],"reference":d["ds_number"]})
+
+@app.route("/api/itad")
+def itad_snapshot():
+    from itad import link_disputes, public_snapshot
+
+    try:
+        return jsonify(link_disputes(public_snapshot(), WTO_DISPUTES))
+    except (sqlite3.Error, ValueError):
+        app.logger.warning("Unable to load the agreement snapshot")
+        return jsonify({"error": "Agreement snapshot unavailable"}), 503
+
+
+@app.route("/itad-intake.xlsx")
+def itad_intake_template():
+    from itad.template import workbook
+
+    return send_file(io.BytesIO(workbook()),
+                     mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                     as_attachment=True, download_name="itad-intake.xlsx")
+
+
+@app.route("/itad.js")
+def itad_script():
+    return send_file("itad/explorer.js", mimetype="application/javascript")
+
+
+@app.route("/api/ai/legal-research", methods=["POST"])
+def itad_research():
+    from itad import public_snapshot
+    from itad.research import answer
+
+    body = request.get_json()
+    try:
+        records = public_snapshot()["records"]
+    except (sqlite3.Error, ValueError):
+        return jsonify({"error": "Agreement snapshot unavailable"}), 503
+    result, error = answer(records, body["question"], body.get("mode", "research"),
+                           body.get("agreements", []), "ar" if body.get("language") == "ar" else "en", ai_call)
+    return (jsonify({"error": error}), 503) if error else jsonify(result)
+
 
 @app.route("/api/ai/chat", methods=["POST"])
 def ai_chat():

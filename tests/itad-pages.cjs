@@ -1,0 +1,32 @@
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const vm=require("node:vm");
+const root=path.resolve(process.argv[2]);
+const ctx=vm.createContext({
+  URL,Response,document:{currentScript:{src:"https://example.org/TRADE-CASES2/pages.js?v=test"}},
+  window:{fetch:async url=>{
+    assert.ok(url.pathname.startsWith("/TRADE-CASES2/"));
+    assert.equal(url.searchParams.get("v"),"test");
+    return new Response(fs.readFileSync(path.join(root,path.basename(url.pathname))));
+  }},
+});
+for(const file of ["pages.js","itad.js"])vm.runInContext(fs.readFileSync(path.join(root,file),"utf8"),ctx);
+(async()=>{
+  const response=await vm.runInContext('tradePages.request("/api/itad")',ctx);
+  const snapshot=await response.json();
+  const search=vm.runInContext("ITAD.results",ctx);
+  const results=filters=>Array.from(search(snapshot.records,
+    {q:"",parties:[],types:[],status:"",topic:"",article:"",logic:"AND",region:"",source:"",verification:"",...filters},
+    snapshot.topics),r=>r.id);
+  assert.deepEqual(results({parties:["SAU"]}),["WTO-SAU-ACCESSION"]);
+  assert.deepEqual(results({parties:["SAU","JPN"]}),[]);
+  assert.deepEqual(results({parties:["SAU","JPN"],logic:"OR"}),["WTO-SAU-ACCESSION"]);
+  assert.deepEqual(results({parties:["SA"]}),[]);
+  assert.ok(results({q:"تسوية المنازعات",types:["dispute-settlement"]}).includes("DSU"));
+  assert.ok(results({q:'"general agreement on trade in services"'}).includes("GATS"));
+  assert.ok(!results({q:'"general agreement on trade in services" -services'}).length);
+  assert.ok(results({article:"II",topic:"mfn"}).includes("GATS"));
+  assert.ok(snapshot.records.find(r=>r.id==="ADA").reviewed_dispute_links.some(link=>link.dispute==="DS454"));
+  console.log("ITAD static routes, exact parties, Arabic/English search, exclusions and WTO links passed");
+})().catch(error=>{console.error(error);process.exitCode=1;});

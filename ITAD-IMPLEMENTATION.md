@@ -1,0 +1,74 @@
+# International Trade Agreements & Disputes Platform
+
+## 1. Architecture and baseline
+
+The inspected production baseline was `6f79187efbbbe4015319baa1b875a5cc88a0675f`. Flask renders the shared Arabic-first interface, the verified dispute database is checked-in JSON, Saudi Watch is a separate analytical overlay, and GitHub Pages publishes the generated `docs/` folder. The existing server-side Anthropic integration has an optional HTTPS backend, request-size and quota limits. All 17 baseline Python tests passed before changes.
+
+ITAD adds a public, read-only SQLite repository under `data/itad-agreements.sqlite3`, plus a Flask representation and a versioned static export. It uses the existing WTO member registry. The WTO dispute data and member registry, Saudi Watch methodology, existing routes, repository name, GitHub Pages URL and hosting remain in place. The brand is updated in the application header, title, metadata, footer, navigation, dashboard and new exports. The agreements workspace supports Arabic RTL and English LTR. Arabic titles are editorial labels, and the English source clauses are original-text excerpts.
+
+The non-destructive SQLite schema defines typed records, exact parties, imported documents, legal provisions, agreement versions, field provenance, agreement/dispute index links and synchronization reports. SQLite is a portable, persistent snapshot used by Flask. GitHub Pages receives the public JSON representation. There is no PostgreSQL migration.
+
+## 2. Official source coverage
+
+| Source | Available inventory verified | Imported | Scope |
+| --- | ---: | ---: | --- |
+| WTO Legal Texts | Total source inventory not established | 23 | Chosen WTO instruments and protocols discovered in the official legal-text index. |
+| WTO Saudi accession package | 1 package | 1 | Accession record and references to the protocol, working party report, goods and services schedules. |
+| WTO RTA Database | Unknown | 0 | Direct access attempted. The cloud egress proxy denied the connection. No inventory method or API was assumed. |
+| UNCTAD IIA Navigator | Unknown | 0 | Direct access attempted. The cloud egress proxy denied the connection. No IIA or BIT metadata was inferred. |
+| Other requested source organizations | Unknown | 0 | Official URLs probed. WTO Data, WTO Documents Online, ICSID, WIPO Lex, OECD, EUR-Lex, GCC, BOE, Umm Al-Qura and GAFT were inaccessible from this environment. |
+
+- **24** records with verified source identity, recognizable official titles or package identifiers, and agreement-specific official links. All **24** are classified as **partially verified** as records. **0** are fully verified across all requested fields. Three have explicit entry-into-force evidence in the checked public sources. The other 21 legal statuses remain unverified.
+- **28** official document pages or indexes, hashed from the retrieved bytes. **27** records in the document table are legal text pages and **1** is the official accession index. **436** indexed articles or excerpts, including incorporated GATT text and amended TRIPS text. Full/consolidated legal-text completeness was verified for **0** agreements.
+- **1,734** discoverability links derived from existing dispute agreement tags and **12** case-specific, sourced references differentiated as provisions invoked or examined. The first group is not an adjudicator finding. The references include scope and report-authority caveats where available.
+- **1** directly verified Saudi instrument and **0** confirmed domestic legal mappings. The Saudi and GCC view uses recorded party identities, not membership assumptions. Party-specific WTO schedules and current treaty application by member remain open.
+- **0** failed loads of the selected instruments during the successful snapshot run. Twelve other connector probes were unavailable and have an unknown inventory. The snapshot does not claim full WTO, RTA or investment-treaty coverage.
+- Indexing preserves available numbered text and official anchors. Full legal hierarchies, tables, footnote associations, translations, appendix and reservation indexing remain incomplete. Users are directed to the actual source documents for legal reliance.
+
+Sources: [WTO Legal Texts](https://www.wto.org/english/docs_e/legal_e/legal_e.htm) · [Saudi accession package](https://www.wto.org/english/thewto_e/acc_e/a1_arabie_saoudite_e.htm) · [WTO RTA](https://rtais.wto.org/) · [UNCTAD IIA](https://investmentpolicy.unctad.org/international-investment-agreements)
+
+## 3. Implemented workflows
+
+- Agreement exploration with Arabic and English terms, exact party IDs, multiple selections, quoted phrases, exclusion with a leading minus, article/topic filters, legal status, scope, source, verification, sorting and pagination. A party filter shows summaries generated from exact documented relationships.
+- Agreement details with documents and extracted text, separate links to tagged WTO disputes and reviewed citations, and a side-by-side comparison of two instruments by exact article or phrase. Links open official documents. CSV and JSON exports are available. Excel, Word and dedicated PDF report production remain pending.
+- Existing dashboard indicators include the new agreements inventory. Saudi Watch links to the Saudi and GCC view. Independent Saudi agreement relevance scoring, monitoring by Saudi trade flows, and domestic legal matching remain pending.
+- Seven server-side research modes use one existing AI provider integration. Retrieval is lexical with topic synonyms; the server refuses to call the model when selected instruments are missing from the retrieved evidence, and validates model-returned citation IDs against the provided excerpts. Structured citations carry the source, article, original text, version hash, verification date and legal status. The architecture does not independently validate a generated legal conclusion. Live provider output was not tested because GitHub Pages has no configured AI runtime. Embeddings, hybrid semantic ranking and full specialist review workflows are pending.
+- Local optional private intake accepts PDF, TXT, CSV, JSON and HTML, hashes and detects duplicates, reports extracted headings, supports human correction, and stages files in a separate SQLite database outside the repository. PDF uses the system Poppler executable, checks the PDF signature and bounds the input, pages and processing time. It is a local operator tool. Browser upload, server-side access control, malware scanning, OCR, DOCX/XLSX extraction, full review roles and private storage activation are pending. There is no public upload endpoint.
+- A daily/manual GitHub Actions workflow stages an agreement snapshot independently of the WTO dispute update. It refuses a smaller known inventory, invalid IDs, duplicate records and SQLite integrity issues. On failure the prior snapshot is preserved and the run can upload an error report. A successful refresh runs tests and prepares a separate draft update PR. Source expansion, cross-provider conflict reconciliation, and activation of GitHub Actions bot PR permissions still require review.
+
+## 4. Validation and preview
+
+- Baseline: 17 existing tests passed.
+- Branch: 23 Python tests passed, including SQLite referential integrity, official document metadata, legal anchors, source-replacement failure, HTTP input validation, mock AI citation acceptance and rejection, private PDF extraction and duplicate prevention. The PDF test requires Poppler.
+- All three Node artifact tests passed for the existing WTO search, Saudi Watch and the new agreements workspace.
+- Chromium checks cover the exact Saudi filter, official details, CSV, article comparison, English LTR, Saudi Watch integration, existing dispute count and a mobile viewport.
+- Source sync verified affirmative WTO source content and reported retrieval denials for other connectors. GitHub's scheduled publishing path is review-only and is not enabled on the feature branch.
+- The generated site was rebuilt into a clean directory and compared for determinism. The production dispute JSON, member registry and Saudi Watch source directory were checked against the baseline.
+
+To run locally from the feature branch:
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests
+python pages/build.py docs
+node tests/itad-pages.cjs docs
+python -m http.server 3000 --directory docs
+```
+
+Open the local site and select **الاتفاقيات الدولية**. Filter by Saudi Arabia to see the verified accession package, or compare GATT and GATS Article II. To test Flask instead, run `gunicorn --bind 127.0.0.1:3000 app:app`. For local PDF intake install Poppler separately and use:
+
+```sh
+python -m itad.drafts --db /path/outside/repo/private-drafts.sqlite3 stage agreement.pdf
+python -m itad.drafts --db /path/outside/repo/private-drafts.sqlite3 review SHA256
+python -m itad.drafts --db /path/outside/repo/private-drafts.sqlite3 review SHA256 --corrections corrected.json
+```
+
+Allowed review fields are `reviewed_title`, `reviewed_parties`, `reviewed_text` and `notes`. No reviewed draft automatically becomes a public instrument. Keep the local database path outside any served location.
+
+## 5. Files, rollback and approval
+
+- New database and module — `data/itad-agreements.sqlite3`, `itad/{__init__.py,catalog.json,schema.sql,sync.py,research.py,explorer.js,drafts.py}`.
+- Integration and generated static files — `app.py`, `pages/{build.py,pages.js}`, `docs/{index.html,pages.js,itad.js,itad.json}`. The existing Saudi Watch JavaScript remains unchanged; its versioned script reference in generated HTML changes with the page build.
+- Tests/workflows — `tests/{test_itad.py,itad-pages.cjs}`, `.github/workflows/{check-pages.yml,sync-itad.yml,sync-wto-parties.yml}`.
+- Before a production merge, the existing Pages build stays at `main`. If the approved production merge has to be rolled back, revert the merge on `main` through a reviewed PR. The current deploy workflow then republishes the prior generated site without converting or deleting the WTO database.
+- This is a tested **partial implementation** on `feature/international-agreements-integration`. A private hosting environment, authenticated uploads, a configured AI backend and source access for RTA/IIA each require separate approval or provisioning. The branch is suitable for testing and review, and does not satisfy all production acceptance criteria.

@@ -1,0 +1,129 @@
+import copy
+from pathlib import Path
+import shutil
+import sqlite3
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from bs4 import BeautifulSoup
+
+import app
+from itad import DB, public_snapshot
+from itad.drafts import extract, store
+from itad.research import answer, retrieve
+from itad.sync import extract_articles, publish
+
+
+def sample_pdf():
+    stream = b"BT /F1 16 Tf 30 100 Td (Article 1 - Test PDF) Tj ET\n"
+    entries = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+        b"<< /Length %d >>\nstream\n" % len(stream) + stream + b"endstream",
+    ]
+    pdf = b"%PDF-1.4\n"
+    offsets = []
+    for i, entry in enumerate(entries, 1):
+        offsets.append(len(pdf))
+        pdf += b"%d 0 obj\n" % i + entry + b"\nendobj\n"
+    start = len(pdf)
+    pdf += b"xref\n0 6\n0000000000 65535 f \n"
+    for offset in offsets:
+        pdf += b"%010d 00000 n \n" % offset
+    return pdf + b"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % start
+
+
+class ITADTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.snapshot = public_snapshot()
+        cls.records = {r["id"]:r for r in cls.snapshot["records"]}
+
+    def test_integrity_and_official_sources(self):
+        with sqlite3.connect(DB) as db:
+            self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(),("ok",))
+            self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(),[])
+            count = db.execute("SELECT count(*) FROM legal_provisions").fetchone()[0]
+            self.assertEqual(count,sum(len(item["provisions"]) for item in self.records.values()))
+        self.assertGreater(len(self.records),20)
+        self.assertEqual(self.records["WTO-SAU-ACCESSION"]["parties"][0]["id"],"SAU")
+        for record in self.records.values():
+            self.assertTrue(record["source"].startswith("https://www.wto.org/"))
+            self.assertEqual(record["verification"],"partial")
+            self.assertTrue(record["provenance"])
+            for document in record["documents"]:
+                self.assertRegex(document["sha256"],r"^[a-f0-9]{64}$")
+
+    def test_extractor_keeps_qualifications_and_real_anchors(self):
+        soup = BeautifulSoup('''<div class="centerCol"><h2>Part I</h2><a name="real"></a>
+          <h2>Article II</h2><p>1. Each Member shall publish.</p><p>2. Except for qualifying cases.</p>
+          <h2>Article III</h2><p>A different provision.</p></div>''',"html.parser")
+        records = extract_articles(soup,"TEST","document","https://www.wto.org/treaty")
+        self.assertEqual(records[0]["url"],"https://www.wto.org/treaty#real")
+        self.assertEqual(records[0]["blocks"][1]["paragraph"],"2")
+        self.assertIn("Except",records[0]["text"])
+        self.assertNotIn("different",records[0]["text"])
+        self.assertEqual(records[1]["url"],"https://www.wto.org/treaty")
+
+    def test_failed_sync_does_not_replace_snapshot(self):
+        with TemporaryDirectory() as directory:
+            target = Path(directory)/"snapshot.sqlite"
+            shutil.copyfile(DB,target)
+            before = target.read_bytes()
+            for records in ([], [self.records["WTO"]],[self.records["WTO"],self.records["WTO"]]):
+                with self.assertRaises(ValueError):
+                    publish(target,records,{"verified_on":"2026-12-08"})
+                self.assertEqual(target.read_bytes(),before)
+
+    def test_retrieval_and_citation_gate(self):
+        records = list(self.records.values())
+        evidence = retrieve(records,"Most-favoured-nation Article II",["GATS"])
+        self.assertTrue(evidence)
+        self.assertEqual(evidence[0]["article"],"II")
+        self.assertTrue(all(item["agreement_id"]=="GATS" for item in evidence))
+        unavailable,error = answer(records,"Article II","research",["WTO-SAU-ACCESSION"],"en",
+                                   lambda *a,**k:self.fail("Should not call provider"))
+        self.assertIsNone(error)
+        self.assertEqual(unavailable["status"],"insufficient-evidence")
+        malicious,error=answer(records,"Article II","research",["GATS"],"en",lambda *a,**k:
+                               ('{"items":[{"analysis":"Example","citations":["999"]}]}',None))
+        self.assertIsNone(malicious)
+        self.assertIsNotNone(error)
+
+    @unittest.skipUnless(shutil.which("pdftotext"),"Optional local Poppler tool unavailable")
+    def test_local_pdf_draft_is_deduplicated_and_not_public(self):
+        with TemporaryDirectory() as directory:
+            private = Path(directory)
+            pdf = private/"sample.pdf"
+            pdf.write_bytes(sample_pdf())
+            row = extract(pdf)
+            self.assertIn("Article 1 - Test PDF",row["text"])
+            self.assertEqual(row["status"],"pending-review")
+            target=private/"draft.sqlite"
+            self.assertEqual(store(target,[row,row]),1)
+            self.assertEqual(store(target,[row]),0)
+            pdf.write_bytes(b"Not a PDF")
+            with self.assertRaises(ValueError):
+                extract(pdf)
+        self.assertNotIn("Test PDF",str(public_snapshot()))
+
+    def test_new_routes_and_preservation(self):
+        baseline=copy.deepcopy(app.WTO_DISPUTES)
+        with app.app.test_client() as client:
+            result=client.get("/api/itad")
+            self.assertEqual(result.status_code,200)
+            self.assertTrue(any(x["reviewed_dispute_links"] for x in result.json["records"]))
+            self.assertIn(b"International Trade Agreements",client.get("/").data)
+            self.assertEqual(client.post("/api/ai/legal-research",json={"mode":[]}).status_code,400)
+            self.assertEqual(client.post("/api/ai/legal-research",json={"question":"Test","mode":"comparison",
+                                                                     "agreements":["GATS","GATS"]}).status_code,400)
+            with patch.object(app,"ai_call",return_value=('{"items":[{"analysis":"Example","citations":["1"]}]}',None)):
+                response=client.post("/api/ai/legal-research",json={"question":"Article II MFN","agreements":["GATS"]})
+                self.assertEqual(response.status_code,200)
+                citation=response.json["items"][0]["citations"][0]
+                self.assertEqual(citation["article"],"II")
+                self.assertTrue(citation["url"].startswith("https://www.wto.org/"))
+        self.assertEqual(app.WTO_DISPUTES,baseline)

@@ -74,6 +74,7 @@ def build(output):
         write("disputes.json", cases)
         write("routes.json", routes)
         write("saudi-intelligence.json", get("saudi-intelligence"))
+        write("itad.json", get("itad"))
         write("countries.json", profiles)
         write("csv.json", {"header": header, "rows": {row[0]: row for row in rows}})
         similar = {}
@@ -88,11 +89,14 @@ def build(output):
                 match["shared_agreements"].sort()
         write("similar.json", similar)
         shutil.copyfile(ROOT / "saudi_watch" / "watch.js", output / "saudi-watch.js")
+        shutil.copyfile(ROOT / "itad" / "explorer.js", output / "itad.js")
+        digest.update((output / "itad.js").read_bytes())
         digest.update((output / "pages.js").read_bytes())
         digest.update((output / "saudi-watch.js").read_bytes())
         version = digest.hexdigest()[:16]
         html = html.replace('src="./pages.js"', f'src="./pages.js?v={version}"', 1)
         html = html.replace('src="./saudi-watch.js"', f'src="./saudi-watch.js?v={version}"', 1)
+        html = html.replace('src="./itad.js"', f'src="./itad.js?v={version}"', 1)
         (output / "index.html").write_text(html, encoding="utf-8")
         (output / ".nojekyll").touch()
         print(f"Built GitHub Pages site with {len(cases)} official WTO disputes")

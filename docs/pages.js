@@ -165,6 +165,7 @@ const tradePages = (() => {
         signal: AbortSignal.timeout(30000),
       });
     }
+    if (route === "itad") return json(await load("itad"));
     if (route === "saudi-intelligence") return json(await load(route));
     const routes = await load("routes");
     if (route === "saudi-watch") {

@@ -35,14 +35,18 @@ jobs:
           name: wto-party-audit
           path: ${{ runner.temp }}/wto-party-audit.json
           if-no-files-found: ignore
+      - run: |
+          git show HEAD:data/wto_disputes_official.json > "$RUNNER_TEMP/wto-previous.json"
+          python -m saudi_watch.sync --previous "$RUNNER_TEMP/wto-previous.json"
       - run: python -m unittest discover -s tests
       - run: python pages/build.py docs
       - run: node tests/pages-party-search.cjs docs
+      - run: node tests/saudi-watch-pages.cjs docs
       - name: Open a review pull request
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- data docs; then exit 0; fi
+          if git diff --quiet -- data docs saudi_watch; then exit 0; fi
           if gh pr list --state open --json headRefName --jq '.[] | .headRefName' | grep -q '^automation/wto-parties-'; then
             echo "A WTO synchronization pull request is already open."
             exit 0
@@ -51,7 +55,7 @@ jobs:
           git switch -c "$branch"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/wto_disputes_official.json data/wto_party_audit.json docs
+          git add data/wto_disputes_official.json data/wto_party_audit.json docs saudi_watch/milestones.json saudi_watch/updates.json
           git commit -m "Verify and synchronize WTO dispute parties"
           git push origin "$branch"
           gh pr create --base main --head "$branch" \

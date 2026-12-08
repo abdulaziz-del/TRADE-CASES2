@@ -292,6 +292,19 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 /* ══ RESPONSIVE ══ */
 @media(max-width:1024px){.grid-4{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:repeat(2,1fr)}.grid-2{grid-template-columns:1fr}.grid-2-3{grid-template-columns:1fr}}
 @media(max-width:768px){.content{padding:1rem}.cards-grid{grid-template-columns:1fr}.grid-4{grid-template-columns:1fr 1fr}.chart-row-3{grid-template-columns:1fr 35px}.chart-label{display:none}.modal{margin:0;border-radius:0}}
+
+/* Saudi Watch */
+.sw-tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.sw-metric{font:inherit;color:inherit;text-align:start;cursor:pointer;display:grid;gap:4px}
+.sw-metric:hover,.sw-metric:focus-visible{border-color:var(--ag)}
+#saudi-intelligence .grid-3{margin-top:1rem}
+.sw-block{margin-bottom:1rem}
+.sw-line{margin:8px 0;line-height:1.65;color:var(--t1)}
+.sw-line a{color:var(--ae);overflow-wrap:anywhere}
+.sw-chart-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(55px,1fr) auto;gap:8px;align-items:center;font-size:12px;margin-top:7px}
+.sw-chart-row meter{width:100%}
+.sw-filters{margin:12px 0}
+.sw-filters select[multiple]{min-height:78px;max-width:100%}
 </style>
 </head>
 <body>
@@ -619,30 +632,8 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
     <div style="font-size:12px;color:var(--t1)">قضايا WTO ذات الصلة بمصالح المملكة العربية السعودية ودول مجلس التعاون الخليجي</div>
   </div>
 
-  <!-- Saudi KPIs -->
-  <div class="grid-4" style="margin-bottom:1.25rem">
-    <div class="stat-card" style="border-color:rgba(201,168,76,.2)"><div class="stat-val" id="sa-direct" style="background:linear-gradient(135deg,var(--ag),var(--ao));-webkit-background-clip:text;background-clip:text">—</div><div class="stat-label">طرف مباشر</div></div>
-    <div class="stat-card"><div class="stat-val" id="sa-third">—</div><div class="stat-label">طرف ثالث</div></div>
-    <div class="stat-card"><div class="stat-val" id="sa-high">—</div><div class="stat-label">صلة HIGH</div></div>
-    <div class="stat-card"><div class="stat-val" id="sa-medium">—</div><div class="stat-label">صلة MEDIUM</div></div>
-  </div>
+  <div id="saudi-intelligence" aria-live="polite"></div>
 
-  <!-- Sector filter -->
-  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem">
-    <button class="btn btn-gold btn-sm act" id="sa-all" onclick="filterSaudi('')">الكل</button>
-    <button class="btn btn-ghost btn-sm" onclick="filterSaudi('cbam carbon')">⚡ CBAM</button>
-    <button class="btn btn-ghost btn-sm" onclick="filterSaudi('energy oil')">🛢️ الطاقة</button>
-    <button class="btn btn-ghost btn-sm" onclick="filterSaudi('steel metal')">🏗️ الصلب</button>
-    <button class="btn btn-ghost btn-sm" onclick="filterSaudi('petroch')">🧪 البتروكيماويات</button>
-    <button class="btn btn-ghost btn-sm" onclick="filterSaudi('agriculture food')">🌱 الزراعة</button>
-    <button class="btn btn-ghost btn-sm" onclick="filterSaudi('subsidi')">📋 الدعم</button>
-    <button class="btn btn-ghost btn-sm" onclick="filterSaudi('dumping')">🛡️ مكافحة الإغراق</button>
-    <button class="btn btn-ghost btn-sm" onclick="filterSaudi('intellectual trips')">💊 الملكية الفكرية</button>
-  </div>
-
-  <div class="cards-grid" id="saudi-grid">
-    <div class="empty-state" style="grid-column:1/-1"><div class="spin"></div></div>
-  </div>
 </div>
 
 <!-- ══════════════════════════════════════════════════════════
@@ -787,6 +778,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
           <thead><tr><th style="width:30%">PARTIES</th><th style="width:25%">AGREEMENT</th><th style="width:45%">TIMELINE OF THE DISPUTE</th></tr></thead>
           <tbody id="m-parties-body"></tbody>
         </table>
+        <div id="m-saudi-intelligence"></div>
         <div id="m-fields-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:1rem"></div>
         <div id="m-saudi-box" style="background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);border-radius:var(--r);padding:10px 14px;margin-bottom:1rem">
           <div style="font-size:10px;color:var(--ag);font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;font-family:var(--font-la)">🇸🇦 Saudi Arabia Impact Analysis</div>
@@ -856,7 +848,8 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 
 <div class="toast" id="toast"></div>
 
-<script src="./pages.js?v=00c8faef7f3e28e6"></script>
+<script src="./saudi-watch.js?v=570b70e7b2c4f867"></script>
+<script src="./pages.js?v=570b70e7b2c4f867"></script>
 <script>
 const fetch = tradePages.request;
 // ══════════════════════════════════════════════════════════
@@ -1184,7 +1177,9 @@ async function loadFilters(){
 // ══════════════════════════════════════════════════════════
 // MODAL
 // ══════════════════════════════════════════════════════════
-async function openModal(ds){
+async function openModal(ds,renderSaudi){
+  const saudiDetails=document.getElementById("m-saudi-intelligence");
+  saudiDetails.replaceChildren();
   try{
     const r=await fetch('/api/disputes/'+ds);
     cur=await r.json();
@@ -1192,6 +1187,7 @@ async function openModal(ds){
 
     document.getElementById('m-ds').textContent=cur.ds_number;
     document.getElementById('m-title').textContent=cur.title;
+    if(renderSaudi)renderSaudi(saudiDetails);
 
     // Parties / Agreement / Timeline table
     const tl=cur.timeline||{};
@@ -1372,10 +1368,6 @@ async function loadDashboard(){
     document.getElementById('kpi-ab').textContent=s.has_ab;
     document.getElementById('kpi-comp').textContent=s.saudi.direct;
     document.getElementById('kpi-medium').textContent=(s.saudi.high||0)+(s.saudi.medium||0);
-    document.getElementById('sa-direct').textContent=s.saudi.direct;
-    document.getElementById('sa-third').textContent=s.saudi.third_party;
-    document.getElementById('sa-high').textContent=s.saudi.high;
-    document.getElementById('sa-medium').textContent=s.saudi.medium;
     renderBar('ch-years',s.by_year,10);
     renderBar('ch-agreements',s.by_agreement,8,'chart-fill-2');
     renderBar('ch-sectors',s.by_sector,10,'chart-fill-3');
@@ -1413,48 +1405,7 @@ function renderBar(id,data,top=8,fillClass='chart-fill'){
 // SAUDI WATCH
 // ══════════════════════════════════════════════════════════
 async function loadSaudi(){
-  try{
-    const r=await fetch('/api/saudi-watch');
-    const d=await r.json();
-    renderCards2(d.disputes||[],'saudi-grid');
-  }catch(e){showError('saudi-grid',e.message);}
-}
-
-function filterSaudi(q){
-  document.querySelectorAll('#sec-saudi .btn').forEach(b=>b.classList.remove('act'));
-  event.target.classList.add('act');
-  if(!q){loadSaudi();return;}
-  fetch('/api/disputes?q='+encodeURIComponent(q)+'&participant_id=SAU&per_page=50').then(r=>r.json()).then(d=>renderCards2(d.disputes||[],'saudi-grid'));
-}
-
-function renderCards2(arr,id){
-  const g=document.getElementById(id);
-  if(!arr||!arr.length){showEmpty(g);return;}
-  const roleBadge = r => {
-    if(r==='complainant') return '<span class="badge badge-red" style="font-size:9px">⚔️ شاكية</span>';
-    if(r==='respondent')  return '<span class="badge badge-orange" style="font-size:9px">🛡️ مدعى عليها</span>';
-    if(r==='participant') return '<span class="badge badge-blue">مشارك إجرائي</span>';
-    if(r==='third_party') return '<span class="badge badge-blue" style="font-size:9px">👁️ طرف ثالث</span>';
-    return '';
-  };
-  g.innerHTML=arr.map(d=>`
-    <div class="dc ${d.saudi_relevance==='HIGH'?'saudi-h':''}" onclick="openModal('${d.ds_number}')">
-      <div class="dc-head">
-        <span class="badge-ds">${d.ds_number}</span>
-        <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">
-          ${roleBadge(d._sa_role||'')}
-          <span class="badge ${d.saudi_relevance==='HIGH'?'badge-gold':d.saudi_relevance==='MEDIUM'?'badge-green':'badge-gray'}">🇸🇦 ${d.saudi_relevance||'LOW'}</span>
-        </div>
-      </div>
-      <div class="dc-title">${d.title}</div>
-      <div class="dc-parties"><span class="dc-comp">⚔️ ${(d.complainant||'').substring(0,28)}</span><span class="dc-resp">🛡️ ${(d.respondent||'').substring(0,28)}</span></div>
-      <div class="dc-ags">${(d.agreement_codes||[]).slice(0,4).map(a=>`<span class="ag-chip">${a}</span>`).join('')}</div>
-      ${d.saudi_impact?`<div class="dc-measure" style="margin-top:4px">${d.saudi_impact.substring(0,80)}</div>`:''}
-      <div class="dc-foot">
-        <span class="badge ${stageClass(d.stage)} badge-gray">${d.stage||'Completed'}</span>
-        <span style="font-family:var(--font-mo);font-size:11px;color:var(--t2)">${d.year||'—'}</span>
-      </div>
-    </div>`).join('');
+  await SaudiWatch.load(fetch, openModal);
 }
 
 // ══════════════════════════════════════════════════════════

@@ -1,0 +1,22 @@
+name: Test official UNCTAD source
+on:
+  push:
+    branches: [feature/unctad-actions-import]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Fetch official public catalogue
+        run: |
+          curl --silent --show-error --fail --location --max-time 25 --retry 1 \
+            --write-out 'UNCTAD HTTP %{http_code} (%{url_effective})\n' \
+            --output "$RUNNER_TEMP/unctad.html" \
+            https://investmentpolicy.unctad.org/international-investment-agreements
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unctad-catalogue
+          path: ${{ runner.temp }}/unctad.html

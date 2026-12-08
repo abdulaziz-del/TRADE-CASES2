@@ -12,10 +12,16 @@ jobs:
     steps:
       - name: Fetch official public catalogue
         run: |
-          curl --silent --show-error --fail --location --max-time 25 --retry 1 \
-            --write-out 'UNCTAD HTTP %{http_code} (%{url_effective})\n' \
-            --output "$RUNNER_TEMP/unctad.html" \
-            https://investmentpolicy.unctad.org/international-investment-agreements
+          code=$(curl --silent --show-error --location --max-time 25 --retry 1 \
+            --write-out '%{http_code}' --output "$RUNNER_TEMP/unctad.html" \
+            https://investmentpolicy.unctad.org/international-investment-agreements) || {
+              echo "::error::Official UNCTAD connection failed (HTTP ${code:-000})"
+              exit 1
+            }
+          if [ "$code" != 200 ]; then
+            echo "::error::Official UNCTAD catalogue returned HTTP $code"
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: unctad-catalogue

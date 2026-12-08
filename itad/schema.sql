@@ -63,3 +63,11 @@ CREATE TABLE IF NOT EXISTS synchronization_logs (
     checked_on TEXT NOT NULL,
     report TEXT NOT NULL CHECK (json_valid(report))
 );
+
+CREATE TABLE IF NOT EXISTS agreement_signatories (
+    agreement_id TEXT NOT NULL REFERENCES agreements(id),
+    member_id TEXT NOT NULL,
+    role TEXT NOT NULL,
+    source_name TEXT NOT NULL,
+    PRIMARY KEY (agreement_id,member_id,role)
+);

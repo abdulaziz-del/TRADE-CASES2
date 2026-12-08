@@ -13,7 +13,9 @@ const ITAD = (() => {
   };
   const typeNames = {
     "wto-multilateral":["متعدد الأطراف في WTO","WTO multilateral"], "wto-plurilateral":["متعدد الأطراف محدود العضوية","WTO plurilateral"],
-    "protocol":["بروتوكول","Protocol"], accession:["انضمام","Accession"], "amendment-protocol":["بروتوكول تعديل","Amendment protocol"],
+    rta:["اتفاق إقليمي","Regional trade agreement"], fta:["تجارة حرة","Free trade agreement"],
+    "economic-integration":["تكامل اقتصادي","Economic integration"], "customs-union":["اتحاد جمركي","Customs union"],
+    "partial-scope":["نطاق جزئي","Partial scope agreement"], "protocol":["بروتوكول","Protocol"], accession:["انضمام","Accession"], "amendment-protocol":["بروتوكول تعديل","Amendment protocol"],
     services:["الخدمات","Services"], "investment-provisions":["أحكام استثمارية","Investment provisions"], ip:["الملكية الفكرية","Intellectual property"],
     procurement:["مشتريات حكومية","Procurement"], "dispute-settlement":["تسوية المنازعات","Dispute settlement"],
   };
@@ -96,6 +98,7 @@ const ITAD = (() => {
   function norm(text) {
     return String(text || "").toLowerCase().replace(/[–‑]/g,"-").replace(/\s+/g," ").trim();
   }
+  const recordedParties = record => [...record.parties,...(record.signatories || [])];
   function results(records,state,topics) {
     const match = (value,parts) => !parts.length || parts.includes(value);
     const terms = [...state.q.matchAll(/(-?)"([^"]+)"|(-?)([^\s"]+)/g)]
@@ -104,10 +107,10 @@ const ITAD = (() => {
       if (!match(record.legal_status,state.status?[state.status]:[]) ||
           !match(record.region,state.region?[state.region]:[]) ||
           !match(record.verification,state.verification?[state.verification]:[]) ||
-          (state.source && !record.source.startsWith(state.source))) return false;
+          (state.source && !(record.source||record.source_catalog||"").startsWith(state.source))) return false;
       if (state.types.length && !state.types.some(type=>record.types.includes(type))) return false;
       if (state.parties.length && !state.parties[state.logic === "AND" ? "every" : "some"](
-          id=>record.parties.some(party=>party.id===id))) return false;
+          id=>recordedParties(record).some(party=>party.id===id))) return false;
       const indexed = record.provisions.filter(p=>(!state.article || norm(p.article) === norm(state.article)) &&
          (!state.topic || p.topics.includes(state.topic)));
       if ((state.topic || state.article) && !indexed.length) return false;
@@ -124,9 +127,9 @@ const ITAD = (() => {
   }
   function download(rows,format) {
     const exportRows = rows.map(r=>({id:r.id,title:r.title,title_ar:r.title_ar,
-      parties:r.parties.map(p=>p.id).join("; "), status:r.legal_status, verification:r.verification,
+      parties:r.parties.map(p=>p.id).join("; "), signatories:r.signatories.map(p=>p.source_name).join("; "), status:r.legal_status, verification:r.verification,
       source:r.source, verified_on:r.verified_on, version:r.documents[0]?.sha256||""}));
-    const keys = ["id","title","title_ar","parties","status","verification","source","verified_on","version"];
+    const keys = ["id","title","title_ar","parties","signatories","status","verification","source","verified_on","version"];
     const quote = value => {
       const safe = /^[\s]*[=+@-]/.test(String(value || "")) ? "'" + value : String(value || "");
       return '"' + safe.replaceAll('"','""') + '"';
@@ -150,7 +153,18 @@ const ITAD = (() => {
     field(dialog,t("الأطراف المثبتة","Verified parties"),
       record.parties.map(p=>memberName(p.id)+" — "+p.role).join("؛ "));
     field(dialog,t("التحقق","Verification"),record.verification+" · "+record.verified_on+" · "+record.verification_note);
-    field(dialog,t("السجل الرسمي","Official record"),official(record.source,record.title));
+    if (record.source) field(dialog,t("السجل الرسمي","Official record"),official(record.source,record.title));
+    if (record.source_evidence) {
+      field(dialog,t("المصدر","Source"),official(record.source_catalog,t("قاعدة WTO RTA — مرجع عام","WTO RTA database — catalogue")));
+      field(dialog,t("الرابط الخاص بالسجل","Record-specific link"),t("لم يرد في ملف التصدير","Not supplied in the export"));
+      field(dialog,t("صف التصدير","Export row"),String(record.source_evidence.row));
+      field(dialog,t("الموقّعون المدرجون","Listed signatories"),record.signatories.map(p=>p.source_name).join("؛ "));
+      field(dialog,t("النطاق","Coverage"),record.coverage);
+      field(dialog,t("أساس الإخطار","Notification basis"),record.notification_basis);
+      field(dialog,t("الحالة كما وردت","Reported status"),record.source_status);
+      for (const [key,value] of Object.entries(record.source_dates)) field(dialog,key,value);
+      if(record.remarks) field(dialog,t("ملاحظات المصدر","Source remarks"),record.remarks);
+    }
     field(dialog,t("نطاق الفهرسة","Index coverage"),record.text_coverage);
     for (const d of record.documents) {
       field(dialog,t("عرض الوثيقة الرسمية","Open official document"),official(d.url,d.title));
@@ -185,15 +199,16 @@ const ITAD = (() => {
   }
   function table(parent,items) {
     const wrapper=el("div",null,"tbl-wrapper"), table=el("table"), head=el("thead"), columns=el("tr");
-    for (const col of [t("الاتفاقية","Agreement"),t("الحالة","Status"),t("الأطراف المثبتة","Verified parties"),t("المصدر الرسمي","Official source")])
+    for (const col of [t("الاتفاقية","Agreement"),t("الحالة","Status"),t("الأطراف والموقّعون المسجّلون","Recorded parties and signatories"),t("المصدر","Source")])
       columns.append(el("th",col));
     head.append(columns);
     const body=el("tbody");
     for (const record of items) {
       const row=el("tr"), name=el("td"), source=el("td");
       name.append(btn(title(record),()=>reportPanel(record)));
-      source.append(official(record.source,record.source_id));
-      row.append(name,el("td",status(record.legal_status)),el("td",record.parties.map(p=>memberName(p.id)).join("، ")||missing()),source);
+      source.append(record.source ? official(record.source,record.source_id) :
+        el("span",t("تصدير WTO RTA","WTO RTA export")));
+      row.append(name,el("td",status(record.legal_status)),el("td",recordedParties(record).map(p=>memberName(p.id)).join("، ")||missing()),source);
       body.append(row);
     }
     table.append(head,body);
@@ -202,11 +217,11 @@ const ITAD = (() => {
   }
   function explorer(parent,saudi) {
     let sorting="title";
-    const data = saudi ? snapshot.records.filter(r=>r.parties.some(p=>gcc.has(p.id))) : snapshot.records;
+    const data = saudi ? snapshot.records.filter(r=>recordedParties(r).some(p=>gcc.has(p.id))) : snapshot.records;
     if (saudi) {
       const box=card(parent,t("الارتباط الرسمي بالسعودية والخليج","Recorded Saudi and GCC relationships"));
-      box.append(el("p",t("يعرض هذا القسم الأطراف المثبتة في مصدر الاتفاقية. تطبيق اتفاق خليجي على السعودية أو ارتباطه بنظام سعودي يتطلب تحققًا مستقلًا.",
-        "This view uses recorded parties. GCC-wide applicability and domestic legal mappings require separate verification.")));
+      box.append(el("p",t("يعرض هذا القسم الأطراف والموقّعين كما وردوا في المصادر. تطبيق اتفاق خليجي على السعودية أو ارتباطه بنظام سعودي يتطلب تحققًا مستقلًا.",
+        "This view uses recorded parties and listed signatories. GCC-wide applicability and domestic legal mappings require separate verification.")));
     }
     const controls=el("div",null,"filter-grid itad-card"), output=el("div"), toolbar=el("div",null,"itad-toolbar");
     parent.append(controls,toolbar,output);
@@ -234,7 +249,7 @@ const ITAD = (() => {
     choose(t("الموضوع القانوني","Legal topic"),"topic",[any,...Object.entries(snapshot.topics).map(([k,v])=>[k,language==="ar"?(v.find(x=>/[\u0600-\u06ff]/.test(x))||v[0]):v[0]])]);
     choose(t("النطاق الجغرافي","Region"),"region",[any,...[...new Set(data.map(r=>r.region))].sort().map(v=>[v,v])]);
     choose(t("حالة التحقق","Verification"),"verification",[any,["partial",t("متحقق جزئيًا","Partially verified")]]);
-    choose(t("المصدر","Source"),"source",[any,["https://www.wto.org/english/docs_e/legal_e/",t("نصوص WTO القانونية","WTO legal texts")],["https://www.wto.org/english/thewto_e/acc_e/",t("ملفات الانضمام","Accession files")]]);
+    choose(t("المصدر","Source"),"source",[any,["https://www.wto.org/english/docs_e/legal_e/",t("نصوص WTO القانونية","WTO legal texts")],["https://www.wto.org/english/thewto_e/acc_e/",t("ملفات الانضمام","Accession files")],["https://rtais.wto.org/",t("تصدير WTO RTA","WTO RTA export")]]);
     choose(t("منطق البحث والأطراف","Text and party logic"),"logic",[["AND","AND"],["OR","OR"]]);
     const sorter=select([["title",t("العنوان","Title")],["date",t("تاريخ النفاذ","Entry date")]],sorting);
     sorter.onchange=()=>{sorting=sorter.value;page=1;refresh();};
@@ -253,7 +268,7 @@ const ITAD = (() => {
         const block=card(output,t("ملف الأطراف المحددة","Selected party profile"));
         field(block,t("الأطراف","Parties"),filter.parties.map(memberName).join("، "));
         field(block,t("النافذة ضمن النتائج","In force within results"),String(selected.filter(r=>r.legal_status==="in-force").length));
-        field(block,t("الشركاء المثبتون","Verified partners"),[...new Set(selected.flatMap(r=>r.parties.map(p=>p.id)))].filter(id=>!filter.parties.includes(id)).map(memberName).join("، "));
+        field(block,t("الشركاء المثبتون","Verified partners"),[...new Set(selected.flatMap(r=>recordedParties(r).map(p=>p.id)))].filter(id=>!filter.parties.includes(id)).map(memberName).join("، "));
       }
       table(output,selected.slice((page-1)*12,page*12));
       if (page>1) output.append(btn(t("السابق","Previous"),()=>{page--;refresh();}));
@@ -401,7 +416,7 @@ const ITAD = (() => {
       target.replaceChildren(box);
       for (const [count,label,destination] of [
         [records.length,"الاتفاقيات والصكوك","explorer"],
-        [records.filter(r=>r.parties.some(p=>gcc.has(p.id))).length,"السعودية والخليج","saudi"],
+        [records.filter(r=>recordedParties(r).some(p=>gcc.has(p.id))).length,"السعودية والخليج","saudi"],
         [records.reduce((sum,row)=>sum+row.documents.length,0),"وثائق ومصادر رسمية","sources"],
         [records.filter(r=>r.verification==="partial").length,"تحقق جزئي","sources"],
       ]) toolbar.append(btn(count+" · "+label,()=>navigate(destination)));

@@ -20,11 +20,15 @@ def public_snapshot():
     for record in records:
         for provision in record["provisions"]:
             provision["topics"] = topics(provision)
+    members = {key: {field: member[field] for field in
+                    ("english_name","arabic_name","source_name","alternative_names","historical_names")}
+               for key, member in MEMBERS.items()}
+    for record in records:
+        for party in record["signatories"]:
+            members.setdefault(party["id"], {"english_name":party["source_name"],"arabic_name":party["source_name"]})
     return {
         "records": records, "topics": TOPICS, "ai_modes": list(MODES),
-        "members": {key: {field: member[field] for field in
-                         ("english_name", "arabic_name", "source_name", "alternative_names", "historical_names")}
-                    for key, member in MEMBERS.items()},
+        "members": members,
         "coverage": json.loads(report[0]) if report else {},
     }
 

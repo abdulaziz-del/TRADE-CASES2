@@ -19,9 +19,10 @@ for(const file of ["pages.js","itad.js"])vm.runInContext(fs.readFileSync(path.jo
   const results=filters=>Array.from(search(snapshot.records,
     {q:"",parties:[],types:[],status:"",topic:"",article:"",logic:"AND",region:"",source:"",verification:"",...filters},
     snapshot.topics),r=>r.id);
-  assert.deepEqual(results({parties:["SAU"]}),["WTO-SAU-ACCESSION"]);
+  assert.equal(results({parties:["SAU"]}).length,5);
+  assert.ok(results({parties:["SAU"]}).includes("WTO-SAU-ACCESSION"));
   assert.deepEqual(results({parties:["SAU","JPN"]}),[]);
-  assert.deepEqual(results({parties:["SAU","JPN"],logic:"OR"}),["WTO-SAU-ACCESSION"]);
+  assert.ok(results({parties:["SAU","JPN"],logic:"OR"}).length>5);
   assert.deepEqual(results({parties:["SA"]}),[]);
   assert.ok(results({q:"تسوية المنازعات",types:["dispute-settlement"]}).includes("DSU"));
   assert.ok(results({q:'"general agreement on trade in services"'}).includes("GATS"));

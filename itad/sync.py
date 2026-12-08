@@ -190,10 +190,25 @@ def collect(checked, *, probe_alternatives=True):
         records = list(pool.map(lambda item: load_instrument(item, checked), catalog))
         records.append(saudi_accession(checked))
         sources = dict(pool.map(probe, OTHER_SOURCES.items())) if probe_alternatives else {}
+    attach_rta_export(records, sources)
     sources["wto-legal"] = dict(url=INDEX, inventory=None, selected=len(catalog), imported=len(catalog),
                                 status="Selected instrument scope; index also includes ancillary instruments")
     sources["wto-saudi-accession"] = dict(url=ACCESSION, inventory=1, imported=1, status="verified package index")
     return records, dict(verified_on=checked, sources=sources, failed_imports=0)
+
+
+def attach_rta_export(records, sources):
+    path = ROOT / "rta-export.json"
+    if not path.exists():
+        return
+    imported = json.loads(path.read_text(encoding="utf-8"))
+    if not imported or any(not r["id"].startswith("RTA-") or not r["source_evidence"] for r in imported):
+        raise ValueError("Invalid normalized WTO export")
+    records.extend(imported)
+    previous = sources.get("wto-rta", {})
+    sources["wto-rta"] = {**previous, "url":"https://rtais.wto.org/", "inventory":len(imported),
+                          "inventory_scope":"supplied export only", "imported":len(imported),
+                          "status":"Supplied WTO RTA export; no direct record URLs in the file"}
 
 
 def publish(target, records, report, disputes=()):
@@ -230,11 +245,13 @@ def publish(target, records, report, disputes=()):
                     db.execute("INSERT OR IGNORE INTO agreement_versions VALUES (?,?,?,?)",
                                (id,version,row["verified_on"],document))
                     for table in ("agreement_types","agreement_parties","legal_provisions",
-                                  "agreement_documents","field_provenance","agreement_dispute_links"):
+                                  "agreement_documents","field_provenance","agreement_dispute_links","agreement_signatories"):
                         db.execute(f"DELETE FROM {table} WHERE agreement_id = ?", (id,))
                     db.executemany("INSERT INTO agreement_types VALUES (?,?)", [(id,x) for x in row["types"]])
                     db.executemany("INSERT INTO agreement_parties VALUES (?,?,?,?)",
                                    [(id,p["id"],p["role"],p["source_name"]) for p in row["parties"]])
+                    db.executemany("INSERT INTO agreement_signatories VALUES (?,?,?,?)",
+                                   [(id,p["id"],p["role"],p["source_name"]) for p in row["signatories"]])
                     db.executemany("INSERT INTO agreement_documents VALUES (?,?,?,?,?,?,?)",
                                    [(d["id"],id,d["title"],d["url"],d["sha256"],d["language"],d["kind"]) for d in row["documents"]])
                     db.executemany("INSERT INTO legal_provisions VALUES (?,?,?,?,?,?,?,?)",

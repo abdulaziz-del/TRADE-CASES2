@@ -13,6 +13,7 @@ import app
 from itad import DB, public_snapshot
 from itad.drafts import extract, store
 from itad.research import answer, retrieve
+from itad.rta_export import parse, signatory
 from itad.sync import extract_articles, publish
 from itad.template import HEADERS, workbook
 
@@ -53,6 +54,13 @@ class ITADTest(unittest.TestCase):
         self.assertGreater(len(self.records),20)
         self.assertEqual(self.records["WTO-SAU-ACCESSION"]["parties"][0]["id"],"SAU")
         for record in self.records.values():
+            if "source_evidence" in record:
+                self.assertIsNone(record["source"])
+                self.assertTrue(record["signatories"])
+                self.assertEqual(record["parties"],[])
+                self.assertEqual(record["documents"],[])
+                self.assertEqual(record["source_catalog"],"https://rtais.wto.org/")
+                continue
             self.assertTrue(record["source"].startswith("https://www.wto.org/"))
             self.assertEqual(record["verification"],"partial")
             self.assertTrue(record["provenance"])
@@ -131,6 +139,18 @@ class ITADTest(unittest.TestCase):
                 archive.writestr("word/document.xml", '<!DOCTYPE doc [<!ENTITY bad "value">]><doc/>')
             with self.assertRaisesRegex(ValueError,"entities"):
                 extract(file)
+
+    def test_supplied_export_preserves_signatories_and_reported_status(self):
+        matches = [r for r in self.records.values() if r["id"].startswith("RTA-")]
+        self.assertEqual(len(matches),391)
+        self.assertEqual(sum(r["legal_status"]=="partially-in-force" for r in matches),7)
+        gcc = next(r for r in matches if r["title"]=="Gulf Cooperation Council (GCC)")
+        self.assertEqual(next(p["source_name"] for p in gcc["signatories"] if p["id"]=="SAU"),
+                         "Saudi Arabia, Kingdom of")
+        self.assertEqual(signatory("Hong Kong, China")["id"],"HKG")
+        self.assertNotEqual(signatory("Faroe Islands")["id"],"DNK")
+        with self.assertRaises(ValueError):
+            parse(b"<html>not a structured WTO export</html>")
 
     def test_new_routes_and_preservation(self):
         baseline=copy.deepcopy(app.WTO_DISPUTES)

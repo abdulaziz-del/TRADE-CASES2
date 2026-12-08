@@ -73,6 +73,7 @@ def build(output):
         header, *rows = csv.reader(io.StringIO(export.get_data(as_text=True)))
         write("disputes.json", cases)
         write("routes.json", routes)
+        write("saudi-intelligence.json", get("saudi-intelligence"))
         write("countries.json", profiles)
         write("csv.json", {"header": header, "rows": {row[0]: row for row in rows}})
         similar = {}
@@ -86,9 +87,12 @@ def build(output):
             for match in result["similar"]:
                 match["shared_agreements"].sort()
         write("similar.json", similar)
+        shutil.copyfile(ROOT / "saudi_watch" / "watch.js", output / "saudi-watch.js")
         digest.update((output / "pages.js").read_bytes())
+        digest.update((output / "saudi-watch.js").read_bytes())
         version = digest.hexdigest()[:16]
         html = html.replace('src="./pages.js"', f'src="./pages.js?v={version}"', 1)
+        html = html.replace('src="./saudi-watch.js"', f'src="./saudi-watch.js?v={version}"', 1)
         (output / "index.html").write_text(html, encoding="utf-8")
         (output / ".nojekyll").touch()
         print(f"Built GitHub Pages site with {len(cases)} official WTO disputes")

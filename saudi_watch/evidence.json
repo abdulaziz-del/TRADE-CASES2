@@ -1,0 +1,960 @@
+{
+  "sources": {
+    "trade": {
+      "organization": "World Trade Organization",
+      "title": "Saudi Arabia, Kingdom of – WTO Trade Profile",
+      "url": "https://www.wto.org/english/res_e/statis_e/daily_update_e/trade_profiles/SA_e.pdf",
+      "reference": "Merchandise trade, main origins and destinations (2021)",
+      "publication_date": null,
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "member": {
+      "organization": "World Trade Organization",
+      "title": "Saudi Arabia and the WTO",
+      "url": "https://www.wto.org/english/thewto_e/countries_e/saudi_arabia_e.htm",
+      "reference": "Goods, services schedules and tariff data",
+      "publication_date": null,
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "accession": {
+      "organization": "World Trade Organization",
+      "title": "Saudi Arabia – WTO accession materials",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_arabie_saoudite_e.htm",
+      "reference": "Section V, Terms of Accession",
+      "publication_date": null,
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "dsu": {
+      "organization": "World Trade Organization",
+      "title": "Understanding on Rules and Procedures Governing the Settlement of Disputes",
+      "url": "https://www.wto.org/english/docs_e/legal_e/28-dsu_e.htm",
+      "reference": "Articles 3.2, 16, 17, 19.2, 21, 22 and 25",
+      "publication_date": null,
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "ada": {
+      "organization": "World Trade Organization",
+      "title": "Agreement on Implementation of Article VI of GATT 1994",
+      "url": "https://www.wto.org/english/docs_e/legal_e/adp_e.htm",
+      "reference": "Articles 5, 6 and 17",
+      "publication_date": null,
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "gatt": {
+      "organization": "World Trade Organization",
+      "title": "General Agreement on Tariffs and Trade 1994",
+      "url": "https://www.wto.org/english/docs_e/legal_e/06-gatt_e.htm",
+      "reference": "Paragraph 1(a)",
+      "publication_date": null,
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "544r": {
+      "organization": "World Trade Organization",
+      "title": "United States – Certain Measures on Steel and Aluminium Products, panel report",
+      "url": "https://www.wto.org/english/tratop_e/dispu_e/544r_e.pdf",
+      "reference": "WT/DS544/R, section 8",
+      "publication_date": "2022-12-09",
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "567r": {
+      "organization": "World Trade Organization",
+      "title": "Saudi Arabia – Measures Concerning the Protection of Intellectual Property Rights, panel report",
+      "url": "https://www.wto.org/english/tratop_e/dispu_e/567r_e.pdf",
+      "reference": "WT/DS567/R, paragraph 8.1",
+      "publication_date": "2020-06-16",
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "591award": {
+      "organization": "World Trade Organization",
+      "title": "Colombia – Anti-Dumping Duties on Frozen Fries, Award of the Arbitrators",
+      "url": "https://www.wto.org/english/tratop_e/dispu_e/591arb25_e.pdf",
+      "reference": "WT/DS591/ARB25, paragraphs 4.32, 4.48, 4.71, 4.102",
+      "publication_date": "2022-12-21",
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "544": {
+      "organization": "World Trade Organization",
+      "title": "WTO dispute case page DS544",
+      "url": "https://www.wto.org/english/tratop_e/dispu_e/cases_e/ds544_e.htm",
+      "reference": "Summary of the dispute to date",
+      "publication_date": null,
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "567": {
+      "organization": "World Trade Organization",
+      "title": "WTO dispute case page DS567",
+      "url": "https://www.wto.org/english/tratop_e/dispu_e/cases_e/ds567_e.htm",
+      "reference": "Summary of the dispute to date",
+      "publication_date": null,
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "591": {
+      "organization": "World Trade Organization",
+      "title": "WTO dispute case page DS591",
+      "url": "https://www.wto.org/english/tratop_e/dispu_e/cases_e/ds591_e.htm",
+      "reference": "Summary of the dispute to date",
+      "publication_date": null,
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "606": {
+      "organization": "World Trade Organization",
+      "title": "WTO dispute case page DS606",
+      "url": "https://www.wto.org/english/tratop_e/dispu_e/cases_e/ds606_e.htm",
+      "reference": "Summary of the dispute to date",
+      "publication_date": null,
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "639": {
+      "organization": "World Trade Organization",
+      "title": "WTO dispute case page DS639",
+      "url": "https://www.wto.org/english/tratop_e/dispu_e/cases_e/ds639_e.htm",
+      "reference": "Summary of the dispute to date",
+      "publication_date": null,
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "review": {
+      "organization": "World Trade Organization",
+      "title": "Trade Policy Review — Saudi Arabia, Report by the Secretariat",
+      "url": "https://www.wto.org/english/tratop_e/tpr_e/s407_e.pdf",
+      "reference": "WT/TPR/S/407/Rev.1, sections 2.3 and 3.1",
+      "publication_date": null,
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "marrakesh": {
+      "organization": "World Trade Organization",
+      "title": "Marrakesh Agreement Establishing the WTO",
+      "url": "https://www.wto.org/english/docs_e/legal_e/04-wto_e.htm",
+      "reference": "Articles IX:2 and XII",
+      "publication_date": null,
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "454": {
+      "organization": "World Trade Organization",
+      "title": "WTO dispute case page DS454",
+      "url": "https://www.wto.org/english/tratop_e/dispu_e/cases_e/ds454_e.htm",
+      "reference": "Summary of the dispute to date",
+      "publication_date": null,
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "528": {
+      "organization": "World Trade Organization",
+      "title": "WTO dispute case page DS528",
+      "url": "https://www.wto.org/english/tratop_e/dispu_e/cases_e/ds528_e.htm",
+      "reference": "Summary of the dispute to date",
+      "publication_date": null,
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "600": {
+      "organization": "World Trade Organization",
+      "title": "WTO dispute case page DS600",
+      "url": "https://www.wto.org/english/tratop_e/dispu_e/cases_e/ds600_e.htm",
+      "reference": "Summary of the dispute to date",
+      "publication_date": null,
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    },
+    "600r": {
+      "organization": "World Trade Organization",
+      "title": "European Union and Certain Member States – Palm Oil (Malaysia), panel report",
+      "url": "https://www.wto.org/english/tratop_e/dispu_e/600r_e.pdf",
+      "reference": "WT/DS600/R, paragraph 8.1",
+      "publication_date": "2024-03-05",
+      "verified_on": "2026-12-08",
+      "status": "verified"
+    }
+  },
+  "partners": [
+    "ARE",
+    "EU",
+    "CHN",
+    "IND",
+    "EGY",
+    "USA"
+  ],
+  "principles": {
+    "mfn": [
+      "معاملة الدولة الأولى بالرعاية",
+      "GATT I:1; GATS II; TRIPS 4"
+    ],
+    "national-treatment": [
+      "المعاملة الوطنية",
+      "GATT III; GATS XVII (scheduled); TRIPS 3"
+    ],
+    "market-access": [
+      "النفاذ إلى الأسواق",
+      "GATT II; GATS XVI (scheduled)"
+    ],
+    "quantitative": [
+      "القيود الكمية",
+      "GATT XI:1"
+    ],
+    "transparency": [
+      "الشفافية والنشر",
+      "GATT X:1; GATS III"
+    ],
+    "general-exceptions": [
+      "الاستثناءات العامة",
+      "GATT XX; GATS XIV"
+    ],
+    "security": [
+      "الاستثناءات الأمنية",
+      "GATT XXI; GATS XIV bis; TRIPS 73"
+    ],
+    "transit": [
+      "حرية العبور",
+      "GATT V"
+    ],
+    "regional": [
+      "الاتحادات الجمركية ومناطق التجارة الحرة",
+      "GATT XXIV; GATS V"
+    ],
+    "subsidies": [
+      "الدعم الحكومي",
+      "SCM 1–3"
+    ],
+    "state-trading": [
+      "المؤسسات التجارية الحكومية",
+      "GATT XVII"
+    ],
+    "soe": [
+      "المؤسسات المملوكة للدولة",
+      "SCM 1.1(a)(1), where applicable; member-specific commitments"
+    ],
+    "public-body": [
+      "الهيئات العامة في اتفاق الدعم",
+      "SCM 1.1(a)(1)"
+    ],
+    "local-content": [
+      "متطلبات المحتوى المحلي",
+      "TRIMs 2 and Illustrative List; SCM 3.1(b)"
+    ],
+    "domestic-regulation": [
+      "التنظيم المحلي",
+      "GATS VI"
+    ],
+    "necessity": [
+      "الضرورة والتناسب",
+      "GATT XX(b), (d); TBT 2.2 (distinct tests)"
+    ],
+    "discrimination": [
+      "التمييز التعسفي أو غير المبرر",
+      "GATT XX chapeau; GATS XIV chapeau"
+    ],
+    "burden": [
+      "عبء الإثبات",
+      "Case-specific rules and adjudicator analysis"
+    ],
+    "review": [
+      "معيار المراجعة",
+      "DSU 11; Anti-Dumping Agreement 17.6"
+    ],
+    "jurisdiction": [
+      "اختصاص هيئات تسوية المنازعات",
+      "DSU 1, 6, 7, 11, 17, 25"
+    ],
+    "compliance": [
+      "التنفيذ والامتثال",
+      "DSU 21, including 21.5"
+    ],
+    "retaliation": [
+      "تعليق التنازلات",
+      "DSU 22, including 22.6"
+    ],
+    "autonomy": [
+      "الاستقلال التنظيمي والحق في التنظيم",
+      "TBT preamble and 2.2; relevant exceptions and obligations"
+    ],
+    "accession": [
+      "التزامات الانضمام الخاصة",
+      "Marrakesh Agreement XII; member-specific protocol"
+    ]
+  },
+  "cases": {
+    "DS606": {
+      "summary": "اعترضت المملكة على رسم الاتحاد الأوروبي المؤقت لمكافحة الإغراق على أحادي إيثيلين الغليكول السعودي.",
+      "relevance": [
+        [
+          "direct",
+          "تحدد صفحة WTO المملكة صراحةً بلد منشأ المنتج الخاضع للرسم المؤقت.",
+          "606"
+        ]
+      ],
+      "sectors": [
+        "petrochemicals"
+      ],
+      "trade": [
+        {
+          "status": "confirmed_scope",
+          "product": "أحادي إيثيلين الغليكول",
+          "market": "EU",
+          "direction": "export",
+          "measure": "رسم مؤقت لمكافحة الإغراق",
+          "source": "606",
+          "explanation": "نطاق التدبير موثق؛ قيمة الصادرات والأثر الفعلي غير متحقق منهما."
+        }
+      ],
+      "principles": [
+        {
+          "principle": "market-access",
+          "text": "استندت المملكة في طلب المشاورات إلى أحكام مكافحة الإغراق. لم تُتحقق نتيجة موضوعية للقضية.",
+          "provision": "GATT VI:1–2; ADA 2–6, 18.1 and Annex II",
+          "source": "606",
+          "paragraph": null,
+          "status": "invoked"
+        }
+      ],
+      "authority": [
+        {
+          "kind": "consultations",
+          "symbol": null,
+          "adoption": null,
+          "appeal": null,
+          "limitation": "طلب المشاورات يعرض ادعاءات الطرف الشاكي.",
+          "source": "606"
+        }
+      ],
+      "impacts": [
+        {
+          "category": "export",
+          "direction": "adverse",
+          "level": "insufficient",
+          "source": "606",
+          "basis": "GATT VI; Anti-Dumping Agreement",
+          "explanation": "يشمل نطاق الرسم المؤقت صادرات المنتج السعودي؛ حجم الأثر والرسوم الحالية غير متحقق منهما.",
+          "confidence": "high",
+          "action": "تحقق من الوضع الحالي للتدبير وقيم الصادرات حسب الفترة."
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-08-17",
+          "kind": "initiation",
+          "text": "طلبت السعودية المشاورات بشأن الرسم المؤقت.",
+          "source": "606"
+        }
+      ],
+      "alerts": [
+        [
+          "2021-08-17",
+          "export-remedy",
+          "رسم على منتج منشؤه المملكة",
+          "تحقق من الوضع الحالي للرسم والبيانات التجارية.",
+          "606"
+        ]
+      ],
+      "actions": [
+        "تحقق من متابعة المشاورات ووضع تدبير الاتحاد الأوروبي قبل تقييم الأثر الحالي."
+      ],
+      "scores": {
+        "exposure": {
+          "value": 2,
+          "reason": "التدبير يحدد سلعة سعودية المنشأ، دون تقدير حجم الانكشاف.",
+          "source": "606"
+        }
+      }
+    },
+    "DS567": {
+      "summary": "طعنَت قطر في إجراءات تتعلق بإنفاذ حقوق الملكية الفكرية في السعودية. صدر تقرير فريق ولم يُعتمد.",
+      "relevance": [
+        [
+          "direct",
+          "التدابير المطعون فيها سعودية، وفق ملف القضية وتقرير الفريق.",
+          "567"
+        ]
+      ],
+      "principles": [
+        {
+          "principle": "security",
+          "text": "ميّز الفريق بين قابلية تبرير التدابير المتعلقة بالإنفاذ المدني بموجب الاستثناء الأمني وبين عدم تبرير عدم تطبيق الإجراءات الجنائية في هذا النزاع.",
+          "provision": "TRIPS 41.1, 42, 61, 73(b)(iii)",
+          "source": "567r",
+          "paragraph": "8.1(b)–(c)",
+          "status": "examined"
+        }
+      ],
+      "authority": [
+        {
+          "kind": "unadopted-panel",
+          "symbol": "WT/DS567/R",
+          "adoption": "لم يُعتمد",
+          "appeal": "إجراءات الاستئناف عُلقت؛ أنهت قطر النزاع",
+          "limitation": "استنتاجات فريق في نزاع انتهى دون اعتماد التقرير؛ لا يُستدل منها وحدها على الوضع القانوني الراهن.",
+          "source": "567r"
+        }
+      ],
+      "events": [
+        {
+          "date": "2022-04-21",
+          "kind": "development",
+          "text": "أبلغت قطر بإنهاء النزاع وبعدم السعي لاعتماد التقرير.",
+          "source": "567"
+        }
+      ],
+      "impacts": [
+        {
+          "category": "legal",
+          "direction": "undetermined",
+          "level": "insufficient",
+          "source": "567",
+          "basis": "TRIPS 41.1, 42, 61 and 73(b)(iii)",
+          "explanation": "للتقرير قيمة مرجعية محدودة. التدابير الحالية وآثارها تحتاج تحققًا منفصلًا.",
+          "confidence": "high",
+          "action": "راجع النصوص والممارسات الحالية وسجل إنهاء النزاع."
+        }
+      ],
+      "actions": [
+        "راجع إجراءات الإنفاذ الحالية قبل ربط التقرير بأي نظام سعودي نافذ."
+      ],
+      "scores": {
+        "obligations": {
+          "value": 4,
+          "reason": "يفحص التقرير التزامات إنفاذ الملكية الفكرية في قضية كانت المملكة طرفها المدعى عليه.",
+          "source": "567r"
+        },
+        "jurisprudence": {
+          "value": 1,
+          "reason": "التقرير معلل لكنه لم يُعتمد؛ قيمة مقارنة محدودة.",
+          "source": "567"
+        }
+      }
+    },
+    "DS544": {
+      "summary": "طعنت الصين في رسوم أمريكية على الصلب والألمنيوم. شاركت السعودية طرفًا ثالثًا.",
+      "relevance": [
+        [
+          "legal-reference",
+          "تقرير الفريق يفسر شروط الاستثناء الأمني في نزاع شاركت فيه المملكة.",
+          "544r"
+        ],
+        [
+          "indirect",
+          "السلع موضوع القضية تصلح لرصد تدابير مشابهة في أسواق التصدير؛ لم يُثبت الأثر على صادرات المملكة.",
+          "544"
+        ]
+      ],
+      "sectors": [
+        "metals"
+      ],
+      "principles": [
+        {
+          "principle": "security",
+          "text": "وجد الفريق أن التدابير لم تتخذ في زمن حرب أو حالة طوارئ أخرى في العلاقات الدولية بالمعنى المقصود في النص.",
+          "provision": "GATT XXI(b)(iii)",
+          "source": "544r",
+          "paragraph": "section 8(e)",
+          "status": "examined"
+        },
+        {
+          "principle": "mfn",
+          "text": "خلص الفريق إلى مخالفة إعفاءات لأطراف محددة لمعاملة الدولة الأولى بالرعاية.",
+          "provision": "GATT I:1",
+          "source": "544r",
+          "paragraph": "section 8(b)",
+          "status": "examined"
+        }
+      ],
+      "authority": [
+        {
+          "kind": "unresolved-appeal",
+          "symbol": "WT/DS544/R",
+          "adoption": "لم يُعتمد",
+          "appeal": "إخطار بالاستئناف في 26 يناير 2023",
+          "limitation": "استنتاج فريق مع استئناف غير محسوم في السجل المتحقق منه.",
+          "source": "544r"
+        }
+      ],
+      "events": [
+        {
+          "date": "2023-01-26",
+          "kind": "development",
+          "text": "أخطرت الولايات المتحدة هيئة تسوية المنازعات بقرار الاستئناف.",
+          "source": "544"
+        }
+      ],
+      "actions": [
+        "راجع التدابير الأمريكية السارية ومنشأ السلع ونطاقها قبل تقدير أثر تجاري سعودي."
+      ],
+      "scores": {
+        "jurisprudence": {
+          "value": 2,
+          "reason": "تناول الفريق الاستثناء الأمني، وتظل القيمة التفسيرية محدودة بسبب الاستئناف دون اعتماد متحقق.",
+          "source": "544"
+        }
+      }
+    },
+    "DS591": {
+      "summary": "تحكيم وفق المادة 25 بشأن رسوم مكافحة الإغراق على البطاطس المقلية المجمدة. القضية مرجع تحليلي دون مشاركة سعودية مثبتة.",
+      "relevance": [
+        [
+          "legal-reference",
+          "ناقش المحكمون كفاية الأدلة لبدء التحقيق ومعيار مراجعة تفسير النص.",
+          "591award"
+        ],
+        [
+          "indirect",
+          "مرجع مقارن لفحص إجراءات تحقيقات مكافحة الإغراق؛ لم تُراجَع النصوص السعودية المناظرة.",
+          "591award"
+        ]
+      ],
+      "sectors": [
+        "agriculture"
+      ],
+      "principles": [
+        {
+          "principle": "review",
+          "text": "عكس المحكمون نتيجة الفريق بشأن كفاية أدلة بدء التحقيق في هذه الوقائع.",
+          "provision": "Anti-Dumping Agreement 5.3 and 17.6(ii)",
+          "source": "591award",
+          "paragraph": "4.32",
+          "status": "examined"
+        },
+        {
+          "principle": "jurisdiction",
+          "text": "أيّد المحكمون نتيجة الفريق بشأن دخول الادعاء المتعلق بالمقارنة العادلة في نطاق الاختصاص.",
+          "provision": "Anti-Dumping Agreement 2.4; DSU 6.2",
+          "source": "591award",
+          "paragraph": "4.71",
+          "status": "examined"
+        },
+        {
+          "principle": "compliance",
+          "text": "اعتمدت هيئة تسوية المنازعات تقرير فريق الامتثال في 24 نوفمبر 2025.",
+          "provision": "DSU 21.5",
+          "source": "591",
+          "paragraph": null,
+          "status": "examined"
+        }
+      ],
+      "authority": [
+        {
+          "kind": "article25",
+          "symbol": "WT/DS591/ARB25",
+          "adoption": "إخطار وفق المادة 25.3",
+          "appeal": "تحكيم وفق اتفاق الطرفين",
+          "limitation": "يلتزم طرفا التحكيم بالحكم بموجب المادة 25.3؛ تسري المادتان 21 و22 مع ما يلزم من تعديل بموجب 25.4.",
+          "source": "591award"
+        },
+        {
+          "kind": "compliance",
+          "symbol": null,
+          "adoption": "معتمد وفق ملخص WTO",
+          "appeal": "غير متحقق",
+          "limitation": "ملخص الاعتماد متحقق؛ نص تقرير الامتثال وفقراته غير متحقق منها مباشرة.",
+          "source": "591"
+        }
+      ],
+      "events": [
+        {
+          "date": "2025-11-24",
+          "kind": "development",
+          "text": "اعتمدت هيئة تسوية المنازعات تقرير فريق الامتثال.",
+          "source": "591"
+        }
+      ],
+      "actions": [
+        "قارن معيار كفاية الأدلة عند بدء التحقيق بالإجراءات ذات الصلة بعد التحقق من النص النافذ."
+      ],
+      "scores": {
+        "jurisprudence": {
+          "value": 4,
+          "reason": "يتضمن حكم التحكيم تفسيرًا معللًا لمعيار المراجعة في مكافحة الإغراق؛ يسري على طرفيه.",
+          "source": "591award"
+        }
+      }
+    },
+    "DS639": {
+      "summary": "تطعن روسيا في آلية الاتحاد الأوروبي لتعديل الكربون على الحدود. أنشئ فريق واحتفظت السعودية بحقوق الطرف الثالث.",
+      "relevance": [
+        [
+          "emerging",
+          "آلية الكربون الحدودية ذات صلة محتملة بمراجعة متطلبات النفاذ إلى السوق؛ لم يُثبت تعرض منتج سعودي.",
+          "639"
+        ],
+        [
+          "indirect",
+          "يمكن رصد أثر متطلبات الكربون على القطاعات ذات الصلة دون افتراض انطباقها على الصادرات السعودية.",
+          "639"
+        ]
+      ],
+      "sectors": [
+        "climate",
+        "metals"
+      ],
+      "principles": [
+        {
+          "principle": "accession",
+          "text": "يتضمن طلب روسيا ادعاءات مرتبطة بالتزامات انضمام أعضاء محددين؛ لا تُنقل تلك الالتزامات إلى السعودية.",
+          "provision": "Specific accession commitments cited by Russia",
+          "source": "639",
+          "paragraph": null,
+          "status": "invoked"
+        }
+      ],
+      "authority": [
+        {
+          "kind": "pending",
+          "symbol": null,
+          "adoption": null,
+          "appeal": null,
+          "limitation": "إنشاء الفريق لا يثبت أي مخالفة؛ لم تُتحقق نتيجة موضوعية.",
+          "source": "639"
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-09-25",
+          "kind": "development",
+          "text": "أنشأت هيئة تسوية المنازعات فريقًا وسجّلت السعودية حقوق الطرف الثالث.",
+          "source": "639"
+        }
+      ],
+      "alerts": [
+        [
+          "2026-09-25",
+          "carbon-border",
+          "متطلبات الكربون الحدودية قد تستدعي فحصًا للسلع والأسواق السعودية.",
+          "طابق نطاق التدبير مع السلع المصدّرة والبيانات الرسمية قبل تقدير الانكشاف.",
+          "639"
+        ]
+      ],
+      "impacts": [
+        {
+          "category": "regulatory",
+          "direction": "undetermined",
+          "level": "insufficient",
+          "source": "639",
+          "basis": "Provisions invoked on the WTO case page",
+          "explanation": "لا نتيجة معتمدة ولا مطابقة موثقة للمتطلبات مع تدابير سعودية.",
+          "confidence": "medium",
+          "action": "تابع أعمال الفريق واستكمل مطابقة المنتجات والنصوص."
+        }
+      ],
+      "actions": [
+        "راقب سجل الفريق وافحص بيانات السلع حسب السوق والفترة قبل تقدير التعرض."
+      ],
+      "scores": {
+        "urgency": {
+          "value": 3,
+          "reason": "تأسيس الفريق وتسجيل مشاركة السعودية تطور إجرائي حديث موثق.",
+          "source": "639"
+        }
+      }
+    },
+    "DS454": {
+      "summary": "شاركت السعودية طرفًا ثالثًا في نزاع بشأن رسوم صينية لمكافحة الإغراق على أنابيب صلب غير قابلة للصدأ من اليابان.",
+      "relevance": [
+        [
+          "legal-reference",
+          "ملخص الاستئناف يبين تفسيرًا لتقييم آثار الأسعار في تحقيقات مكافحة الإغراق.",
+          "454"
+        ]
+      ],
+      "sectors": [
+        "metals"
+      ],
+      "principles": [
+        {
+          "principle": "review",
+          "text": "وفق ملخص WTO، تتطلب المادة 3.2 تقييمًا ديناميكيًا لتطور الأسعار والاتجاهات.",
+          "provision": "Anti-Dumping Agreement 3.2",
+          "source": "454",
+          "paragraph": null,
+          "status": "examined"
+        }
+      ],
+      "authority": [
+        {
+          "kind": "adopted-appellate",
+          "symbol": null,
+          "adoption": "اعتمد في 28 أكتوبر 2015",
+          "appeal": "صدر تقرير الاستئناف",
+          "limitation": "الاستنتاج من ملخص WTO؛ لم يتحقق النص الكامل للفقرة في هذه المراجعة.",
+          "source": "454"
+        },
+        {
+          "kind": "adopted-panel",
+          "symbol": null,
+          "adoption": "اعتمد بصيغته المعدلة في 28 أكتوبر 2015",
+          "appeal": "عُدّل في الاستئناف",
+          "limitation": "يقرأ التقرير في ضوء التعديلات الواردة في الاستئناف.",
+          "source": "454"
+        }
+      ],
+      "actions": [
+        "راجع التقرير الكامل وفقراته قبل الاستشهاد المباشر."
+      ]
+    },
+    "DS528": {
+      "summary": "طلبت قطر مشاورات مع السعودية في شأن تدابير مرتبطة بالسلع والخدمات والملكية الفكرية.",
+      "relevance": [
+        [
+          "direct",
+          "تحدد صفحة القضية السعودية بصفتها الدولة المدعى عليها والتدابير المطعون فيها بوصفها تدابير سعودية.",
+          "528"
+        ]
+      ],
+      "principles": [
+        {
+          "principle": "mfn",
+          "text": "استندت قطر إلى أحكام معاملة الدولة الأولى بالرعاية ضمن طلب المشاورات.",
+          "provision": "GATT I:1; GATS II:1; TRIPS 4",
+          "source": "528",
+          "paragraph": null,
+          "status": "invoked"
+        },
+        {
+          "principle": "transit",
+          "text": "أثارت قطر حكم حرية العبور، ولم تُتحقق نتيجة موضوعية.",
+          "provision": "GATT V:2",
+          "source": "528",
+          "paragraph": null,
+          "status": "invoked"
+        }
+      ],
+      "authority": [
+        {
+          "kind": "consultations",
+          "symbol": null,
+          "adoption": null,
+          "appeal": null,
+          "limitation": "ادعاءات واردة في طلب المشاورات.",
+          "source": "528"
+        }
+      ],
+      "actions": [
+        "فصل الادعاءات الأصلية عن الوضع الحالي للتدابير والتطورات الإجرائية."
+      ]
+    },
+    "DS600": {
+      "summary": "شاركت السعودية طرفًا ثالثًا في نزاع تدابير الاتحاد الأوروبي المتعلقة بزيت النخيل والوقود الحيوي.",
+      "relevance": [
+        [
+          "legal-reference",
+          "قد يفيد تفسير التمييز والإخطار في تقييم تدابير مناخية مشابهة.",
+          "600r"
+        ],
+        [
+          "indirect",
+          "صلة تنظيمية مقارنة فقط؛ لا يوجد تقدير موثق لانكشاف صادرات سعودية.",
+          "600"
+        ]
+      ],
+      "sectors": [
+        "agriculture",
+        "renewables",
+        "climate"
+      ],
+      "principles": [
+        {
+          "principle": "discrimination",
+          "text": "وجد الفريق أوجه تمييز تعسفي أو غير مبرر في إدارة التدبير المعني.",
+          "provision": "TBT 2.1",
+          "source": "600r",
+          "paragraph": "8.1(d)",
+          "status": "examined"
+        },
+        {
+          "principle": "necessity",
+          "text": "لم تثبت ماليزيا أن التدابير المحددة تخالف المادة 2.2 في الوقائع محل النظر.",
+          "provision": "TBT 2.2",
+          "source": "600r",
+          "paragraph": "8.1(c)",
+          "status": "examined"
+        },
+        {
+          "principle": "transparency",
+          "text": "وجد الفريق مخالفة لمتطلبات الإخطار وإتاحة التعليق بالنسبة إلى التدابير المقترحة.",
+          "provision": "TBT 2.9.2 and 2.9.4",
+          "source": "600r",
+          "paragraph": "8.1(g)",
+          "status": "examined"
+        }
+      ],
+      "authority": [
+        {
+          "kind": "adopted-panel",
+          "symbol": "WT/DS600/R",
+          "adoption": "معتمد في 26 أبريل 2024",
+          "appeal": null,
+          "limitation": "التفسير مرتبط بالتدابير والوقائع المحددة التي فحصها الفريق.",
+          "source": "600"
+        }
+      ],
+      "events": [
+        {
+          "date": "2024-04-26",
+          "kind": "development",
+          "text": "اعتمدت هيئة تسوية المنازعات تقرير الفريق.",
+          "source": "600"
+        }
+      ],
+      "actions": [
+        "افحص نطاق الإخطار وإجراء التعليق في أي تدبير سعودي مقارن بعد التحقق من النص."
+      ]
+    }
+  },
+  "accession": [
+    [
+      "WT/L/627",
+      "بروتوكول الانضمام",
+      "2005-11-11",
+      "accession"
+    ],
+    [
+      "WT/ACC/SAU/61",
+      "تقرير الفريق العامل والالتزامات المدرجة",
+      "2005-11-01",
+      "accession"
+    ],
+    [
+      "WT/ACC/SAU/61/Add.1",
+      "جدول السلع",
+      "2005-11-01",
+      "accession"
+    ],
+    [
+      "WT/ACC/SAU/61/Add.2",
+      "جدول الخدمات",
+      "2005-11-01",
+      "accession"
+    ],
+    [
+      null,
+      "إعفاءات الدولة الأولى بالرعاية والتعديلات اللاحقة: مراجعة كل وثيقة مطلوبة",
+      null,
+      "member"
+    ]
+  ],
+  "law_review": [
+    [
+      "Trade Remedies Law",
+      "نظام المعالجات التجارية في التجارة الدولية",
+      "DS606"
+    ],
+    [
+      "GCC Common Customs Law",
+      "النظام الموحد للجمارك لدول مجلس التعاون",
+      "DS639"
+    ],
+    [
+      "Intellectual property legislation",
+      "أنظمة الملكية الفكرية والإنفاذ",
+      "DS567"
+    ],
+    [
+      "Investment Law",
+      "نظام الاستثمار",
+      null
+    ],
+    [
+      "Technical and product safety legislation",
+      "اللوائح الفنية وتشريعات سلامة المنتجات",
+      null
+    ],
+    [
+      "Food Law",
+      "نظام الغذاء",
+      null
+    ],
+    [
+      "Pharmaceutical legislation",
+      "التشريعات الدوائية",
+      null
+    ],
+    [
+      "E-Commerce Law",
+      "نظام التجارة الإلكترونية",
+      null
+    ],
+    [
+      "Government Tenders and Procurement Law",
+      "نظام المنافسات والمشتريات الحكومية",
+      null
+    ],
+    [
+      "Competition Law",
+      "نظام المنافسة",
+      null
+    ],
+    [
+      "Mining Investment Law",
+      "نظام الاستثمار التعديني",
+      null
+    ],
+    [
+      "Environmental Law",
+      "نظام البيئة",
+      "DS639"
+    ],
+    [
+      "Personal Data Protection Law",
+      "نظام حماية البيانات الشخصية",
+      null
+    ],
+    [
+      "Tax and customs legislation",
+      "التشريعات الضريبية والجمركية",
+      null
+    ],
+    [
+      "GCC decisions and agreements",
+      "اتفاقيات وقرارات مجلس التعاون",
+      null
+    ]
+  ],
+  "entities": {
+    "GAFT": [
+      "الهيئة العامة للتجارة الخارجية",
+      "سياسة التجارة والمعالجات التجارية",
+      "Review the procedural record and the relevant trade remedy or market-access rules.",
+      "review",
+      "2.18–2.22; 3.63 (2021 review)"
+    ],
+    "SAIP": [
+      "الهيئة السعودية للملكية الفكرية",
+      "الملكية الفكرية",
+      "Check current intellectual property enforcement procedures and applicable versions.",
+      "review",
+      "Summary and section 3.3.7 (2021 review)"
+    ],
+    "SASO": [
+      "الهيئة السعودية للمواصفات والمقاييس والجودة",
+      "المواصفات الفنية وسلامة المنتجات",
+      "Check technical scope and potential standards overlap.",
+      "review",
+      "Section 3.3.2 (2021 review)"
+    ],
+    "SFDA": [
+      "الهيئة العامة للغذاء والدواء",
+      "الغذاء والدواء",
+      "Verify product scope and current conformity or food requirements.",
+      "review",
+      "Sections 3.3.2–3.3.3 (2021 review)"
+    ],
+    "EXPORTS": [
+      "هيئة تنمية الصادرات السعودية",
+      "الصادرات",
+      "Confirm affected Saudi products, markets and periods against official data.",
+      "review",
+      "3.82 (2021 review)"
+    ]
+  }
+}

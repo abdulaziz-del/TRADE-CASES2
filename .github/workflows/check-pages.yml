@@ -23,3 +23,4 @@ jobs:
       - run: python pages/build.py "$RUNNER_TEMP/trade-pages"
       - run: diff -qr docs "$RUNNER_TEMP/trade-pages"
       - run: node tests/pages-party-search.cjs "$RUNNER_TEMP/trade-pages"
+      - run: node tests/saudi-watch-pages.cjs "$RUNNER_TEMP/trade-pages"

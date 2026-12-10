@@ -211,26 +211,15 @@ def attach_rta_export(records, sources):
                             or not r["source_evidence"].get("verified_card")))
                            for r in imported):
         raise ValueError("Invalid normalized WTO export")
-    # User-supplied WTO card URL and matching screenshot (title, signature and entry dates).
-    efta_gcc = next((row for row in imported if row["id"] == "RTA-ff4e7c9e2eeec2b6"), None)
-    if (efta_gcc and not efta_gcc["source"] and efta_gcc["title"] == "EFTA - GCC"
-            and efta_gcc["source_dates"]["signature"] == "22-Jun-2009"
-            and efta_gcc["entry_into_force"] == "2014-07-01"):
-        efta_gcc.update(
-            source="https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=462",
-            source_id="462",
-            document_catalog="https://www.efta.int/free-trade/free-trade-agreements/gcc",
-            verification_note="WTO card URL and EFTA agreement page supplied by the user. Title, signature and entry dates matched against the supplied WTO card screenshot. Live links and treaty text were not independently checked.",
-        )
-        efta_gcc["source_evidence"]["card_screenshot"] = {
-            "agreement_name": "EFTA - GCC", "signature": "22-Jun-2009", "entry_into_force": "01-Jul-2014",
-        }
     records.extend(imported)
     previous = sources.get("wto-rta", {})
     sources["wto-rta"] = {**previous, "url":WTO_OVERVIEW, "inventory":len(imported),
                           "inventory_scope":"supplied WTO results including accessions",
                           "imported":len(imported), "card_links":sum(bool(r["source"]) for r in imported),
-                          "status":"Saved WTO results reconciled with Excel signatories; record links are backed by card evidence"}
+                          "direct_text_links":sum(link["kind"] == "text" for row in imported
+                                                  for link in row.get("document_links", [])),
+                          "pending_cards":sum(not row["source"] for row in imported),
+                          "status":"WTO cards verified by title and signature or entry-into-force date"}
 
 
 def attach_unctad_export(records, sources):

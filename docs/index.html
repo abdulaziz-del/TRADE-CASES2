@@ -236,7 +236,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 .ms-display{padding:7px 10px;background:#0d1e35;border:1px solid var(--b0);border-radius:var(--r);color:var(--t0);font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:34px}
 .ms-display:hover{border-color:var(--b1)}
 .ms-display.open{border-color:var(--ab)}
-.ms-dropdown{position:absolute;top:100%;right:0;left:0;background:var(--bg2);border:1px solid var(--b1);border-radius:var(--r);z-index:500;max-height:220px;overflow-y:auto;margin-top:2px;box-shadow:var(--shadow)}
+.ms-dropdown,.itad-multi-panel{position:absolute;top:100%;right:0;left:0;background:var(--bg2);border:1px solid var(--b1);border-radius:var(--r);z-index:500;max-height:220px;overflow-y:auto;margin-top:2px;box-shadow:var(--shadow)}
 .ms-search{padding:8px 10px;background:rgba(255,255,255,.04);border:none;border-bottom:1px solid var(--b0);color:var(--t0);font-size:12px;width:100%;outline:none;font-family:var(--font-ar)}
 .ms-option{padding:7px 10px;cursor:pointer;font-size:12px;color:var(--t1);display:flex;align-items:center;gap:6px;transition:background .15s}
 .ms-option:hover{background:rgba(0,162,255,.08);color:var(--t0)}
@@ -326,7 +326,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 .itad-multi .ms-display::-webkit-details-marker{display:none}
 .itad-multi .ms-option[hidden]{display:none}
 .itad-multi .ms-search{position:sticky;top:0;background:var(--bg2)}
-.itad-multi .ms-dropdown{overflow-x:hidden}
+.itad-multi-panel{overflow-x:hidden}
 .itad-multi .ms-option input{flex:none}
 .itad-card a,.itad-overlay a{color:var(--ae);overflow-wrap:anywhere}
 #itad-explorer .itad-table-wrap{display:block}
@@ -891,9 +891,9 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 
 <div class="toast" id="toast"></div>
 
-<script src="./saudi-watch.js?v=2b30349dc29ef089"></script>
-<script src="./itad.js?v=2b30349dc29ef089"></script>
-<script src="./pages.js?v=2b30349dc29ef089"></script>
+<script src="./saudi-watch.js?v=a42b62f1fd08cc92"></script>
+<script src="./itad.js?v=a42b62f1fd08cc92"></script>
+<script src="./pages.js?v=a42b62f1fd08cc92"></script>
 <script>
 const fetch = tradePages.request;
 // ══════════════════════════════════════════════════════════
@@ -1180,6 +1180,9 @@ function clearMs(id){
 
 // Close dropdowns on outside click
 document.addEventListener('click',e=>{
+  document.querySelectorAll('.itad-multi[open]').forEach(drop=>{
+    if(!drop.contains(e.target))drop.open=false;
+  });
   if(!e.target.closest('.ms-container')){
     document.querySelectorAll('.ms-dropdown').forEach(d=>d.style.display='none');
     document.querySelectorAll('.ms-display').forEach(d=>d.classList.remove('open'));

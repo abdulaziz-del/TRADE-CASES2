@@ -9,6 +9,32 @@ from .research import MODES, TOPICS, topics
 
 ROOT = Path(__file__).parent
 DB = ROOT.parent / "data/itad-agreements.sqlite3"
+PARTY_NAMES = json.loads((ROOT / "party_names.json").read_text(encoding="utf-8"))
+
+
+def agreement_members(records):
+    # Keep the source spelling and ID on each occurrence while filtering by a shared ID.
+    members = {key: {field: member[field] for field in
+                    ("english_name", "arabic_name", "source_name", "alternative_names", "historical_names")}
+               for key, member in MEMBERS.items()}
+    for record in records:
+        for party in (*record["parties"], *record["signatories"]):
+            original = party["id"]
+            canonical = PARTY_NAMES["aliases"].get(original, original)
+            if canonical != original:
+                party["source_party_id"] = original
+                party["id"] = canonical
+            member = members.setdefault(canonical, {"english_name": party["source_name"],
+                                                    "arabic_name": party["source_name"]})
+            labels = member.setdefault("recorded_names", [])
+            if party["source_name"] not in labels:
+                labels.append(party["source_name"])
+            if original == canonical and canonical not in MEMBERS:
+                member.update(english_name=party["source_name"])
+    for identifier, names in PARTY_NAMES["names"].items():
+        if identifier in members:
+            members[identifier].update(names)
+    return members
 
 
 def public_snapshot():
@@ -20,15 +46,9 @@ def public_snapshot():
     for record in records:
         for provision in record["provisions"]:
             provision["topics"] = topics(provision)
-    members = {key: {field: member[field] for field in
-                    ("english_name","arabic_name","source_name","alternative_names","historical_names")}
-               for key, member in MEMBERS.items()}
-    for record in records:
-        for party in (*record["parties"], *record["signatories"]):
-            members.setdefault(party["id"], {"english_name":party["source_name"],"arabic_name":party["source_name"]})
     return {
         "records": records, "topics": TOPICS, "ai_modes": list(MODES),
-        "members": members,
+        "members": agreement_members(records),
         "coverage": json.loads(report[0]) if report else {},
     }
 

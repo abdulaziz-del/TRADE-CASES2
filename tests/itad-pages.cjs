@@ -19,6 +19,23 @@ for(const file of ["pages.js","itad.js"])vm.runInContext(fs.readFileSync(path.jo
   const results=filters=>Array.from(search(snapshot.records,
     {q:"",parties:[],types:[],status:"",topic:"",article:"",logic:"AND",region:"",source:"",verification:"",...filters},
     snapshot.topics,snapshot.members),r=>r.id);
+  const participantIds = new Set(snapshot.records.flatMap(r=>[...r.parties,...r.signatories].map(p=>p.id)));
+  for (const field of ["english_name","arabic_name"]) {
+    const names = [...participantIds].map(id=>snapshot.members[id][field].normalize("NFKC").toLowerCase());
+    assert.equal(new Set(names).size,names.length);
+  }
+  for (const [id, name] of [["IIA-countries-3","الجزائر"],["IIA-countries-4","أندورا"],
+      ["IIA-countries-14","جزر البهاما"],["KWT","الكويت"],["LBN","لبنان"]]) {
+    assert.equal(snapshot.members[id].arabic_name,name);
+    const matches = results({parties:[id]});
+    assert.ok(matches.some(r=>r.startsWith("RTA-")));
+    assert.ok(matches.some(r=>r.startsWith("UNCTAD-")));
+  }
+  const algeria = snapshot.records.flatMap(r=>r.signatories).find(p=>p.id==="IIA-countries-3");
+  assert.equal(algeria.source_name,"Algeria");
+  assert.equal(algeria.source_party_id,"RTA-P-d854169a7fa8");
+  assert.notEqual(snapshot.members.HKG.english_name,snapshot.members.CHN.english_name);
+  assert.notEqual(snapshot.members.EC.english_name,snapshot.members.EU.english_name);
   assert.equal(results({parties:["SAU"]}).length,36);
   const regionalIds=results({source:"https://rtais.wto.org/"});
   assert.equal(regionalIds.length,417);

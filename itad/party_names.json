@@ -1,0 +1,318 @@
+{
+  "aliases": {
+    "IIA-countries-112": "KWT",
+    "IIA-countries-113": "KGZ",
+    "IIA-countries-116": "LBN",
+    "IIA-countries-123": "MAC",
+    "IIA-countries-184": "STP",
+    "IIA-countries-222": "TZA",
+    "IIA-countries-56": "COD",
+    "IIA-countries-93": "HKG",
+    "RTA-P-0b778819fc27": "IIA-countries-18",
+    "RTA-P-0c341736c12d": "IIA-countries-13",
+    "RTA-P-1620f9160956": "IIA-countries-146",
+    "RTA-P-1c438aa8cb19": "IIA-countries-226",
+    "RTA-P-3af1b873990d": "IIA-countries-25",
+    "RTA-P-3c3bd7633ee6": "IIA-countries-158",
+    "RTA-P-467dda4df29b": "IIA-countries-187",
+    "RTA-P-4ac53897ac29": "IIA-countries-67",
+    "RTA-P-56979bcbcec3": "IIA-countries-154",
+    "RTA-P-5ad67bb94d15": "IIA-countries-48",
+    "RTA-P-700530bf6ed3": "IIA-countries-215",
+    "RTA-P-725789d8d08d": "IIA-countries-109",
+    "RTA-P-818d76d65864": "IIA-countries-99",
+    "RTA-P-8e5afa94476a": "IIA-countries-64",
+    "RTA-P-a9ef7940cd53": "IIA-countries-204",
+    "RTA-P-c7b2ab62c04a": "IIA-countries-110",
+    "RTA-P-cdd81eda496f": "IIA-countries-217",
+    "RTA-P-d271f58c1d99": "IIA-countries-137",
+    "RTA-P-d4328f17fc46": "IIA-countries-98",
+    "RTA-P-d520d1d78268": "IIA-countries-183",
+    "RTA-P-d854169a7fa8": "IIA-countries-3",
+    "RTA-P-eb2230485d2d": "IIA-countries-199",
+    "RTA-P-eea67e4f9ca3": "IIA-countries-65",
+    "RTA-P-f1ebd231a348": "IIA-countries-14",
+    "RTA-P-f6b323fdd9f9": "IIA-countries-119",
+    "RTA-P-fc4fcdd3cf80": "IIA-countries-4"
+  },
+  "names": {
+    "IIA-countries-109": {
+      "arabic_name": "كيريباتي"
+    },
+    "IIA-countries-110": {
+      "arabic_name": "جمهورية كوريا الشعبية الديمقراطية"
+    },
+    "IIA-countries-119": {
+      "arabic_name": "ليبيا"
+    },
+    "IIA-countries-13": {
+      "arabic_name": "أذربيجان"
+    },
+    "IIA-countries-131": {
+      "arabic_name": "جزر مارشال"
+    },
+    "IIA-countries-137": {
+      "arabic_name": "ولايات ميكرونيزيا المتحدة"
+    },
+    "IIA-countries-14": {
+      "arabic_name": "جزر البهاما"
+    },
+    "IIA-countries-146": {
+      "arabic_name": "ناورو"
+    },
+    "IIA-countries-154": {
+      "arabic_name": "نيوي"
+    },
+    "IIA-countries-158": {
+      "arabic_name": "دولة فلسطين"
+    },
+    "IIA-countries-161": {
+      "arabic_name": "بالاو"
+    },
+    "IIA-countries-18": {
+      "arabic_name": "بيلاروس"
+    },
+    "IIA-countries-183": {
+      "arabic_name": "سان مارينو"
+    },
+    "IIA-countries-187": {
+      "arabic_name": "صربيا"
+    },
+    "IIA-countries-194": {
+      "arabic_name": "الصومال"
+    },
+    "IIA-countries-196": {
+      "arabic_name": "جنوب السودان"
+    },
+    "IIA-countries-199": {
+      "arabic_name": "السودان"
+    },
+    "IIA-countries-204": {
+      "arabic_name": "الجمهورية العربية السورية"
+    },
+    "IIA-countries-205": {
+      "arabic_name": "تايوان، مقاطعة صينية"
+    },
+    "IIA-countries-215": {
+      "arabic_name": "تركمانستان"
+    },
+    "IIA-countries-217": {
+      "arabic_name": "توفالو"
+    },
+    "IIA-countries-226": {
+      "arabic_name": "أوزبكستان"
+    },
+    "IIA-countries-235": {
+      "arabic_name": "يوغوسلافيا السابقة"
+    },
+    "IIA-countries-25": {
+      "arabic_name": "البوسنة والهرسك"
+    },
+    "IIA-countries-3": {
+      "arabic_name": "الجزائر"
+    },
+    "IIA-countries-4": {
+      "arabic_name": "أندورا"
+    },
+    "IIA-countries-40": {
+      "arabic_name": "جزر القنال (غيرنزي وجيرزي)"
+    },
+    "IIA-countries-48": {
+      "arabic_name": "جزر كوك"
+    },
+    "IIA-countries-64": {
+      "arabic_name": "غينيا الاستوائية"
+    },
+    "IIA-countries-65": {
+      "arabic_name": "إريتريا"
+    },
+    "IIA-countries-67": {
+      "arabic_name": "إثيوبيا"
+    },
+    "IIA-countries-98": {
+      "arabic_name": "جمهورية إيران الإسلامية"
+    },
+    "IIA-countries-99": {
+      "arabic_name": "العراق"
+    },
+    "IIA-groupings-1": {
+      "arabic_name": "اتفاق جنوب المحيط الهادئ للتعاون التجاري والاقتصادي الإقليمي"
+    },
+    "IIA-groupings-10": {
+      "arabic_name": "البلدان والأقاليم فيما وراء البحار"
+    },
+    "IIA-groupings-11": {
+      "arabic_name": "مجموعة دول أفريقيا والكاريبي والمحيط الهادئ"
+    },
+    "IIA-groupings-12": {
+      "arabic_name": "مجموعة دول الأنديز"
+    },
+    "IIA-groupings-15": {
+      "arabic_name": "رابطة أمم جنوب شرق آسيا"
+    },
+    "IIA-groupings-16": {
+      "arabic_name": "الاتحاد الاقتصادي البلجيكي اللوكسمبورغي"
+    },
+    "IIA-groupings-17": {
+      "arabic_name": "السوق المشتركة لأمريكا الوسطى"
+    },
+    "IIA-groupings-18": {
+      "arabic_name": "الجماعة الكاريبية"
+    },
+    "IIA-groupings-19": {
+      "arabic_name": "الجماعة الاقتصادية والنقدية لوسط أفريقيا"
+    },
+    "IIA-groupings-2": {
+      "arabic_name": "الاتحاد الأفريقي"
+    },
+    "IIA-groupings-20": {
+      "arabic_name": "الجماعة الاقتصادية لبلدان البحيرات الكبرى"
+    },
+    "IIA-groupings-21": {
+      "arabic_name": "رابطة الدول المستقلة"
+    },
+    "IIA-groupings-22": {
+      "arabic_name": "السوق المشتركة لشرق وجنوب أفريقيا"
+    },
+    "IIA-groupings-23": {
+      "arabic_name": "جماعة شرق أفريقيا"
+    },
+    "IIA-groupings-24": {
+      "arabic_name": "الجماعة الاقتصادية لدول وسط أفريقيا"
+    },
+    "IIA-groupings-25": {
+      "arabic_name": "منظمة التعاون الاقتصادي"
+    },
+    "IIA-groupings-26": {
+      "arabic_name": "الجماعة الاقتصادية لدول غرب أفريقيا"
+    },
+    "IIA-groupings-27": {
+      "arabic_name": "الرابطة الأوروبية للتجارة الحرة"
+    },
+    "IIA-groupings-3": {
+      "arabic_name": "اتفاقية منطقة التجارة الحرة لجنوب آسيا"
+    },
+    "IIA-groupings-37": {
+      "arabic_name": "مجلس التعاون لدول الخليج العربية"
+    },
+    "IIA-groupings-38": {
+      "arabic_name": "رابطة التكامل لأمريكا اللاتينية"
+    },
+    "IIA-groupings-39": {
+      "arabic_name": "جامعة الدول العربية"
+    },
+    "IIA-groupings-40": {
+      "arabic_name": "السوق المشتركة لأمريكا الجنوبية"
+    },
+    "IIA-groupings-48": {
+      "arabic_name": "الاتحاد الجمركي لأفريقيا الجنوبية"
+    },
+    "IIA-groupings-49": {
+      "arabic_name": "الجماعة الإنمائية للجنوب الأفريقي"
+    },
+    "IIA-groupings-5": {
+      "arabic_name": "مبادرة خليج البنغال للتعاون التقني والاقتصادي متعدد القطاعات"
+    },
+    "IIA-groupings-50": {
+      "arabic_name": "اتحاد المغرب العربي"
+    },
+    "IIA-groupings-52": {
+      "arabic_name": "الاتحاد الاقتصادي والنقدي لغرب أفريقيا"
+    },
+    "IIA-groupings-6": {
+      "arabic_name": "اتفاقية التجارة الحرة لأوروبا الوسطى"
+    },
+    "IIA-groupings-62": {
+      "arabic_name": "الاتحاد الاقتصادي الأوراسي"
+    },
+    "IIA-groupings-64": {
+      "arabic_name": "أطراف اتفاقية الاستثمار لمنظمة التعاون الإسلامي"
+    },
+    "IIA-groupings-76": {
+      "arabic_name": "المشاركون في مبادرة تيسير الاستثمار من أجل التنمية في منظمة التجارة العالمية"
+    },
+    "IIA-groupings-8": {
+      "arabic_name": "أطراف معاهدة ميثاق الطاقة"
+    },
+    "KWT": {
+      "english_name": "Kuwait"
+    },
+    "LBN": {
+      "arabic_name": "لبنان",
+      "english_name": "Lebanon"
+    },
+    "RTA-P-032db0fabb9a": {
+      "arabic_name": "واليس وفوتونا"
+    },
+    "RTA-P-10f88af4db7c": {
+      "arabic_name": "كوسوفو (وفق قرار مجلس الأمن 1244)"
+    },
+    "RTA-P-1bf0283a8976": {
+      "arabic_name": "جزر تركس وكايكوس"
+    },
+    "RTA-P-1c99a1b84d1f": {
+      "arabic_name": "جزر الأنتيل الهولندية"
+    },
+    "RTA-P-2ac0cd653e6a": {
+      "arabic_name": "جزر العذراء البريطانية"
+    },
+    "RTA-P-2fb2f533e014": {
+      "arabic_name": "برمودا"
+    },
+    "RTA-P-3a534ac42c2d": {
+      "arabic_name": "جزر فارو"
+    },
+    "RTA-P-3eeceb71042d": {
+      "arabic_name": "مونتسرات"
+    },
+    "RTA-P-42d21e0d4ad3": {
+      "arabic_name": "الأقاليم الفرنسية الجنوبية"
+    },
+    "RTA-P-4d3825459428": {
+      "arabic_name": "أنغويلا"
+    },
+    "RTA-P-51401cf8f117": {
+      "arabic_name": "جورجيا الجنوبية وجزر ساندويتش الجنوبية"
+    },
+    "RTA-P-65a4745d1eaa": {
+      "arabic_name": "بوتان"
+    },
+    "RTA-P-79938df2d30a": {
+      "arabic_name": "إقليم المحيط الهندي البريطاني"
+    },
+    "RTA-P-9639e41263d7": {
+      "arabic_name": "مملكة هولندا فيما يتعلق بأروبا"
+    },
+    "RTA-P-96abdb6afaa9": {
+      "arabic_name": "كاليدونيا الجديدة"
+    },
+    "RTA-P-a497936d4176": {
+      "arabic_name": "سان بيير وميكلون"
+    },
+    "RTA-P-a9ed8b242a05": {
+      "arabic_name": "بيتكيرن"
+    },
+    "RTA-P-ab168473877c": {
+      "arabic_name": "جزر فوكلاند (مالفيناس)"
+    },
+    "RTA-P-bee492195576": {
+      "arabic_name": "بولينيزيا الفرنسية"
+    },
+    "RTA-P-f1980b1a3a33": {
+      "arabic_name": "سانت هيلينا وأسينشين وتريستان دا كونا"
+    },
+    "RTA-P-f32131a932eb": {
+      "arabic_name": "الصحراء الغربية"
+    },
+    "RTA-P-f71ef5459640": {
+      "arabic_name": "غرينلاند"
+    },
+    "RTA-P-fd26a087ca74": {
+      "arabic_name": "جزر كايمان"
+    },
+    "STP": {
+      "arabic_name": "سان تومي وبرينسيبي",
+      "english_name": "São Tomé and Príncipe"
+    }
+  }
+}

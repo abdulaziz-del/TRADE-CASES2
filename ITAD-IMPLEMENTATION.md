@@ -86,3 +86,17 @@ The source explicitly lists Saudi Arabia among the signatories of EFTA–GCC, GC
 The locally parsed saved UNCTAD Advanced Search HTML includes 3,998 treaty IDs (3,455 BITs and 543 TIPs). Each entry retains the UNCTAD record URL, parties, reported status, dates as displayed and the hash of the attached page. The 3,741 records with document links retain those links separately from verified text. No document body or live status was verified. This source adds 31 entries with Saudi Arabia as a listed party. The combined catalogue has 4,413 source records. The total can include the same treaty listed by different publishers because cross-source identity has not been independently reconciled.
 
 The raw browser page was kept out of the repository. To reproduce the normalized import locally, run `python -m itad.unctad_export SAVED_PAGE.html itad/unctad-export.json`. The staged SQLite build retains this normalized snapshot. No GitHub Actions job was used to fetch it.
+
+## Saved WTO RTA pages with accessions
+
+The three saved WTO list pages contain 160, 160 and 97 unique records, covering the 417 entries declared by the supplied list. The 391 previously published records matched by name and signature date. The overlapping dates, coverage, type, notification basis and status agreed with the earlier export. Its listed signatories and remarks were retained. The 26 added accessions or enlargements have no structured signatory data in the supplied pages. The combined catalogue contains 4,439 source records.
+
+The interactive row links in the attachments are session-dependent. The supplementary WTO participation map provided 96 card URLs that uniquely matched a row using its name and at least one entry-into-force date. The other 321 rows link to the official list. Card pages and treaty texts could not be opened from the workspace. The browser copies contain no treaty text links.
+
+To reproduce the import locally, download the [WTO participation map data](https://www.wto.org/library/rta/participation_data.js), then run:
+
+```sh
+python -m itad.rta_export ORIGINAL.xls itad/rta-export.json --pages PAGE1.html PAGE2.html PAGE3.html --map participation_data.js --checked YYYY-MM-DD
+```
+
+The importer rejects incomplete page sets, duplicates and snapshots missing previously imported agreements. File names, hashes and row positions are retained without publishing the saved pages. [WTO list including accessions](https://rtais.wto.org/UI/PublicAllRTAListAccession.aspx)

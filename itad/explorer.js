@@ -34,6 +34,7 @@ const ITAD = (() => {
   const gcc = new Set(["SAU","BHR","KWT","OMN","QAT","ARE","IIA-groupings-37"]);
   const t = (ar,en) => language === "ar" ? ar : en;
   const title = record => t(record.title_ar || record.title,record.title);
+  const regionalSource = "https://rtais.wto.org/";
   const regional = record => record.id.startsWith("RTA-");
   const unctad = record => record.id.startsWith("UNCTAD-");
   const shortTitle = (record,members = snapshot?.members) => {
@@ -191,7 +192,8 @@ const ITAD = (() => {
       if (!match(record.legal_status,state.status?[state.status]:[]) ||
           !match(record.region,state.region?[state.region]:[]) ||
           !match(record.verification,state.verification?[state.verification]:[]) ||
-          (state.source && !(record.source||record.source_catalog||"").startsWith(state.source))) return false;
+          (state.source && (state.source===regionalSource ? !regional(record) :
+            !(record.source||record.source_catalog||"").startsWith(state.source)))) return false;
       if (state.types.length && !state.types.some(type=>record.types.includes(type))) return false;
       if (state.parties.length && !state.parties[state.logic === "AND" ? "every" : "some"](
           id=>recordedParties(record).some(party=>party.id===id))) return false;
@@ -239,14 +241,14 @@ const ITAD = (() => {
     field(dialog,t("الأطراف كما وردت في المصدر","Parties as listed by the source"),
       record.parties.map(p=>memberName(p.id)+" — "+p.role).join("؛ "));
     const verificationNote = regional(record) ? t(
-      "البيانات من قائمة منظمة التجارة العالمية المحفوظة. أسماء الموقّعين من ملف التصدير عند توفرها. روابط البطاقات مأخوذة من خريطة المنظمة بعد مطابقة الاسم وتاريخ النفاذ.",
+      "البيانات من قائمة منظمة التجارة العالمية المحفوظة. أسماء الموقّعين من ملف التصدير عند توفرها. تُعرض روابط البطاقات والنصوص عند التحقق منها.",
       record.verification_note) : record.verification_note;
     field(dialog,t("التحقق","Verification"),record.verification+" · "+record.verified_on+" · "+verificationNote);
     if (unctad(record)) field(dialog,t("العنوان المختصر كما ورد في المصدر","Reported short title"),record.short_title);
     if (record.source) field(dialog,t("السجل الرسمي","Official record"),official(record.source,record.title));
     if (record.source_evidence) {
-      if (record.source_catalog) field(dialog,t("المصدر","Source"),official(record.source_catalog,t("قاعدة WTO RTA — مرجع عام","WTO RTA database — catalogue")));
-      if (!record.source) field(dialog,t("الرابط الخاص بالسجل","Record-specific link"),t("غير متاح في المصادر المطابقة","Unavailable in matched sources"));
+      if (record.source_catalog) field(dialog,t("المصدر","Source"),official(record.source_catalog,t("صفحة WTO العامة للاتفاقيات الإقليمية","WTO regional trade agreements overview")));
+      if (!record.source) field(dialog,t("الرابط الخاص بالسجل","Record-specific link"),t("لم يُتحقق من رابط بطاقة الاتفاقية","Agreement card link has not been verified"));
       field(dialog,t("صف التصدير","Export row"),record.source_evidence.row ? String(record.source_evidence.row) : record.source_id);
       if (regional(record)) {
         const coverageLabels = {Goods:t("السلع","Goods"),Services:t("الخدمات","Services"),
@@ -345,7 +347,7 @@ const ITAD = (() => {
       details.dir="auto";
       name.append(details);
       if (record.source) name.append(official(record.source,t("السجل الرسمي","Official record")));
-      else if (record.source_catalog) name.append(official(record.source_catalog,t("فهرس المصدر","Source catalogue")));
+      else if (record.source_catalog) name.append(official(record.source_catalog,t("صفحة WTO العامة","WTO overview")));
       const documents = new Map([...record.documents,...(record.document_links || [])]
         .filter(item=>item.url?.startsWith("https://")).map(item=>[item.url,item]));
       for (const item of documents.values()) {
@@ -353,7 +355,8 @@ const ITAD = (() => {
         const label=/^[a-z]{2,3}$/i.test(code || "") ? languageNames.of(code) : code;
         links.append(official(item.url,label ? t("النص","Text")+" ("+label+")" : t("عرض النص","Open text")));
       }
-      if (!documents.size) links.textContent=noData();
+      if (!documents.size) links.textContent=regional(record)?
+        t("رابط النص غير متحقق","Text link unverified"):noData();
       row.append(el("td",String(offset+index+1)),name,el("td",agreementStatus(record)),el("td",partiesText(record)||noData()),
         ...dates.map(date=>{
           const cell=el("td",date||noData(),"itad-date");
@@ -407,7 +410,7 @@ const ITAD = (() => {
     choose(t("الموضوع القانوني","Legal topic"),"topic",[any,...Object.entries(snapshot.topics).map(([k,v])=>[k,language==="ar"?(v.find(x=>/[\u0600-\u06ff]/.test(x))||v[0]):v[0]])]);
     choose(t("النطاق الجغرافي","Region"),"region",[any,...[...new Set(data.map(r=>r.region))].sort().map(v=>[v,v])]);
     choose(t("حالة التحقق","Verification"),"verification",[any,["partial",t("متحقق جزئيًا","Partially verified")]]);
-    choose(t("المصدر","Source"),"source",[any,["https://www.wto.org/english/docs_e/legal_e/",t("نصوص WTO القانونية","WTO legal texts")],["https://www.wto.org/english/thewto_e/acc_e/",t("ملفات الانضمام","Accession files")],["https://rtais.wto.org/",t("اتفاقيات التجارة الإقليمية – WTO","WTO regional trade agreements")],["https://investmentpolicy.unctad.org/",t("سجل UNCTAD","UNCTAD Navigator")]]);
+    choose(t("المصدر","Source"),"source",[any,["https://www.wto.org/english/docs_e/legal_e/",t("نصوص WTO القانونية","WTO legal texts")],["https://www.wto.org/english/thewto_e/acc_e/",t("ملفات الانضمام","Accession files")],[regionalSource,t("اتفاقيات التجارة الإقليمية – WTO","WTO regional trade agreements")],["https://investmentpolicy.unctad.org/",t("سجل UNCTAD","UNCTAD Navigator")]]);
     choose(t("منطق البحث والأطراف","Text and party logic"),"logic",[["AND","AND"],["OR","OR"]]);
     let selected=[];
     toolbar.append(btn(t("مسح المرشحات","Clear filters"),()=>reset(view)),btn("CSV",()=>download(selected,"csv")),btn("JSON",()=>download(selected,"json")));

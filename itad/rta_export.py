@@ -12,6 +12,7 @@ from wto_members import member_ids, name_key
 
 ORIGIN = "https://rtais.wto.org/"
 CATALOG = ORIGIN + "UI/PublicAllRTAListAccession.aspx"
+WTO_OVERVIEW = "https://www.wto.org/english/tratop_e/region_e/region_e.htm"
 MAP_SOURCE = "https://www.wto.org/library/rta/participation_data.js"
 CARD = re.compile(r"https://rtais\.wto\.org/UI/PublicShowRTAIDCard\.aspx\?rtaid=([0-9]+)")
 HEADERS = ("RTA Name","Coverage","Type","Date of signature","Date of notification","Notification",
@@ -64,7 +65,7 @@ def parse(content):
         records.append(dict(
             id=identifier,title=title,title_ar=None,types=["rta",*(TYPES[k.strip()] for k in kind.split("&"))],
             legal_nature="not independently verified",legal_status=STATUS[status],entry_into_force=date,
-            source=None,source_id=None,source_catalog=ORIGIN,verified_on="2026-12-08",verification="partial",
+            source=None,source_id=None,source_catalog=WTO_OVERVIEW,verified_on="2026-12-08",verification="partial",
             verification_note="Metadata transcribed from the supplied WTO RTA export. Status and signatories are as reported; treaty text and direct record link not supplied.",
             parties=[],signatories=list(parties.values()),documents=[],provisions=[],region="not-verified",
             text_coverage="metadata only",provenance={},source_evidence={"filename":"AgreementsList (2).xls",
@@ -146,21 +147,21 @@ def reconcile(previous, pages, map_content, checked):
             types = ["rta", *(TYPES[value.strip()] for value in kind.split("&"))]
             dates = {iso_date(token.split("(")[0]) for token in date_tokens(force)} - {None}
             eligible = [url for url, start_dates in cards.get(key[0], {}).items() if dates & start_dates]
-            source, source_id = (eligible[0], CARD.fullmatch(eligible[0])[1]) if len(eligible) == 1 else (None, None)
-            evidence = {"filename": filename, "sha256": digest, "row": index, "format": "WTO RTA saved results"}
+            candidate = eligible[0] if len(eligible) == 1 else None
+            evidence = {"filename": filename, "sha256": digest, "row": index, "format": "WTO RTA saved results", "list_url": CATALOG}
             if old:
                 evidence["signatories_export"] = old["source_evidence"]
-            if source:
-                evidence["card_index"] = {"url": MAP_SOURCE, "sha256": map_digest}
+            if candidate:
+                evidence["card_index"] = {"url": MAP_SOURCE, "sha256": map_digest, "candidate_url": candidate}
             published.append(dict(
                 id=old.get("id") or "RTA-" + sha256(f"{key[0]}\n{signed}".encode()).hexdigest()[:16],
-                title=title, title_ar=old.get("title_ar"), source=source, source_id=source_id, source_catalog=CATALOG,
+                title=title, title_ar=old.get("title_ar"), source=None, source_id=None, source_catalog=WTO_OVERVIEW,
                 types=types + (["accession"] if is_accession else []),
                 legal_nature="not independently verified", legal_status=STATUS[status], entry_into_force=iso_date(force),
                 verified_on=checked, verification="partial",
-                verification_note="Metadata checked against supplied WTO RTA results. Existing signatories come from the Excel export. Card links, where present, are matched to the WTO map by title and entry date; live card and treaty text not checked.",
+                verification_note="Metadata checked against supplied WTO RTA results. Existing signatories come from the Excel export. Agreement card and text were not verified from these saved list pages.",
                 parties=[], signatories=old.get("signatories", []), documents=[], provisions=[], region="not-verified",
-                text_coverage="metadata only", provenance={"source": MAP_SOURCE} if source else {},
+                text_coverage="metadata only", provenance={},
                 source_evidence=evidence, notification_basis=basis, coverage=coverage, source_type=kind,
                 source_status=status, source_dates={"signature": signed, "notification": notified, "entry_into_force": force},
                 remarks=old.get("remarks", ""),

@@ -100,3 +100,7 @@ python -m itad.rta_export ORIGINAL.xls itad/rta-export.json --pages PAGE1.html P
 ```
 
 The importer rejects incomplete page sets, duplicates and snapshots missing previously imported agreements. File names, hashes and row positions are retained without publishing the saved pages. [WTO list including accessions](https://rtais.wto.org/UI/PublicAllRTAListAccession.aspx)
+
+### Follow-up on WTO record and text links
+
+The matching entries from the legacy WTO map are retained as research evidence. The subsequent attachment set is byte-identical to the three earlier list pages, with row actions implemented as session-dependent ASP.NET postbacks. None contains a card response or a legal text. The public table links to the [official WTO regional agreements overview](https://www.wto.org/english/tratop_e/region_e/region_e.htm) and identifies unverified text links explicitly. The WTO RTA source filter uses the RTA record family, so changing the public reference URL preserves the same 417 search results.

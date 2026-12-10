@@ -13,7 +13,7 @@ import app
 from itad import DB, public_snapshot
 from itad.drafts import extract, store
 from itad.research import answer, retrieve
-from itad.rta_export import CARD, CATALOG, parse, signatory
+from itad.rta_export import CARD, CATALOG, WTO_OVERVIEW, parse, signatory
 from itad.sync import extract_articles, publish
 from itad.template import HEADERS, workbook
 
@@ -61,12 +61,12 @@ class ITADTest(unittest.TestCase):
                 self.assertEqual(record["documents"],[])
                 continue
             if "source_evidence" in record:
-                if record["source"]:
-                    self.assertEqual(CARD.fullmatch(record["source"])[1], record["source_id"])
-                    self.assertIn("card_index", record["source_evidence"])
+                self.assertIsNone(record["source"])
+                self.assertIsNone(record["source_id"])
+                self.assertEqual(record["source_evidence"]["list_url"], CATALOG)
                 self.assertEqual(record["parties"],[])
                 self.assertEqual(record["documents"],[])
-                self.assertEqual(record["source_catalog"], CATALOG)
+                self.assertEqual(record["source_catalog"], WTO_OVERVIEW)
                 continue
             self.assertTrue(record["source"].startswith("https://www.wto.org/"))
             self.assertEqual(record["verification"],"partial")
@@ -74,19 +74,19 @@ class ITADTest(unittest.TestCase):
             for document in record["documents"]:
                 self.assertRegex(document["sha256"],r"^[a-f0-9]{64}$")
 
-    def test_saved_rta_lists_include_accessions_and_card_links(self):
+    def test_saved_rta_lists_include_accessions_and_unverified_card_evidence(self):
         records = [r for r in self.records.values() if r["id"].startswith("RTA-")]
         by_title = {r["title"]: r for r in records}
         self.assertEqual(len(by_title), 417)
         self.assertEqual(sum(bool(r["signatories"]) for r in records), 391)
-        self.assertEqual(sum(bool(r["source"]) for r in records), 96)
+        self.assertEqual(sum("card_index" in r["source_evidence"] for r in records), 96)
         cptpp = by_title["CPTPP - Accession of the United Kingdom"]
         self.assertIn("accession", cptpp["types"])
         self.assertEqual(cptpp["source_dates"]["signature"], "16-Jul-2023")
         self.assertEqual(cptpp["signatories"], [])
         self.assertIsNone(cptpp["source"])
         gcc = by_title["Gulf Cooperation Council (GCC)"]
-        self.assertEqual(gcc["source_id"], "17")
+        self.assertEqual(CARD.fullmatch(gcc["source_evidence"]["card_index"]["candidate_url"])[1], "17")
         self.assertIn("SAU", {p["id"] for p in gcc["signatories"]})
         self.assertEqual(by_title["ASEAN - India"]["source_dates"]["entry_into_force"],
                          "01-Jan-2010(G) / 01-Jul-2015(S)")

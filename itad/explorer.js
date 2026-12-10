@@ -76,6 +76,17 @@ const ITAD = (() => {
     }
     return link;
   }
+  function agreementLinkLabel(item,languageNames = new Intl.DisplayNames([language],{type:"language"})) {
+    const labels = {
+      text:t("النص","Text"),
+      annex:t("الملاحق","Annexes"),
+      catalog:t("صفحة الوثائق","Documents page"),
+    };
+    const code = item.label || item.language;
+    const languageLabel = /^[a-z]{2,3}$/i.test(code || "") ? languageNames.of(code) : code;
+    const label = labels[item.kind] || labels.text;
+    return languageLabel ? label+" ("+languageLabel+")" : label;
+  }
   function card(parent,label) {
     const box = el("section",null,"card itad-card");
     box.append(el("h3",label,"card-title"));
@@ -270,8 +281,11 @@ const ITAD = (() => {
     }
     field(dialog,t("نطاق الفهرسة","Index coverage"),record.text_coverage);
     if (record.document_catalog) field(dialog,t("صفحة وثائق الاتفاقية","Agreement documents page"),
-      official(record.document_catalog,t("صفحة EFTA للاتفاقية","EFTA agreement page")));
-    for (const item of record.document_links || []) field(dialog,t("رابط نص كما ورد في المصدر","Reported text link"),official(item.url,item.label||"UNCTAD"));
+      official(record.document_catalog,t("صفحة الوثائق","Documents page")));
+    for (const item of record.document_links || []) {
+      const label = agreementLinkLabel(item);
+      field(dialog,label,official(item.url,item.title || label));
+    }
     for (const d of record.documents) {
       field(dialog,t("عرض الوثيقة الرسمية","Open official document"),official(d.url,d.title));
       field(dialog,t("بصمة الوثيقة SHA-256","Document SHA-256"),d.sha256);
@@ -361,13 +375,13 @@ const ITAD = (() => {
       const documents = new Map([...record.documents,...(record.document_links || [])]
         .filter(item=>item.url?.startsWith("https://")).map(item=>[item.url,item]));
       for (const item of documents.values()) {
-        const code=item.label || item.language;
-        const label=/^[a-z]{2,3}$/i.test(code || "") ? languageNames.of(code) : code;
-        links.append(official(item.url,label ? t("النص","Text")+" ("+label+")" : t("عرض النص","Open text")));
+        links.append(official(item.url,agreementLinkLabel(item,languageNames)));
       }
-      if (record.document_catalog) links.append(official(record.document_catalog,
-        t("صفحة EFTA للوثائق","EFTA documents page")));
-      if (!documents.size) links.append(el("span",regional(record)?
+      if (record.document_catalog && !documents.has(record.document_catalog)) {
+        links.append(official(record.document_catalog,t("صفحة الوثائق","Documents page")));
+      }
+      const hasText = [...documents.values()].some(item=>!["catalog","annex"].includes(item.kind));
+      if (regional(record) ? !hasText : !documents.size) links.append(el("span",regional(record)?
         t("رابط النص المباشر غير متحقق","Direct text link unverified"):noData()));
       row.append(el("td",String(offset+index+1)),name,el("td",agreementStatus(record)),el("td",partiesText(record)||noData()),
         ...dates.map(date=>{

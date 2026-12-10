@@ -44,11 +44,12 @@ for(const file of ["pages.js","itad.js"])vm.runInContext(fs.readFileSync(path.jo
   assert.ok(regionalIds.includes(eftaGcc.id));
   assert.equal(eftaGcc.source,"https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=462");
   assert.equal(eftaGcc.document_catalog,"https://www.efta.int/free-trade/free-trade-agreements/gcc");
-  assert.ok(regionalIds.filter(id=>id!==eftaGcc.id).every(id=>{
-    const record=snapshot.records.find(r=>r.id===id);
-    return !record.source && !record.document_links?.length &&
-      record.source_catalog==="https://www.wto.org/english/tratop_e/region_e/region_e.htm";
-  }));
+  const regional = snapshot.records.filter(record=>regionalIds.includes(record.id));
+  assert.ok(regional.filter(record=>record.source?.includes("PublicShowRTAIDCard")).length > 1);
+  for (const kind of ["text","annex","catalog"]) {
+    assert.ok(regional.some(record=>record.document_links?.some(link=>link.kind===kind)));
+  }
+  assert.ok(results({parties:["SAU"],types:["fta"]}).includes(eftaGcc.id));
   assert.ok(results({q:'"كندا وقطر"',source:"https://investmentpolicy.unctad.org/"}).includes("UNCTAD-5302"));
   assert.ok(results({parties:["SAU"]}).includes("WTO-SAU-ACCESSION"));
   assert.ok(results({parties:["SAU","JPN"]}).every(id=>snapshot.records.find(r=>r.id===id).parties.some(p=>p.id==="JPN")));

@@ -40,7 +40,11 @@ for(const file of ["pages.js","itad.js"])vm.runInContext(fs.readFileSync(path.jo
   const regionalIds=results({source:"https://rtais.wto.org/"});
   assert.equal(regionalIds.length,417);
   assert.equal(results({source:"https://rtais.wto.org/",types:["accession"]}).length,26);
-  assert.ok(regionalIds.every(id=>{
+  const eftaGcc = snapshot.records.find(r=>r.id==="RTA-ff4e7c9e2eeec2b6");
+  assert.ok(regionalIds.includes(eftaGcc.id));
+  assert.equal(eftaGcc.source,"https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=462");
+  assert.equal(eftaGcc.document_catalog,"https://www.efta.int/free-trade/free-trade-agreements/gcc");
+  assert.ok(regionalIds.filter(id=>id!==eftaGcc.id).every(id=>{
     const record=snapshot.records.find(r=>r.id===id);
     return !record.source && !record.document_links?.length &&
       record.source_catalog==="https://www.wto.org/english/tratop_e/region_e/region_e.htm";

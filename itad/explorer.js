@@ -240,7 +240,9 @@ const ITAD = (() => {
     field(dialog,t("بدء النفاذ","Entry into force"),entryDate(record) || noData());
     field(dialog,t("الأطراف كما وردت في المصدر","Parties as listed by the source"),
       record.parties.map(p=>memberName(p.id)+" — "+p.role).join("؛ "));
-    const verificationNote = regional(record) ? t(
+    const verificationNote = record.source_evidence?.card_screenshot ? t(
+      "طوبق اسم الاتفاقية وتاريخا التوقيع والنفاذ مع صورة بطاقة WTO. رابطا البطاقة وصفحة EFTA وردا من المستخدم، ولم يُختبرا مباشرةً.",
+      record.verification_note) : regional(record) ? t(
       "البيانات من قائمة منظمة التجارة العالمية المحفوظة. أسماء الموقّعين من ملف التصدير عند توفرها. تُعرض روابط البطاقات والنصوص عند التحقق منها.",
       record.verification_note) : record.verification_note;
     field(dialog,t("التحقق","Verification"),record.verification+" · "+record.verified_on+" · "+verificationNote);
@@ -267,6 +269,8 @@ const ITAD = (() => {
       if(record.remarks) field(dialog,t("ملاحظات المصدر","Source remarks"),record.remarks);
     }
     field(dialog,t("نطاق الفهرسة","Index coverage"),record.text_coverage);
+    if (record.document_catalog) field(dialog,t("صفحة وثائق الاتفاقية","Agreement documents page"),
+      official(record.document_catalog,t("صفحة EFTA للاتفاقية","EFTA agreement page")));
     for (const item of record.document_links || []) field(dialog,t("رابط نص كما ورد في المصدر","Reported text link"),official(item.url,item.label||"UNCTAD"));
     for (const d of record.documents) {
       field(dialog,t("عرض الوثيقة الرسمية","Open official document"),official(d.url,d.title));
@@ -361,8 +365,10 @@ const ITAD = (() => {
         const label=/^[a-z]{2,3}$/i.test(code || "") ? languageNames.of(code) : code;
         links.append(official(item.url,label ? t("النص","Text")+" ("+label+")" : t("عرض النص","Open text")));
       }
-      if (!documents.size) links.textContent=regional(record)?
-        t("رابط النص غير متحقق","Text link unverified"):noData();
+      if (record.document_catalog) links.append(official(record.document_catalog,
+        t("صفحة EFTA للوثائق","EFTA documents page")));
+      if (!documents.size) links.append(el("span",regional(record)?
+        t("رابط النص المباشر غير متحقق","Direct text link unverified"):noData()));
       row.append(el("td",String(offset+index+1)),name,el("td",agreementStatus(record)),el("td",partiesText(record)||noData()),
         ...dates.map(date=>{
           const cell=el("td",date||noData(),"itad-date");

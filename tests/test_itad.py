@@ -61,8 +61,11 @@ class ITADTest(unittest.TestCase):
                 self.assertEqual(record["documents"],[])
                 continue
             if "source_evidence" in record:
-                self.assertIsNone(record["source"])
-                self.assertIsNone(record["source_id"])
+                if record["source"]:
+                    self.assertEqual(CARD.fullmatch(record["source"])[1], record["source_id"])
+                    self.assertIn("card_screenshot", record["source_evidence"])
+                else:
+                    self.assertIsNone(record["source_id"])
                 self.assertEqual(record["source_evidence"]["list_url"], CATALOG)
                 self.assertEqual(record["parties"],[])
                 self.assertEqual(record["documents"],[])
@@ -80,6 +83,11 @@ class ITADTest(unittest.TestCase):
         self.assertEqual(len(by_title), 417)
         self.assertEqual(sum(bool(r["signatories"]) for r in records), 391)
         self.assertEqual(sum("card_index" in r["source_evidence"] for r in records), 96)
+        linked = [r for r in records if r["source"]]
+        self.assertEqual(linked, [by_title["EFTA - GCC"]])
+        self.assertEqual(linked[0]["source_id"], "462")
+        self.assertEqual(linked[0]["document_catalog"], "https://www.efta.int/free-trade/free-trade-agreements/gcc")
+        self.assertFalse(linked[0].get("document_links"))
         cptpp = by_title["CPTPP - Accession of the United Kingdom"]
         self.assertIn("accession", cptpp["types"])
         self.assertEqual(cptpp["source_dates"]["signature"], "16-Jul-2023")

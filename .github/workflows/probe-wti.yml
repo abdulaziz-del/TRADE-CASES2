@@ -18,4 +18,16 @@ jobs:
           bytes=$(wc -c < "$RUNNER_TEMP/wti.html")
           echo "::notice::WTI catalogue HTTP $code, $bytes bytes"
           if [ "$code" != 200 ]; then exit 1; fi
-          python -c 'import pathlib,re,sys; html=pathlib.Path(sys.argv[1]).read_text(errors="replace"); print("::notice::Page title: " + (re.search(r"<title>([^<]*)</title>",html,re.I) or ["","unknown"])[1].strip()); print("::notice::Static treaty record links: " + str(len(re.findall(r"href=.[^\s<>]*?/investment-treaty/[^\s<>]+",html))))' "$RUNNER_TEMP/wti.html"
+          python - "$RUNNER_TEMP/wti.html" <<'PYTHON'
+          from html.parser import HTMLParser
+          import sys
+          class Links(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  url = attrs.get("href") or attrs.get("src") or ""
+                  if url and all(c.isalnum() or c in "/.:?_=-%&" for c in url) and (
+                      "/investment-treaty/" in url or "download" in url.lower() or "terms" in url.lower()
+                  ):
+                      print("::notice::WTI link " + url[:200])
+          Links().feed(open(sys.argv[1], encoding="utf-8", errors="replace").read())
+          PYTHON

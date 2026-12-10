@@ -191,6 +191,7 @@ def collect(checked, *, probe_alternatives=True):
         records.append(saudi_accession(checked))
         sources = dict(pool.map(probe, OTHER_SOURCES.items())) if probe_alternatives else {}
     attach_rta_export(records, sources)
+    attach_unctad_export(records, sources)
     sources["wto-legal"] = dict(url=INDEX, inventory=None, selected=len(catalog), imported=len(catalog),
                                 status="Selected instrument scope; index also includes ancillary instruments")
     sources["wto-saudi-accession"] = dict(url=ACCESSION, inventory=1, imported=1, status="verified package index")
@@ -211,12 +212,31 @@ def attach_rta_export(records, sources):
                           "status":"Supplied WTO RTA export; no direct record URLs in the file"}
 
 
+def attach_unctad_export(records, sources):
+    path = ROOT / "unctad-export.json"
+    if not path.exists():
+        return
+    from .unctad_export import TREATY
+
+    imported = json.loads(path.read_text(encoding="utf-8"))
+    if not imported or any(not TREATY.fullmatch(row["source"]) or
+                           row["id"] != "UNCTAD-" + row["source_id"] for row in imported):
+        raise ValueError("Invalid normalized UNCTAD export")
+    records.extend(imported)
+    sources["unctad-iia"] = {
+        "url": OTHER_SOURCES["unctad-iia"], "inventory":len(imported), "imported":len(imported),
+        "status":"Supplied UNCTAD Navigator results; inventory is limited to the attached page",
+    }
+
+
 def publish(target, records, report, disputes=()):
     known = {row["id"] for row in records}
     docs = [doc["id"] for row in records for doc in row["documents"]]
     if not records or len(known) != len(records) or len(docs) != len(set(docs)):
         raise ValueError("Empty or duplicate WTO agreement snapshot")
-    if any(party["id"] not in MEMBERS for row in records for party in row["parties"]):
+    if any(party["id"] not in MEMBERS and not (
+        row["id"].startswith("UNCTAD-") and re.fullmatch(r"IIA-(countries|groupings)-[0-9]+",party["id"])
+    ) for row in records for party in row["parties"]):
         raise ValueError("Unrecognized WTO party ID")
     with TemporaryDirectory(dir=target.parent) as work:
         staged = Path(work) / "db.sqlite3"
@@ -260,7 +280,8 @@ def publish(target, records, report, disputes=()):
                                    [(id,k,v,row["verified_on"]) for k,v in row["provenance"].items()])
                     code = {"AG":"AA","SG":"SA","ROO":"ROA","ILP":"ILA"}.get(id,id)
                     db.executemany("INSERT INTO agreement_dispute_links VALUES (?,?,?)",
-                                   [(id,c["ds_number"],"existing-agreement-tag") for c in disputes if code in c["agreement_codes"]])
+                                   [(id,c["ds_number"],"existing-agreement-tag") for c in disputes if code in c["agreement_codes"]]
+                                   if not id.startswith(("UNCTAD-","RTA-")) else [])
                 db.execute("INSERT INTO synchronization_logs(checked_on,report) VALUES (?,?)",
                            (report["verified_on"],json.dumps(report,ensure_ascii=False,sort_keys=True)))
             if db.execute("PRAGMA integrity_check").fetchone() != ("ok",) or db.execute("PRAGMA foreign_key_check").fetchall():

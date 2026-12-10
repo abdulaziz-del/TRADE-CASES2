@@ -13,7 +13,8 @@ const ITAD = (() => {
   };
   const typeNames = {
     "wto-multilateral":["متعدد الأطراف في WTO","WTO multilateral"], "wto-plurilateral":["متعدد الأطراف محدود العضوية","WTO plurilateral"],
-    rta:["اتفاق إقليمي","Regional trade agreement"], fta:["تجارة حرة","Free trade agreement"],
+    bit:["اتفاقية استثمار ثنائية","Bilateral investment treaty"],
+    "international-investment-agreement":["اتفاقية استثمار دولية","International investment agreement"], rta:["اتفاق إقليمي","Regional trade agreement"], fta:["تجارة حرة","Free trade agreement"],
     "economic-integration":["تكامل اقتصادي","Economic integration"], "customs-union":["اتحاد جمركي","Customs union"],
     "partial-scope":["نطاق جزئي","Partial scope agreement"], "protocol":["بروتوكول","Protocol"], accession:["انضمام","Accession"], "amendment-protocol":["بروتوكول تعديل","Amendment protocol"],
     services:["الخدمات","Services"], "investment-provisions":["أحكام استثمارية","Investment provisions"], ip:["الملكية الفكرية","Intellectual property"],
@@ -114,7 +115,7 @@ const ITAD = (() => {
       const indexed = record.provisions.filter(p=>(!state.article || norm(p.article) === norm(state.article)) &&
          (!state.topic || p.topics.includes(state.topic)));
       if ((state.topic || state.article) && !indexed.length) return false;
-      const searchable = norm([record.id,record.title,record.title_ar,
+      const searchable = norm([record.id,record.title,record.title_ar,record.short_title,
         ...indexed.flatMap(p=>[p.title,p.text,...p.topics.flatMap(topic=>topics[topic]||[])])].join(" "));
       if (terms.some(term=>term.exclude && searchable.includes(term.word))) return false;
       const include = terms.filter(term=>!term.exclude);
@@ -150,14 +151,14 @@ const ITAD = (() => {
     field(dialog,t("المعرّف","Identifier"),record.source_id);
     field(dialog,t("الحالة","Status"),status(record.legal_status));
     field(dialog,t("بدء النفاذ","Entry into force"),record.entry_into_force);
-    field(dialog,t("الأطراف المثبتة","Verified parties"),
+    field(dialog,t("الأطراف كما وردت في المصدر","Parties as listed by the source"),
       record.parties.map(p=>memberName(p.id)+" — "+p.role).join("؛ "));
     field(dialog,t("التحقق","Verification"),record.verification+" · "+record.verified_on+" · "+record.verification_note);
     if (record.source) field(dialog,t("السجل الرسمي","Official record"),official(record.source,record.title));
     if (record.source_evidence) {
-      field(dialog,t("المصدر","Source"),official(record.source_catalog,t("قاعدة WTO RTA — مرجع عام","WTO RTA database — catalogue")));
-      field(dialog,t("الرابط الخاص بالسجل","Record-specific link"),t("لم يرد في ملف التصدير","Not supplied in the export"));
-      field(dialog,t("صف التصدير","Export row"),String(record.source_evidence.row));
+      if (record.source_catalog) field(dialog,t("المصدر","Source"),official(record.source_catalog,t("قاعدة WTO RTA — مرجع عام","WTO RTA database — catalogue")));
+      if (!record.source) field(dialog,t("الرابط الخاص بالسجل","Record-specific link"),t("لم يرد في ملف التصدير","Not supplied in the export"));
+      field(dialog,t("صف التصدير","Export row"),record.source_evidence.row ? String(record.source_evidence.row) : record.source_id);
       field(dialog,t("الموقّعون المدرجون","Listed signatories"),record.signatories.map(p=>p.source_name).join("؛ "));
       field(dialog,t("النطاق","Coverage"),record.coverage);
       field(dialog,t("أساس الإخطار","Notification basis"),record.notification_basis);
@@ -166,6 +167,7 @@ const ITAD = (() => {
       if(record.remarks) field(dialog,t("ملاحظات المصدر","Source remarks"),record.remarks);
     }
     field(dialog,t("نطاق الفهرسة","Index coverage"),record.text_coverage);
+    for (const item of record.document_links || []) field(dialog,t("رابط نص كما ورد في المصدر","Reported text link"),official(item.url,item.label||"UNCTAD"));
     for (const d of record.documents) {
       field(dialog,t("عرض الوثيقة الرسمية","Open official document"),official(d.url,d.title));
       field(dialog,t("بصمة الوثيقة SHA-256","Document SHA-256"),d.sha256);
@@ -249,7 +251,7 @@ const ITAD = (() => {
     choose(t("الموضوع القانوني","Legal topic"),"topic",[any,...Object.entries(snapshot.topics).map(([k,v])=>[k,language==="ar"?(v.find(x=>/[\u0600-\u06ff]/.test(x))||v[0]):v[0]])]);
     choose(t("النطاق الجغرافي","Region"),"region",[any,...[...new Set(data.map(r=>r.region))].sort().map(v=>[v,v])]);
     choose(t("حالة التحقق","Verification"),"verification",[any,["partial",t("متحقق جزئيًا","Partially verified")]]);
-    choose(t("المصدر","Source"),"source",[any,["https://www.wto.org/english/docs_e/legal_e/",t("نصوص WTO القانونية","WTO legal texts")],["https://www.wto.org/english/thewto_e/acc_e/",t("ملفات الانضمام","Accession files")],["https://rtais.wto.org/",t("تصدير WTO RTA","WTO RTA export")]]);
+    choose(t("المصدر","Source"),"source",[any,["https://www.wto.org/english/docs_e/legal_e/",t("نصوص WTO القانونية","WTO legal texts")],["https://www.wto.org/english/thewto_e/acc_e/",t("ملفات الانضمام","Accession files")],["https://rtais.wto.org/",t("تصدير WTO RTA","WTO RTA export")],["https://investmentpolicy.unctad.org/",t("سجل UNCTAD","UNCTAD Navigator")]]);
     choose(t("منطق البحث والأطراف","Text and party logic"),"logic",[["AND","AND"],["OR","OR"]]);
     const sorter=select([["title",t("العنوان","Title")],["date",t("تاريخ النفاذ","Entry date")]],sorting);
     sorter.onchange=()=>{sorting=sorter.value;page=1;refresh();};

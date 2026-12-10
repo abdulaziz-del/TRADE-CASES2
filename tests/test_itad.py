@@ -54,6 +54,12 @@ class ITADTest(unittest.TestCase):
         self.assertGreater(len(self.records),20)
         self.assertEqual(self.records["WTO-SAU-ACCESSION"]["parties"][0]["id"],"SAU")
         for record in self.records.values():
+            if record["id"].startswith("UNCTAD-"):
+                self.assertTrue(record["source"].startswith("https://investmentpolicy.unctad.org/"))
+                self.assertEqual(record["verification"],"partial")
+                self.assertTrue(record["parties"])
+                self.assertEqual(record["documents"],[])
+                continue
             if "source_evidence" in record:
                 self.assertIsNone(record["source"])
                 self.assertTrue(record["signatories"])
@@ -151,6 +157,16 @@ class ITADTest(unittest.TestCase):
         self.assertNotEqual(signatory("Faroe Islands")["id"],"DNK")
         with self.assertRaises(ValueError):
             parse(b"<html>not a structured WTO export</html>")
+
+    def test_unctad_snapshot_preserves_source_identity_and_unknown_dates(self):
+        rows = [r for r in self.records.values() if r["id"].startswith("UNCTAD-")]
+        self.assertEqual(len(rows),3998)
+        self.assertEqual(sum(any(p["id"]=="SAU" for p in r["parties"]) for r in rows),31)
+        latest = self.records["UNCTAD-5302"]
+        self.assertEqual(latest["source_status"], "Signed (not in force)")
+        self.assertIsNone(latest["entry_into_force"])
+        self.assertEqual({p["id"] for p in latest["parties"]},{"CAN","QAT"})
+        self.assertEqual(latest["source_dates"]["signature"],"24/11/2026")
 
     def test_new_routes_and_preservation(self):
         baseline=copy.deepcopy(app.WTO_DISPUTES)

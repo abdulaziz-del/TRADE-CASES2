@@ -109,7 +109,7 @@ const ITAD = (() => {
     const trigger=el("summary",null,"ms-display");
     const preview=el("span");
     trigger.append(el("span",label),preview,el("span","▾"));
-    const panel=el("div",null,"ms-dropdown");
+    const panel=el("div",null,"itad-multi-panel");
     const search=el("input",null,"ms-search");
     search.type="search";
     search.placeholder=t("ابحث في الخيارات","Search options");
@@ -343,11 +343,17 @@ const ITAD = (() => {
     for (const [index,record] of items.entries()) {
       const row=el("tr"), name=el("td"), links=el("td"), dates=[signature(record),entryDate(record)];
       const short=shortTitle(record);
-      const details=btn(short,()=>reportPanel(record));
+      const details=btn(record.source?t("تفاصيل الاتفاقية","Agreement details"):short,()=>reportPanel(record));
+      if (record.source) {
+        const sourceTitle=official(record.source,short);
+        sourceTitle.dir="auto";
+        name.append(sourceTitle);
+      }
       details.dir="auto";
       name.append(details);
-      if (record.source) name.append(official(record.source,t("السجل الرسمي","Official record")));
-      else if (record.source_catalog) name.append(official(record.source_catalog,t("صفحة WTO العامة","WTO overview")));
+      if (!record.source && record.source_catalog) {
+        name.append(official(record.source_catalog,t("صفحة WTO العامة","WTO overview")));
+      }
       const documents = new Map([...record.documents,...(record.document_links || [])]
         .filter(item=>item.url?.startsWith("https://")).map(item=>[item.url,item]));
       for (const item of documents.values()) {

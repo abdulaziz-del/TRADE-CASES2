@@ -20,6 +20,10 @@ for(const file of ["pages.js","itad.js"])vm.runInContext(fs.readFileSync(path.jo
     {q:"",parties:[],types:[],status:"",topic:"",article:"",logic:"AND",region:"",source:"",verification:"",...filters},
     snapshot.topics,snapshot.members),r=>r.id);
   assert.equal(results({parties:["SAU"]}).length,36);
+  const regionalIds=results({source:"https://rtais.wto.org/"});
+  assert.equal(regionalIds.length,417);
+  assert.equal(results({source:"https://rtais.wto.org/",types:["accession"]}).length,26);
+  assert.ok(regionalIds.includes(snapshot.records.find(r=>r.source_id==="17" && r.id.startsWith("RTA-")).id));
   assert.ok(results({q:'"كندا وقطر"',source:"https://investmentpolicy.unctad.org/"}).includes("UNCTAD-5302"));
   assert.ok(results({parties:["SAU"]}).includes("WTO-SAU-ACCESSION"));
   assert.ok(results({parties:["SAU","JPN"]}).every(id=>snapshot.records.find(r=>r.id===id).parties.some(p=>p.id==="JPN")));

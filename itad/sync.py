@@ -202,14 +202,20 @@ def attach_rta_export(records, sources):
     path = ROOT / "rta-export.json"
     if not path.exists():
         return
+    from .rta_export import CARD, CATALOG
+
     imported = json.loads(path.read_text(encoding="utf-8"))
-    if not imported or any(not r["id"].startswith("RTA-") or not r["source_evidence"] for r in imported):
+    if not imported or any(not r["id"].startswith("RTA-") or not r["source_evidence"] or
+                           r["source_catalog"] != CATALOG or (r["source"] and
+                           (not CARD.fullmatch(r["source"]) or CARD.fullmatch(r["source"])[1] != r["source_id"]))
+                           for r in imported):
         raise ValueError("Invalid normalized WTO export")
     records.extend(imported)
     previous = sources.get("wto-rta", {})
-    sources["wto-rta"] = {**previous, "url":"https://rtais.wto.org/", "inventory":len(imported),
-                          "inventory_scope":"supplied export only", "imported":len(imported),
-                          "status":"Supplied WTO RTA export; no direct record URLs in the file"}
+    sources["wto-rta"] = {**previous, "url":CATALOG, "inventory":len(imported),
+                          "inventory_scope":"supplied WTO results including accessions",
+                          "imported":len(imported), "card_links":sum(bool(r["source"]) for r in imported),
+                          "status":"Saved WTO results reconciled with Excel signatories and WTO map card links"}
 
 
 def attach_unctad_export(records, sources):

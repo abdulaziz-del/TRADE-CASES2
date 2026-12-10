@@ -31,10 +31,63 @@ const ITAD = (() => {
     negotiation:["مساعد التفاوض","Negotiation assistant"], translation:["مراجعة الترجمة","Translation review"],
     obligations:["استخراج الالتزامات","Obligation extraction"],
   };
+  const unctadArabicNames = {
+    "countries-109":"كيريباتي", "countries-110":"جمهورية كوريا الشعبية الديمقراطية",
+    "countries-112":"الكويت", "countries-113":"قيرغيزستان", "countries-116":"لبنان",
+    "countries-119":"ليبيا", "countries-123":"ماكاو، منطقة إدارية خاصة تابعة للصين",
+    "countries-13":"أذربيجان", "countries-131":"جزر مارشال", "countries-137":"ولايات ميكرونيزيا المتحدة",
+    "countries-14":"جزر البهاما", "countries-146":"ناورو", "countries-154":"نيوي",
+    "countries-158":"دولة فلسطين", "countries-161":"بالاو", "countries-18":"بيلاروس",
+    "countries-183":"سان مارينو", "countries-184":"سان تومي وبرينسيبي", "countries-187":"صربيا",
+    "countries-194":"الصومال", "countries-196":"جنوب السودان", "countries-199":"السودان",
+    "countries-204":"الجمهورية العربية السورية", "countries-205":"تايوان، مقاطعة صينية",
+    "countries-215":"تركمانستان", "countries-217":"توفالو", "countries-222":"جمهورية تنزانيا المتحدة",
+    "countries-226":"أوزبكستان", "countries-235":"يوغوسلافيا السابقة", "countries-25":"البوسنة والهرسك",
+    "countries-3":"الجزائر", "countries-4":"أندورا", "countries-40":"جزر القنال (غيرنزي وجيرزي)",
+    "countries-48":"جزر كوك", "countries-56":"جمهورية الكونغو الديمقراطية", "countries-64":"غينيا الاستوائية",
+    "countries-65":"إريتريا", "countries-67":"إثيوبيا", "countries-93":"هونغ كونغ، منطقة إدارية خاصة تابعة للصين",
+    "countries-98":"جمهورية إيران الإسلامية", "countries-99":"العراق",
+    "groupings-1":"اتفاق جنوب المحيط الهادئ للتعاون التجاري والاقتصادي الإقليمي",
+    "groupings-10":"البلدان والأقاليم فيما وراء البحار", "groupings-11":"مجموعة دول أفريقيا والكاريبي والمحيط الهادئ",
+    "groupings-12":"مجموعة دول الأنديز", "groupings-15":"رابطة أمم جنوب شرق آسيا",
+    "groupings-16":"الاتحاد الاقتصادي البلجيكي اللوكسمبورغي", "groupings-17":"السوق المشتركة لأمريكا الوسطى",
+    "groupings-18":"الجماعة الكاريبية", "groupings-19":"الجماعة الاقتصادية والنقدية لوسط أفريقيا",
+    "groupings-2":"الاتحاد الأفريقي", "groupings-20":"الجماعة الاقتصادية لبلدان البحيرات الكبرى",
+    "groupings-21":"رابطة الدول المستقلة", "groupings-22":"السوق المشتركة لشرق وجنوب أفريقيا",
+    "groupings-23":"جماعة شرق أفريقيا", "groupings-24":"الجماعة الاقتصادية لدول وسط أفريقيا",
+    "groupings-25":"منظمة التعاون الاقتصادي", "groupings-26":"الجماعة الاقتصادية لدول غرب أفريقيا",
+    "groupings-27":"الرابطة الأوروبية للتجارة الحرة", "groupings-3":"اتفاقية منطقة التجارة الحرة لجنوب آسيا",
+    "groupings-37":"مجلس التعاون لدول الخليج العربية", "groupings-38":"رابطة التكامل لأمريكا اللاتينية",
+    "groupings-39":"جامعة الدول العربية", "groupings-40":"السوق المشتركة لأمريكا الجنوبية",
+    "groupings-48":"الاتحاد الجمركي لأفريقيا الجنوبية", "groupings-49":"الجماعة الإنمائية للجنوب الأفريقي",
+    "groupings-5":"مبادرة خليج البنغال للتعاون التقني والاقتصادي متعدد القطاعات",
+    "groupings-50":"اتحاد المغرب العربي", "groupings-52":"الاتحاد الاقتصادي والنقدي لغرب أفريقيا",
+    "groupings-6":"اتفاقية التجارة الحرة لأوروبا الوسطى", "groupings-62":"الاتحاد الاقتصادي الأوراسي",
+    "groupings-64":"أطراف اتفاقية الاستثمار لمنظمة التعاون الإسلامي",
+    "groupings-76":"المشاركون في مبادرة تيسير الاستثمار من أجل التنمية في منظمة التجارة العالمية",
+    "groupings-8":"أطراف معاهدة ميثاق الطاقة",
+  };
   const gcc = new Set(["SAU","BHR","KWT","OMN","QAT","ARE","GCC"]);
   const t = (ar,en) => language === "ar" ? ar : en;
   const title = record => t(record.title_ar || record.title,record.title);
+  const unctad = record => record.id.startsWith("UNCTAD-");
+  const shortTitle = (record,members = snapshot?.members) => {
+    const original = record.short_title || record.title;
+    if (language !== "ar") return original;
+    if (record.title_ar) return record.title_ar;
+    const year = original.match(/ BIT \((\d{4})\)$/)?.[1];
+    if (unctad(record) && record.types.includes("bit") && record.parties.length === 2 && year) {
+      return "اتفاقية الاستثمار الثنائية بين " +
+        record.parties.map(p => memberName(p.id,members)).join(" و") + " (" + year + ")";
+    }
+    return original;
+  };
   const status = value => statusNames[value] ? t(...statusNames[value]) : value;
+  const agreementStatus = record => unctad(record) && record.source_status === "Signed (not in force)" ?
+    t("موقّعة ولم تدخل حيز النفاذ", "Signed (not in force)") : status(record.legal_status);
+  const signature = record => record.source_dates?.signature;
+  const entryDate = record => record.source_dates?.entry_into_force || record.entry_into_force;
+  const noData = () => t("غير متاح", "Unavailable");
   const missing = () => t("غير متحقق","Not verified");
   function el(tag,text,classes) {
     const node = document.createElement(tag);
@@ -100,7 +153,7 @@ const ITAD = (() => {
     return String(text || "").toLowerCase().replace(/[–‑]/g,"-").replace(/\s+/g," ").trim();
   }
   const recordedParties = record => [...record.parties,...(record.signatories || [])];
-  function results(records,state,topics) {
+  function results(records,state,topics,members) {
     const match = (value,parts) => !parts.length || parts.includes(value);
     const terms = [...state.q.matchAll(/(-?)"([^"]+)"|(-?)([^\s"]+)/g)]
       .map(m=>({exclude:!!(m[1]||m[3]),word:norm(m[2]||m[4])})).filter(x=>x.word);
@@ -115,16 +168,18 @@ const ITAD = (() => {
       const indexed = record.provisions.filter(p=>(!state.article || norm(p.article) === norm(state.article)) &&
          (!state.topic || p.topics.includes(state.topic)));
       if ((state.topic || state.article) && !indexed.length) return false;
-      const searchable = norm([record.id,record.title,record.title_ar,record.short_title,
+      const searchable = norm([record.id,record.title,record.title_ar,record.short_title,members ? shortTitle(record,members) : null,
         ...indexed.flatMap(p=>[p.title,p.text,...p.topics.flatMap(topic=>topics[topic]||[])])].join(" "));
       if (terms.some(term=>term.exclude && searchable.includes(term.word))) return false;
       const include = terms.filter(term=>!term.exclude);
       return !include.length || include[state.logic === "OR" ? "some" : "every"](term=>searchable.includes(term.word));
     });
   }
-  function memberName(id) {
-    const member=snapshot.members[id];
-    return member ? t(member.arabic_name,member.english_name) : id;
+  function memberName(id,members = snapshot?.members) {
+    const member=members?.[id];
+    if (!member) return id;
+    const localized = id.startsWith("IIA-") ? unctadArabicNames[id.slice(4)] : null;
+    return t(localized || member.arabic_name,member.english_name);
   }
   function download(rows,format) {
     const exportRows = rows.map(r=>({id:r.id,title:r.title,title_ar:r.title_ar,
@@ -147,13 +202,15 @@ const ITAD = (() => {
   function reportPanel(record) {
     const dialog = el("dialog",null,"itad-overlay");
     dialog.dir=language==="ar"?"rtl":"ltr";
-    dialog.append(btn(t("إغلاق","Close"),()=>dialog.close()),el("h2",title(record)));
+    dialog.append(btn(t("إغلاق","Close"),()=>dialog.close()),el("h2",unctad(record)?shortTitle(record):title(record)));
     field(dialog,t("المعرّف","Identifier"),record.source_id);
-    field(dialog,t("الحالة","Status"),status(record.legal_status));
-    field(dialog,t("بدء النفاذ","Entry into force"),record.entry_into_force);
+    field(dialog,t("الحالة","Status"),agreementStatus(record));
+    field(dialog,t("تاريخ التوقيع","Date of signature"),signature(record) || noData());
+    field(dialog,t("بدء النفاذ","Entry into force"),entryDate(record) || noData());
     field(dialog,t("الأطراف كما وردت في المصدر","Parties as listed by the source"),
       record.parties.map(p=>memberName(p.id)+" — "+p.role).join("؛ "));
     field(dialog,t("التحقق","Verification"),record.verification+" · "+record.verified_on+" · "+record.verification_note);
+    if (unctad(record)) field(dialog,t("العنوان المختصر كما ورد في المصدر","Reported short title"),record.short_title);
     if (record.source) field(dialog,t("السجل الرسمي","Official record"),official(record.source,record.title));
     if (record.source_evidence) {
       if (record.source_catalog) field(dialog,t("المصدر","Source"),official(record.source_catalog,t("قاعدة WTO RTA — مرجع عام","WTO RTA database — catalogue")));
@@ -163,7 +220,11 @@ const ITAD = (() => {
       field(dialog,t("النطاق","Coverage"),record.coverage);
       field(dialog,t("أساس الإخطار","Notification basis"),record.notification_basis);
       field(dialog,t("الحالة كما وردت","Reported status"),record.source_status);
-      for (const [key,value] of Object.entries(record.source_dates)) field(dialog,key,value);
+      const dateLabels = {termination:t("تاريخ الانتهاء","Termination date"),
+        notification:t("تاريخ الإخطار","Notification date")};
+      for (const [key,value] of Object.entries(record.source_dates || {})) {
+        if (value && !["signature","entry_into_force"].includes(key)) field(dialog,dateLabels[key] || key,value);
+      }
       if(record.remarks) field(dialog,t("ملاحظات المصدر","Source remarks"),record.remarks);
     }
     field(dialog,t("نطاق الفهرسة","Index coverage"),record.text_coverage);
@@ -199,18 +260,69 @@ const ITAD = (() => {
     document.body.append(dialog);
     dialog.showModal();
   }
-  function table(parent,items) {
-    const wrapper=el("div",null,"tbl-wrapper"), table=el("table"), head=el("thead"), columns=el("tr");
-    for (const col of [t("الاتفاقية","Agreement"),t("الحالة","Status"),t("الأطراف والموقّعون المسجّلون","Recorded parties and signatories"),t("المصدر","Source")])
-      columns.append(el("th",col));
-    head.append(columns);
-    const body=el("tbody");
-    for (const record of items) {
-      const row=el("tr"), name=el("td"), source=el("td");
-      name.append(btn(title(record),()=>reportPanel(record)));
-      source.append(record.source ? official(record.source,record.source_id) :
-        el("span",t("تصدير WTO RTA","WTO RTA export")));
-      row.append(name,el("td",status(record.legal_status)),el("td",recordedParties(record).map(p=>memberName(p.id)).join("، ")||missing()),source);
+  function dateKey(value) {
+    if (!value) return "";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+    const numeric = value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    if (numeric) return [numeric[3],numeric[2],numeric[1]].join("-");
+    const named = value.match(/^(\d{2})-([A-Za-z]{3})-(\d{4})$/);
+    if (named) {
+      const month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ").indexOf(named[2]) + 1;
+      if (month) return [named[3],String(month).padStart(2,"0"),named[1]].join("-");
+    }
+    return "";
+  }
+  const partiesText = record => [...new Set(recordedParties(record).map(p=>memberName(p.id)))].join(t("، ",", "));
+  const columns = [
+    {label:["الرقم","No."]},
+    {label:["العنوان المختصر","Short title"], key:"title", value:shortTitle},
+    {label:["الحالة","Status"], key:"status", value:agreementStatus},
+    {label:["الأطراف","Parties"], key:"parties", value:partiesText},
+    {label:["تاريخ التوقيع","Date of signature"], key:"signature", value:r=>dateKey(signature(r)), descending:true},
+    {label:["تاريخ بدء النفاذ","Date of entry into force"], key:"date", value:r=>dateKey(entryDate(r)), descending:true},
+    {label:["النص","Text"]},
+  ];
+  function table(parent,items,offset,sort,changeSort) {
+    const wrapper=el("div",null,"tbl-wrapper itad-table-wrap"), table=el("table",null,"itad-table");
+    wrapper.tabIndex=0;
+    wrapper.setAttribute("role","region");
+    wrapper.setAttribute("aria-label",t("نتائج الاتفاقيات","Agreement results"));
+    const head=el("thead"), headers=el("tr"), body=el("tbody");
+    const languageNames=new Intl.DisplayNames([language],{type:"language"});
+    for (const {label,key} of columns) {
+      const th=el("th");
+      th.scope="col";
+      const labelText=t(...label);
+      if (key) {
+        const active = key === sort.key;
+        if (active) th.setAttribute("aria-sort",sort.descending?"descending":"ascending");
+        th.append(btn(labelText + (active ? (sort.descending?" ↓":" ↑") : ""),()=>changeSort(key)));
+      } else th.textContent=labelText;
+      headers.append(th);
+    }
+    head.append(headers);
+    for (const [index,record] of items.entries()) {
+      const row=el("tr"), name=el("td"), links=el("td"), dates=[signature(record),entryDate(record)];
+      const short=shortTitle(record);
+      const details=btn(short,()=>reportPanel(record));
+      details.dir="auto";
+      name.append(details);
+      if (record.source) name.append(official(record.source,t("السجل الرسمي","Official record")));
+      else if (record.source_catalog) name.append(official(record.source_catalog,t("فهرس المصدر","Source catalogue")));
+      const documents = new Map([...record.documents,...(record.document_links || [])]
+        .filter(item=>item.url?.startsWith("https://")).map(item=>[item.url,item]));
+      for (const item of documents.values()) {
+        const code=item.label || item.language;
+        const label=/^[a-z]{2,3}$/i.test(code || "") ? languageNames.of(code) : code;
+        links.append(official(item.url,label ? t("النص","Text")+" ("+label+")" : t("عرض النص","Open text")));
+      }
+      if (!documents.size) links.textContent=noData();
+      row.append(el("td",String(offset+index+1)),name,el("td",agreementStatus(record)),el("td",partiesText(record)||noData()),
+        ...dates.map(date=>{
+          const cell=el("td",date||noData(),"itad-date");
+          cell.dir=date?"ltr":"auto";
+          return cell;
+        }),links);
       body.append(row);
     }
     table.append(head,body);
@@ -218,7 +330,7 @@ const ITAD = (() => {
     parent.append(wrapper);
   }
   function explorer(parent,saudi) {
-    let sorting="title";
+    let sort={key:"title",descending:false};
     const data = saudi ? snapshot.records.filter(r=>recordedParties(r).some(p=>gcc.has(p.id))) : snapshot.records;
     if (saudi) {
       const box=card(parent,t("الارتباط الرسمي بالسعودية والخليج","Recorded Saudi and GCC relationships"));
@@ -253,14 +365,16 @@ const ITAD = (() => {
     choose(t("حالة التحقق","Verification"),"verification",[any,["partial",t("متحقق جزئيًا","Partially verified")]]);
     choose(t("المصدر","Source"),"source",[any,["https://www.wto.org/english/docs_e/legal_e/",t("نصوص WTO القانونية","WTO legal texts")],["https://www.wto.org/english/thewto_e/acc_e/",t("ملفات الانضمام","Accession files")],["https://rtais.wto.org/",t("تصدير WTO RTA","WTO RTA export")],["https://investmentpolicy.unctad.org/",t("سجل UNCTAD","UNCTAD Navigator")]]);
     choose(t("منطق البحث والأطراف","Text and party logic"),"logic",[["AND","AND"],["OR","OR"]]);
-    const sorter=select([["title",t("العنوان","Title")],["date",t("تاريخ النفاذ","Entry date")]],sorting);
-    sorter.onchange=()=>{sorting=sorter.value;page=1;refresh();};
-    labeled(controls,t("الترتيب","Sort"),sorter);
     let selected=[];
     toolbar.append(btn(t("مسح المرشحات","Clear filters"),()=>reset(view)),btn("CSV",()=>download(selected,"csv")),btn("JSON",()=>download(selected,"json")));
     function refresh() {
-      selected=results(data,filter,snapshot.topics).sort((a,b)=>sorting==="date"?
-        (b.entry_into_force||"").localeCompare(a.entry_into_force||"")||a.id.localeCompare(b.id):title(a).localeCompare(title(b)));
+      const column = columns.find(c=>c.key===sort.key);
+      selected=results(data,filter,snapshot.topics,snapshot.members)
+        .map(record=>({record,key:column.value(record)}))
+        .sort((a,b)=>{
+          if (!a.key || !b.key) return Number(!a.key)-Number(!b.key) || a.record.id.localeCompare(b.record.id);
+          return a.key.localeCompare(b.key,language)*(sort.descending?-1:1) || a.record.id.localeCompare(b.record.id);
+        }).map(row=>row.record);
       output.replaceChildren(el("p",selected.length+" "+t("اتفاقية أو صك","instruments")));
       if (!selected.length) {
         output.append(el("p",t("لا توجد نتيجة في السجلات المتحققة المتاحة.","No matching relationship in the available records.")));
@@ -272,7 +386,14 @@ const ITAD = (() => {
         field(block,t("النافذة ضمن النتائج","In force within results"),String(selected.filter(r=>r.legal_status==="in-force").length));
         field(block,t("الشركاء المثبتون","Verified partners"),[...new Set(selected.flatMap(r=>recordedParties(r).map(p=>p.id)))].filter(id=>!filter.parties.includes(id)).map(memberName).join("، "));
       }
-      table(output,selected.slice((page-1)*12,page*12));
+      const offset=(page-1)*12;
+      table(output,selected.slice(offset,page*12),offset,sort,key=>{
+        const descending = key===sort.key ? !sort.descending : Boolean(columns.find(c=>c.key===key).descending);
+        sort={key,descending};
+        page=1;
+        refresh();
+        output.querySelector("[aria-sort] button")?.focus();
+      });
       if (page>1) output.append(btn(t("السابق","Previous"),()=>{page--;refresh();}));
       if (page*12<selected.length) output.append(btn(t("التالي","Next"),()=>{page++;refresh();}));
     }

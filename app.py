@@ -708,6 +708,16 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
   .hdr .nb{flex:none}
 }
 .itad-card a,.itad-overlay a{color:var(--ae);overflow-wrap:anywhere}
+#itad-explorer .itad-table-wrap{display:block}
+.itad-table{min-width:780px;font-size:13px}
+.itad-table th,.itad-table td{text-align:start;border-inline-end:1px solid var(--b0)}
+.itad-table th{white-space:normal;font-size:12px;cursor:default}
+.itad-table th button,.itad-table td button{font:inherit;padding:0;min-height:0;text-align:start;white-space:normal}
+.itad-table td button{color:var(--t0)}
+.itad-table td a{display:block;color:var(--ae);margin-block:4px}
+.itad-table tr{cursor:default}
+.itad-table td.itad-date{white-space:pre-line;text-align:center;font-variant-numeric:tabular-nums}
+
 </style>
 </head>
 <body>

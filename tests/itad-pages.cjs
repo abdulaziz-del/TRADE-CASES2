@@ -18,8 +18,9 @@ for(const file of ["pages.js","itad.js"])vm.runInContext(fs.readFileSync(path.jo
   const search=vm.runInContext("ITAD.results",ctx);
   const results=filters=>Array.from(search(snapshot.records,
     {q:"",parties:[],types:[],status:"",topic:"",article:"",logic:"AND",region:"",source:"",verification:"",...filters},
-    snapshot.topics),r=>r.id);
+    snapshot.topics,snapshot.members),r=>r.id);
   assert.equal(results({parties:["SAU"]}).length,36);
+  assert.ok(results({q:'"كندا وقطر"',source:"https://investmentpolicy.unctad.org/"}).includes("UNCTAD-5302"));
   assert.ok(results({parties:["SAU"]}).includes("WTO-SAU-ACCESSION"));
   assert.ok(results({parties:["SAU","JPN"]}).every(id=>snapshot.records.find(r=>r.id===id).parties.some(p=>p.id==="JPN")));
   assert.ok(results({parties:["SAU","JPN"],logic:"OR"}).length>5);

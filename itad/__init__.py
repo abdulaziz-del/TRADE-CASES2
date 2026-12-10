@@ -24,7 +24,7 @@ def public_snapshot():
                     ("english_name","arabic_name","source_name","alternative_names","historical_names")}
                for key, member in MEMBERS.items()}
     for record in records:
-        for party in record["signatories"]:
+        for party in (*record["parties"], *record["signatories"]):
             members.setdefault(party["id"], {"english_name":party["source_name"],"arabic_name":party["source_name"]})
     return {
         "records": records, "topics": TOPICS, "ai_modes": list(MODES),
@@ -57,7 +57,7 @@ def link_disputes(snapshot, cases):
                               "text":item["text"], "paragraph":item["paragraph"], "source":citation,
                               "authority":EVIDENCE["cases"][ds].get("authority", [])})
         agreement["reviewed_dispute_links"] = citations
-        agreement["disputes"] = [
+        agreement["disputes"] = [] if identifier.startswith(("UNCTAD-","RTA-")) else [
             {"id": case["ds_number"], "url": case["wto_url"], "kind": "existing-agreement-tag"}
             for case in cases if code in case["agreement_codes"]
         ]

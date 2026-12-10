@@ -1,0 +1,21 @@
+name: Test WTI EDIT public catalogue
+on:
+  push:
+    branches: [feature/unctad-actions-import]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check catalogue response
+        run: |
+          code=$(curl -sS -L --max-time 25 -o "$RUNNER_TEMP/wti.html" -w '%{http_code}' https://edit.wti.org/document/investment-treaty/search) || {
+            echo "::error::WTI connection failed (HTTP ${code:-000})"
+            exit 1
+          }
+          bytes=$(wc -c < "$RUNNER_TEMP/wti.html")
+          echo "::notice::WTI catalogue HTTP $code, $bytes bytes"
+          if [ "$code" != 200 ]; then exit 1; fi
+          python -c 'import pathlib,re,sys; html=pathlib.Path(sys.argv[1]).read_text(errors="replace"); print("::notice::Page title: " + (re.search(r"<title>([^<]*)</title>",html,re.I) or ["","unknown"])[1].strip()); print("::notice::Static treaty record links: " + str(len(re.findall(r"href=.[^\s<>]*?/investment-treaty/[^\s<>]+",html))))' "$RUNNER_TEMP/wti.html"

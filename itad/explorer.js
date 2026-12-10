@@ -31,43 +31,7 @@ const ITAD = (() => {
     negotiation:["مساعد التفاوض","Negotiation assistant"], translation:["مراجعة الترجمة","Translation review"],
     obligations:["استخراج الالتزامات","Obligation extraction"],
   };
-  const unctadArabicNames = {
-    "countries-109":"كيريباتي", "countries-110":"جمهورية كوريا الشعبية الديمقراطية",
-    "countries-112":"الكويت", "countries-113":"قيرغيزستان", "countries-116":"لبنان",
-    "countries-119":"ليبيا", "countries-123":"ماكاو، منطقة إدارية خاصة تابعة للصين",
-    "countries-13":"أذربيجان", "countries-131":"جزر مارشال", "countries-137":"ولايات ميكرونيزيا المتحدة",
-    "countries-14":"جزر البهاما", "countries-146":"ناورو", "countries-154":"نيوي",
-    "countries-158":"دولة فلسطين", "countries-161":"بالاو", "countries-18":"بيلاروس",
-    "countries-183":"سان مارينو", "countries-184":"سان تومي وبرينسيبي", "countries-187":"صربيا",
-    "countries-194":"الصومال", "countries-196":"جنوب السودان", "countries-199":"السودان",
-    "countries-204":"الجمهورية العربية السورية", "countries-205":"تايوان، مقاطعة صينية",
-    "countries-215":"تركمانستان", "countries-217":"توفالو", "countries-222":"جمهورية تنزانيا المتحدة",
-    "countries-226":"أوزبكستان", "countries-235":"يوغوسلافيا السابقة", "countries-25":"البوسنة والهرسك",
-    "countries-3":"الجزائر", "countries-4":"أندورا", "countries-40":"جزر القنال (غيرنزي وجيرزي)",
-    "countries-48":"جزر كوك", "countries-56":"جمهورية الكونغو الديمقراطية", "countries-64":"غينيا الاستوائية",
-    "countries-65":"إريتريا", "countries-67":"إثيوبيا", "countries-93":"هونغ كونغ، منطقة إدارية خاصة تابعة للصين",
-    "countries-98":"جمهورية إيران الإسلامية", "countries-99":"العراق",
-    "groupings-1":"اتفاق جنوب المحيط الهادئ للتعاون التجاري والاقتصادي الإقليمي",
-    "groupings-10":"البلدان والأقاليم فيما وراء البحار", "groupings-11":"مجموعة دول أفريقيا والكاريبي والمحيط الهادئ",
-    "groupings-12":"مجموعة دول الأنديز", "groupings-15":"رابطة أمم جنوب شرق آسيا",
-    "groupings-16":"الاتحاد الاقتصادي البلجيكي اللوكسمبورغي", "groupings-17":"السوق المشتركة لأمريكا الوسطى",
-    "groupings-18":"الجماعة الكاريبية", "groupings-19":"الجماعة الاقتصادية والنقدية لوسط أفريقيا",
-    "groupings-2":"الاتحاد الأفريقي", "groupings-20":"الجماعة الاقتصادية لبلدان البحيرات الكبرى",
-    "groupings-21":"رابطة الدول المستقلة", "groupings-22":"السوق المشتركة لشرق وجنوب أفريقيا",
-    "groupings-23":"جماعة شرق أفريقيا", "groupings-24":"الجماعة الاقتصادية لدول وسط أفريقيا",
-    "groupings-25":"منظمة التعاون الاقتصادي", "groupings-26":"الجماعة الاقتصادية لدول غرب أفريقيا",
-    "groupings-27":"الرابطة الأوروبية للتجارة الحرة", "groupings-3":"اتفاقية منطقة التجارة الحرة لجنوب آسيا",
-    "groupings-37":"مجلس التعاون لدول الخليج العربية", "groupings-38":"رابطة التكامل لأمريكا اللاتينية",
-    "groupings-39":"جامعة الدول العربية", "groupings-40":"السوق المشتركة لأمريكا الجنوبية",
-    "groupings-48":"الاتحاد الجمركي لأفريقيا الجنوبية", "groupings-49":"الجماعة الإنمائية للجنوب الأفريقي",
-    "groupings-5":"مبادرة خليج البنغال للتعاون التقني والاقتصادي متعدد القطاعات",
-    "groupings-50":"اتحاد المغرب العربي", "groupings-52":"الاتحاد الاقتصادي والنقدي لغرب أفريقيا",
-    "groupings-6":"اتفاقية التجارة الحرة لأوروبا الوسطى", "groupings-62":"الاتحاد الاقتصادي الأوراسي",
-    "groupings-64":"أطراف اتفاقية الاستثمار لمنظمة التعاون الإسلامي",
-    "groupings-76":"المشاركون في مبادرة تيسير الاستثمار من أجل التنمية في منظمة التجارة العالمية",
-    "groupings-8":"أطراف معاهدة ميثاق الطاقة",
-  };
-  const gcc = new Set(["SAU","BHR","KWT","OMN","QAT","ARE","GCC"]);
+  const gcc = new Set(["SAU","BHR","KWT","OMN","QAT","ARE","IIA-groupings-37"]);
   const t = (ar,en) => language === "ar" ? ar : en;
   const title = record => t(record.title_ar || record.title,record.title);
   const regional = record => record.id.startsWith("RTA-");
@@ -139,6 +103,71 @@ const ITAD = (() => {
     label.append(el("span",name,"form-label"),input);
     parent.append(label);
   }
+  function multiDropdown(parent,label,entries,values,onChange) {
+    const group=el("details",null,"form-group ms-container itad-multi");
+    const trigger=el("summary",null,"ms-display");
+    const preview=el("span");
+    trigger.append(el("span",label),preview,el("span","▾"));
+    const panel=el("div",null,"ms-dropdown");
+    const search=el("input",null,"ms-search");
+    search.type="search";
+    search.placeholder=t("ابحث في الخيارات","Search options");
+    search.setAttribute("aria-label",t("ابحث في","Search")+" "+label);
+    const list=el("div");
+    const noResults=el("p",t("لا توجد خيارات مطابقة","No matching options"),"ms-option");
+    const selected=new Set(values);
+    const updatePreview=()=>{
+      preview.textContent=selected.size ? t("المحدد: ","Selected: ")+selected.size : t("الكل","All");
+    };
+    const searchKey=value=>norm(value).normalize("NFKD").replace(/\p{M}/gu,"").replace(/[أإآ]/g,"ا");
+    const options=entries.map(([key,name,aliases=[]])=>{
+      const row=el("label",null,"ms-option");
+      const checkbox=el("input");
+      checkbox.type="checkbox";
+      checkbox.value=key;
+      checkbox.checked=selected.has(key);
+      checkbox.onchange=()=>{
+        if (checkbox.checked) selected.add(key);
+        else selected.delete(key);
+        updatePreview();
+        onChange([...selected]);
+      };
+      row.append(checkbox,el("span",name));
+      list.append(row);
+      return {row, searchable:searchKey([name,...aliases].join(" "))};
+    });
+    search.oninput=()=>{
+      const term=searchKey(search.value);
+      let matches=0;
+      for (const {row,searchable} of options) {
+        row.hidden=!searchable.includes(term);
+        if (!row.hidden) matches++;
+      }
+      noResults.hidden=matches>0;
+    };
+    group.ontoggle=()=>{
+      if (!group.open) return;
+      for (const other of parent.querySelectorAll(".itad-multi[open]")) {
+        if (other!==group) other.open=false;
+      }
+      search.focus();
+    };
+    group.onkeydown=event=>{
+      if (event.key==="Escape" && group.open) {
+        event.preventDefault();
+        group.open=false;
+        trigger.focus();
+      }
+    };
+    group.onfocusout=event=>{
+      if (event.relatedTarget && !group.contains(event.relatedTarget)) group.open=false;
+    };
+    panel.append(search,list,noResults);
+    group.append(trigger,panel);
+    updatePreview();
+    search.oninput();
+    parent.append(group);
+  }
   async function loadData(fetcher) {
     if (snapshot) return snapshot;
     if (!fetching) fetching = fetcher("/api/itad").then(async response=>{
@@ -179,8 +208,7 @@ const ITAD = (() => {
   function memberName(id,members = snapshot?.members) {
     const member=members?.[id];
     if (!member) return id;
-    const localized = id.startsWith("IIA-") ? unctadArabicNames[id.slice(4)] : null;
-    return t(localized || member.arabic_name,member.english_name);
+    return t(member.arabic_name,member.english_name);
   }
   function download(rows,format) {
     const exportRows = rows.map(r=>({id:r.id,title:r.title,title_ar:r.title_ar,
@@ -355,18 +383,25 @@ const ITAD = (() => {
       input.oninput=()=>{filter[key]=input.value;page=1;refresh();};
       labeled(controls,label,input);
     };
-    const choose=(label,key,entries,multiple=false)=>{
-      const selector=select(entries,filter[key],multiple);
+    const setFilter=(key,value)=>{filter[key]=value;page=1;refresh();};
+    const choose=(label,key,entries)=>{
+      const selector=select(entries,filter[key]);
       selector.dataset.filter=key;
-      selector.onchange=()=>{filter[key]=multiple?[...selector.selectedOptions].map(x=>x.value):selector.value;page=1;refresh();};
+      selector.onchange=()=>setFilter(key,selector.value);
       labeled(controls,label,selector);
     };
     text(t("النص أو عنوان الاتفاقية","Treaty title or text"),"q",t('عبارة "مطابقة" أو -استبعاد','"exact phrase" or -exclude'));
     text(t("رقم المادة","Article number"),"article","II");
-    const parties=Object.keys(snapshot.members).sort((a,b)=>memberName(a).localeCompare(memberName(b)));
-    choose(t("الأطراف بالمعرّف (اختيار متعدد)","Parties by ID (multiple)"),"parties",parties.map(id=>[id,memberName(id)]),true);
-    choose(t("نوع الاتفاقية","Agreement type"),"types",[...new Set(data.flatMap(r=>r.types))].sort()
-      .map(k=>[k,typeNames[k]?t(...typeNames[k]):k]),true);
+    const parties=[...new Set(data.flatMap(r=>recordedParties(r).map(p=>p.id)))];
+    const sortLabels=(a,b)=>a[1].localeCompare(b[1],language);
+    multiDropdown(controls,t("الأطراف","Parties"),parties.map(id=>{
+      const member=snapshot.members[id];
+      return [id,memberName(id),[member.english_name,member.arabic_name,...(member.recorded_names || []),
+        ...(member.alternative_names || []),...(member.historical_names || [])]];
+    }).sort(sortLabels),filter.parties,values=>setFilter("parties",values));
+    const types=[...new Set(data.flatMap(r=>r.types))]
+      .map(key=>[key,typeNames[key]?t(...typeNames[key]):key]).sort(sortLabels);
+    multiDropdown(controls,t("نوع الاتفاقية","Agreement type"),types,filter.types,values=>setFilter("types",values));
     const any=["",t("الكل","All")];
     choose(t("الحالة القانونية","Legal status"),"status",[any,...Object.entries(statusNames).map(([k,v])=>[k,t(...v)])]);
     choose(t("الموضوع القانوني","Legal topic"),"topic",[any,...Object.entries(snapshot.topics).map(([k,v])=>[k,language==="ar"?(v.find(x=>/[\u0600-\u06ff]/.test(x))||v[0]):v[0]])]);

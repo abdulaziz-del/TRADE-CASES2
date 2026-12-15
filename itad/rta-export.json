@@ -3750,15 +3750,77 @@
     "entry_into_force": "1986-01-01",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "BEL",
+        "role": "original signatory",
+        "source_name": "Belgium"
+      },
+      {
+        "id": "DNK",
+        "role": "original signatory",
+        "source_name": "Denmark"
+      },
+      {
+        "id": "FRA",
+        "role": "original signatory",
+        "source_name": "France"
+      },
+      {
+        "id": "DEU",
+        "role": "original signatory",
+        "source_name": "Germany"
+      },
+      {
+        "id": "GRC",
+        "role": "original signatory",
+        "source_name": "Greece"
+      },
+      {
+        "id": "IRL",
+        "role": "original signatory",
+        "source_name": "Ireland"
+      },
+      {
+        "id": "ITA",
+        "role": "original signatory",
+        "source_name": "Italy"
+      },
+      {
+        "id": "LUX",
+        "role": "original signatory",
+        "source_name": "Luxembourg"
+      },
+      {
+        "id": "NLD",
+        "role": "original signatory",
+        "source_name": "Netherlands"
+      },
+      {
+        "id": "PRT",
+        "role": "original signatory",
+        "source_name": "Portugal"
+      },
+      {
+        "id": "ESP",
+        "role": "original signatory",
+        "source_name": "Spain"
+      },
+      {
+        "id": "GBR",
+        "role": "original signatory",
+        "source_name": "United Kingdom"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "metadata only",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=132"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=132",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=132"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements3.html",
@@ -4099,15 +4161,112 @@
     "entry_into_force": "1999-02-17",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "BDI",
+        "role": "original signatory",
+        "source_name": "Burundi"
+      },
+      {
+        "id": "COM",
+        "role": "original signatory",
+        "source_name": "Comoros"
+      },
+      {
+        "id": "COD",
+        "role": "original signatory",
+        "source_name": "Democratic Republic of the Congo"
+      },
+      {
+        "id": "DJI",
+        "role": "original signatory",
+        "source_name": "Djibouti"
+      },
+      {
+        "id": "EGY",
+        "role": "original signatory",
+        "source_name": "Egypt"
+      },
+      {
+        "id": "RTA-P-eea67e4f9ca3",
+        "role": "original signatory",
+        "source_name": "Eritrea"
+      },
+      {
+        "id": "SWZ",
+        "role": "original signatory",
+        "source_name": "Eswatini"
+      },
+      {
+        "id": "RTA-P-4ac53897ac29",
+        "role": "original signatory",
+        "source_name": "Ethiopia"
+      },
+      {
+        "id": "KEN",
+        "role": "original signatory",
+        "source_name": "Kenya"
+      },
+      {
+        "id": "RTA-P-f6b323fdd9f9",
+        "role": "original signatory",
+        "source_name": "Libya"
+      },
+      {
+        "id": "MDG",
+        "role": "original signatory",
+        "source_name": "Madagascar"
+      },
+      {
+        "id": "MWI",
+        "role": "original signatory",
+        "source_name": "Malawi"
+      },
+      {
+        "id": "MUS",
+        "role": "original signatory",
+        "source_name": "Mauritius"
+      },
+      {
+        "id": "RWA",
+        "role": "original signatory",
+        "source_name": "Rwanda"
+      },
+      {
+        "id": "SYC",
+        "role": "original signatory",
+        "source_name": "Seychelles"
+      },
+      {
+        "id": "RTA-P-eb2230485d2d",
+        "role": "original signatory",
+        "source_name": "Sudan"
+      },
+      {
+        "id": "UGA",
+        "role": "original signatory",
+        "source_name": "Uganda"
+      },
+      {
+        "id": "ZMB",
+        "role": "original signatory",
+        "source_name": "Zambia"
+      },
+      {
+        "id": "ZWE",
+        "role": "original signatory",
+        "source_name": "Zimbabwe"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "official text linked",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=983"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=983",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=983"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements1.html",
@@ -6142,15 +6301,122 @@
     "entry_into_force": "2009-05-11",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "BDI",
+        "role": "original signatory",
+        "source_name": "Burundi"
+      },
+      {
+        "id": "COM",
+        "role": "original signatory",
+        "source_name": "Comoros"
+      },
+      {
+        "id": "COD",
+        "role": "original signatory",
+        "source_name": "Democratic Republic of the Congo"
+      },
+      {
+        "id": "DJI",
+        "role": "original signatory",
+        "source_name": "Djibouti"
+      },
+      {
+        "id": "EGY",
+        "role": "original signatory",
+        "source_name": "Egypt"
+      },
+      {
+        "id": "RTA-P-eea67e4f9ca3",
+        "role": "original signatory",
+        "source_name": "Eritrea"
+      },
+      {
+        "id": "SWZ",
+        "role": "original signatory",
+        "source_name": "Eswatini"
+      },
+      {
+        "id": "RTA-P-4ac53897ac29",
+        "role": "original signatory",
+        "source_name": "Ethiopia"
+      },
+      {
+        "id": "KEN",
+        "role": "original signatory",
+        "source_name": "Kenya"
+      },
+      {
+        "id": "RTA-P-f6b323fdd9f9",
+        "role": "original signatory",
+        "source_name": "Libya"
+      },
+      {
+        "id": "MDG",
+        "role": "original signatory",
+        "source_name": "Madagascar"
+      },
+      {
+        "id": "MWI",
+        "role": "original signatory",
+        "source_name": "Malawi"
+      },
+      {
+        "id": "MUS",
+        "role": "original signatory",
+        "source_name": "Mauritius"
+      },
+      {
+        "id": "RWA",
+        "role": "original signatory",
+        "source_name": "Rwanda"
+      },
+      {
+        "id": "SYC",
+        "role": "original signatory",
+        "source_name": "Seychelles"
+      },
+      {
+        "id": "RTA-P-7d28ff3bd433",
+        "role": "original signatory",
+        "source_name": "Somalia"
+      },
+      {
+        "id": "RTA-P-eb2230485d2d",
+        "role": "original signatory",
+        "source_name": "Sudan"
+      },
+      {
+        "id": "TUN",
+        "role": "original signatory",
+        "source_name": "Tunisia"
+      },
+      {
+        "id": "UGA",
+        "role": "original signatory",
+        "source_name": "Uganda"
+      },
+      {
+        "id": "ZMB",
+        "role": "original signatory",
+        "source_name": "Zambia"
+      },
+      {
+        "id": "ZWE",
+        "role": "original signatory",
+        "source_name": "Zimbabwe"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "official text linked",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1009"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1009",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1009"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements1.html",
@@ -7539,15 +7805,77 @@
     "entry_into_force": "1999-08-26",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "ARG",
+        "role": "original signatory",
+        "source_name": "Argentina"
+      },
+      {
+        "id": "BOL",
+        "role": "original signatory",
+        "source_name": "Bolivia, Plurinational State of"
+      },
+      {
+        "id": "BRA",
+        "role": "original signatory",
+        "source_name": "Brazil"
+      },
+      {
+        "id": "CHL",
+        "role": "original signatory",
+        "source_name": "Chile"
+      },
+      {
+        "id": "COL",
+        "role": "original signatory",
+        "source_name": "Colombia"
+      },
+      {
+        "id": "CUB",
+        "role": "original signatory",
+        "source_name": "Cuba"
+      },
+      {
+        "id": "ECU",
+        "role": "original signatory",
+        "source_name": "Ecuador"
+      },
+      {
+        "id": "MEX",
+        "role": "original signatory",
+        "source_name": "Mexico"
+      },
+      {
+        "id": "PRY",
+        "role": "original signatory",
+        "source_name": "Paraguay"
+      },
+      {
+        "id": "PER",
+        "role": "original signatory",
+        "source_name": "Peru"
+      },
+      {
+        "id": "URY",
+        "role": "original signatory",
+        "source_name": "Uruguay"
+      },
+      {
+        "id": "VEN",
+        "role": "original signatory",
+        "source_name": "Venezuela, Bolivarian Republic of"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "metadata only",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1026"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1026",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1026"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements3.html",
@@ -12513,15 +12841,172 @@
     "entry_into_force": "2018-12-31",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "AUT",
+        "role": "original signatory",
+        "source_name": "Austria"
+      },
+      {
+        "id": "BEL",
+        "role": "original signatory",
+        "source_name": "Belgium"
+      },
+      {
+        "id": "BGR",
+        "role": "original signatory",
+        "source_name": "Bulgaria"
+      },
+      {
+        "id": "HRV",
+        "role": "original signatory",
+        "source_name": "Croatia"
+      },
+      {
+        "id": "CYP",
+        "role": "original signatory",
+        "source_name": "Cyprus"
+      },
+      {
+        "id": "CZE",
+        "role": "original signatory",
+        "source_name": "Czech Republic"
+      },
+      {
+        "id": "DNK",
+        "role": "original signatory",
+        "source_name": "Denmark"
+      },
+      {
+        "id": "EST",
+        "role": "original signatory",
+        "source_name": "Estonia"
+      },
+      {
+        "id": "FJI",
+        "role": "original signatory",
+        "source_name": "Fiji"
+      },
+      {
+        "id": "FIN",
+        "role": "original signatory",
+        "source_name": "Finland"
+      },
+      {
+        "id": "FRA",
+        "role": "original signatory",
+        "source_name": "France"
+      },
+      {
+        "id": "DEU",
+        "role": "original signatory",
+        "source_name": "Germany"
+      },
+      {
+        "id": "GRC",
+        "role": "original signatory",
+        "source_name": "Greece"
+      },
+      {
+        "id": "HUN",
+        "role": "original signatory",
+        "source_name": "Hungary"
+      },
+      {
+        "id": "IRL",
+        "role": "original signatory",
+        "source_name": "Ireland"
+      },
+      {
+        "id": "ITA",
+        "role": "original signatory",
+        "source_name": "Italy"
+      },
+      {
+        "id": "LVA",
+        "role": "original signatory",
+        "source_name": "Latvia"
+      },
+      {
+        "id": "LTU",
+        "role": "original signatory",
+        "source_name": "Lithuania"
+      },
+      {
+        "id": "LUX",
+        "role": "original signatory",
+        "source_name": "Luxembourg"
+      },
+      {
+        "id": "MLT",
+        "role": "original signatory",
+        "source_name": "Malta"
+      },
+      {
+        "id": "NLD",
+        "role": "original signatory",
+        "source_name": "Netherlands"
+      },
+      {
+        "id": "PNG",
+        "role": "original signatory",
+        "source_name": "Papua New Guinea"
+      },
+      {
+        "id": "POL",
+        "role": "original signatory",
+        "source_name": "Poland"
+      },
+      {
+        "id": "PRT",
+        "role": "original signatory",
+        "source_name": "Portugal"
+      },
+      {
+        "id": "ROM",
+        "role": "original signatory",
+        "source_name": "Romania"
+      },
+      {
+        "id": "WSM",
+        "role": "original signatory",
+        "source_name": "Samoa"
+      },
+      {
+        "id": "SVK",
+        "role": "original signatory",
+        "source_name": "Slovak Republic"
+      },
+      {
+        "id": "SVN",
+        "role": "original signatory",
+        "source_name": "Slovenia"
+      },
+      {
+        "id": "ESP",
+        "role": "original signatory",
+        "source_name": "Spain"
+      },
+      {
+        "id": "SWE",
+        "role": "original signatory",
+        "source_name": "Sweden"
+      },
+      {
+        "id": "GBR",
+        "role": "original signatory",
+        "source_name": "United Kingdom"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "metadata only",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1093"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1093",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1093"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements1.html",
@@ -12570,15 +13055,82 @@
     "entry_into_force": "2015-05-25",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "BWA",
+        "role": "original signatory",
+        "source_name": "Botswana"
+      },
+      {
+        "id": "SWZ",
+        "role": "original signatory",
+        "source_name": "Eswatini"
+      },
+      {
+        "id": "LSO",
+        "role": "original signatory",
+        "source_name": "Lesotho"
+      },
+      {
+        "id": "MDG",
+        "role": "original signatory",
+        "source_name": "Madagascar"
+      },
+      {
+        "id": "MWI",
+        "role": "original signatory",
+        "source_name": "Malawi"
+      },
+      {
+        "id": "MUS",
+        "role": "original signatory",
+        "source_name": "Mauritius"
+      },
+      {
+        "id": "MOZ",
+        "role": "original signatory",
+        "source_name": "Mozambique"
+      },
+      {
+        "id": "NAM",
+        "role": "original signatory",
+        "source_name": "Namibia"
+      },
+      {
+        "id": "SYC",
+        "role": "original signatory",
+        "source_name": "Seychelles"
+      },
+      {
+        "id": "ZAF",
+        "role": "original signatory",
+        "source_name": "South Africa"
+      },
+      {
+        "id": "TZA",
+        "role": "original signatory",
+        "source_name": "Tanzania"
+      },
+      {
+        "id": "ZMB",
+        "role": "original signatory",
+        "source_name": "Zambia"
+      },
+      {
+        "id": "ZWE",
+        "role": "original signatory",
+        "source_name": "Zimbabwe"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "official text linked",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=948"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=948",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=948"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements2.html",
@@ -13654,15 +14206,42 @@
     "entry_into_force": "2015-08-12",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "ARM",
+        "role": "original signatory",
+        "source_name": "Armenia"
+      },
+      {
+        "id": "RTA-P-0b778819fc27",
+        "role": "original signatory",
+        "source_name": "Belarus"
+      },
+      {
+        "id": "KAZ",
+        "role": "original signatory",
+        "source_name": "Kazakhstan"
+      },
+      {
+        "id": "KGZ",
+        "role": "original signatory",
+        "source_name": "Kyrgyz Republic"
+      },
+      {
+        "id": "RUS",
+        "role": "original signatory",
+        "source_name": "Russian Federation"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "official text linked",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=922"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=922",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=922"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements2.html",
@@ -13839,15 +14418,172 @@
     "entry_into_force": "2017-01-01",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "AUT",
+        "role": "original signatory",
+        "source_name": "Austria"
+      },
+      {
+        "id": "BEL",
+        "role": "original signatory",
+        "source_name": "Belgium"
+      },
+      {
+        "id": "BGR",
+        "role": "original signatory",
+        "source_name": "Bulgaria"
+      },
+      {
+        "id": "COL",
+        "role": "original signatory",
+        "source_name": "Colombia"
+      },
+      {
+        "id": "HRV",
+        "role": "original signatory",
+        "source_name": "Croatia"
+      },
+      {
+        "id": "CYP",
+        "role": "original signatory",
+        "source_name": "Cyprus"
+      },
+      {
+        "id": "CZE",
+        "role": "original signatory",
+        "source_name": "Czech Republic"
+      },
+      {
+        "id": "DNK",
+        "role": "original signatory",
+        "source_name": "Denmark"
+      },
+      {
+        "id": "ECU",
+        "role": "original signatory",
+        "source_name": "Ecuador"
+      },
+      {
+        "id": "EST",
+        "role": "original signatory",
+        "source_name": "Estonia"
+      },
+      {
+        "id": "FIN",
+        "role": "original signatory",
+        "source_name": "Finland"
+      },
+      {
+        "id": "FRA",
+        "role": "original signatory",
+        "source_name": "France"
+      },
+      {
+        "id": "DEU",
+        "role": "original signatory",
+        "source_name": "Germany"
+      },
+      {
+        "id": "GRC",
+        "role": "original signatory",
+        "source_name": "Greece"
+      },
+      {
+        "id": "HUN",
+        "role": "original signatory",
+        "source_name": "Hungary"
+      },
+      {
+        "id": "IRL",
+        "role": "original signatory",
+        "source_name": "Ireland"
+      },
+      {
+        "id": "ITA",
+        "role": "original signatory",
+        "source_name": "Italy"
+      },
+      {
+        "id": "LVA",
+        "role": "original signatory",
+        "source_name": "Latvia"
+      },
+      {
+        "id": "LTU",
+        "role": "original signatory",
+        "source_name": "Lithuania"
+      },
+      {
+        "id": "LUX",
+        "role": "original signatory",
+        "source_name": "Luxembourg"
+      },
+      {
+        "id": "MLT",
+        "role": "original signatory",
+        "source_name": "Malta"
+      },
+      {
+        "id": "NLD",
+        "role": "original signatory",
+        "source_name": "Netherlands"
+      },
+      {
+        "id": "PER",
+        "role": "original signatory",
+        "source_name": "Peru"
+      },
+      {
+        "id": "POL",
+        "role": "original signatory",
+        "source_name": "Poland"
+      },
+      {
+        "id": "PRT",
+        "role": "original signatory",
+        "source_name": "Portugal"
+      },
+      {
+        "id": "ROM",
+        "role": "original signatory",
+        "source_name": "Romania"
+      },
+      {
+        "id": "SVK",
+        "role": "original signatory",
+        "source_name": "Slovak Republic"
+      },
+      {
+        "id": "SVN",
+        "role": "original signatory",
+        "source_name": "Slovenia"
+      },
+      {
+        "id": "ESP",
+        "role": "original signatory",
+        "source_name": "Spain"
+      },
+      {
+        "id": "SWE",
+        "role": "original signatory",
+        "source_name": "Sweden"
+      },
+      {
+        "id": "GBR",
+        "role": "original signatory",
+        "source_name": "United Kingdom"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "metadata only",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=907"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=907",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=907"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements1.html",
@@ -16462,15 +17198,142 @@
     "entry_into_force": "2004-05-01",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "AUT",
+        "role": "original signatory",
+        "source_name": "Austria"
+      },
+      {
+        "id": "BEL",
+        "role": "original signatory",
+        "source_name": "Belgium"
+      },
+      {
+        "id": "CYP",
+        "role": "original signatory",
+        "source_name": "Cyprus"
+      },
+      {
+        "id": "CZE",
+        "role": "original signatory",
+        "source_name": "Czech Republic"
+      },
+      {
+        "id": "DNK",
+        "role": "original signatory",
+        "source_name": "Denmark"
+      },
+      {
+        "id": "EST",
+        "role": "original signatory",
+        "source_name": "Estonia"
+      },
+      {
+        "id": "FIN",
+        "role": "original signatory",
+        "source_name": "Finland"
+      },
+      {
+        "id": "FRA",
+        "role": "original signatory",
+        "source_name": "France"
+      },
+      {
+        "id": "DEU",
+        "role": "original signatory",
+        "source_name": "Germany"
+      },
+      {
+        "id": "GRC",
+        "role": "original signatory",
+        "source_name": "Greece"
+      },
+      {
+        "id": "HUN",
+        "role": "original signatory",
+        "source_name": "Hungary"
+      },
+      {
+        "id": "IRL",
+        "role": "original signatory",
+        "source_name": "Ireland"
+      },
+      {
+        "id": "ITA",
+        "role": "original signatory",
+        "source_name": "Italy"
+      },
+      {
+        "id": "LVA",
+        "role": "original signatory",
+        "source_name": "Latvia"
+      },
+      {
+        "id": "LTU",
+        "role": "original signatory",
+        "source_name": "Lithuania"
+      },
+      {
+        "id": "LUX",
+        "role": "original signatory",
+        "source_name": "Luxembourg"
+      },
+      {
+        "id": "MLT",
+        "role": "original signatory",
+        "source_name": "Malta"
+      },
+      {
+        "id": "NLD",
+        "role": "original signatory",
+        "source_name": "Netherlands"
+      },
+      {
+        "id": "POL",
+        "role": "original signatory",
+        "source_name": "Poland"
+      },
+      {
+        "id": "PRT",
+        "role": "original signatory",
+        "source_name": "Portugal"
+      },
+      {
+        "id": "SVK",
+        "role": "original signatory",
+        "source_name": "Slovak Republic"
+      },
+      {
+        "id": "SVN",
+        "role": "original signatory",
+        "source_name": "Slovenia"
+      },
+      {
+        "id": "ESP",
+        "role": "original signatory",
+        "source_name": "Spain"
+      },
+      {
+        "id": "SWE",
+        "role": "original signatory",
+        "source_name": "Sweden"
+      },
+      {
+        "id": "GBR",
+        "role": "original signatory",
+        "source_name": "United Kingdom"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "metadata only",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=52"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=52",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=52"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements3.html",
@@ -17915,15 +18778,37 @@
     "entry_into_force": "2021-01-01",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "FJI",
+        "role": "original signatory",
+        "source_name": "Fiji"
+      },
+      {
+        "id": "PNG",
+        "role": "original signatory",
+        "source_name": "Papua New Guinea"
+      },
+      {
+        "id": "SLB",
+        "role": "original signatory",
+        "source_name": "Solomon Islands"
+      },
+      {
+        "id": "GBR",
+        "role": "original signatory",
+        "source_name": "United Kingdom"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "metadata only",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1145"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1145",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1145"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements1.html",
@@ -20019,15 +20904,42 @@
     "entry_into_force": "2007-07-01",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "BDI",
+        "role": "original signatory",
+        "source_name": "Burundi"
+      },
+      {
+        "id": "KEN",
+        "role": "original signatory",
+        "source_name": "Kenya"
+      },
+      {
+        "id": "RWA",
+        "role": "original signatory",
+        "source_name": "Rwanda"
+      },
+      {
+        "id": "TZA",
+        "role": "original signatory",
+        "source_name": "Tanzania"
+      },
+      {
+        "id": "UGA",
+        "role": "original signatory",
+        "source_name": "Uganda"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "official text linked",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=838"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=838",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=838"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements2.html",
@@ -23085,15 +23997,37 @@
     "entry_into_force": "2021-01-01",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "FJI",
+        "role": "original signatory",
+        "source_name": "Fiji"
+      },
+      {
+        "id": "PNG",
+        "role": "original signatory",
+        "source_name": "Papua New Guinea"
+      },
+      {
+        "id": "WSM",
+        "role": "original signatory",
+        "source_name": "Samoa"
+      },
+      {
+        "id": "GBR",
+        "role": "original signatory",
+        "source_name": "United Kingdom"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "metadata only",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1144"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1144",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1144"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements1.html",
@@ -23590,15 +24524,172 @@
     "entry_into_force": "2020-05-17",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "AUT",
+        "role": "original signatory",
+        "source_name": "Austria"
+      },
+      {
+        "id": "BEL",
+        "role": "original signatory",
+        "source_name": "Belgium"
+      },
+      {
+        "id": "BGR",
+        "role": "original signatory",
+        "source_name": "Bulgaria"
+      },
+      {
+        "id": "HRV",
+        "role": "original signatory",
+        "source_name": "Croatia"
+      },
+      {
+        "id": "CYP",
+        "role": "original signatory",
+        "source_name": "Cyprus"
+      },
+      {
+        "id": "CZE",
+        "role": "original signatory",
+        "source_name": "Czech Republic"
+      },
+      {
+        "id": "DNK",
+        "role": "original signatory",
+        "source_name": "Denmark"
+      },
+      {
+        "id": "EST",
+        "role": "original signatory",
+        "source_name": "Estonia"
+      },
+      {
+        "id": "FJI",
+        "role": "original signatory",
+        "source_name": "Fiji"
+      },
+      {
+        "id": "FIN",
+        "role": "original signatory",
+        "source_name": "Finland"
+      },
+      {
+        "id": "FRA",
+        "role": "original signatory",
+        "source_name": "France"
+      },
+      {
+        "id": "DEU",
+        "role": "original signatory",
+        "source_name": "Germany"
+      },
+      {
+        "id": "GRC",
+        "role": "original signatory",
+        "source_name": "Greece"
+      },
+      {
+        "id": "HUN",
+        "role": "original signatory",
+        "source_name": "Hungary"
+      },
+      {
+        "id": "IRL",
+        "role": "original signatory",
+        "source_name": "Ireland"
+      },
+      {
+        "id": "ITA",
+        "role": "original signatory",
+        "source_name": "Italy"
+      },
+      {
+        "id": "LVA",
+        "role": "original signatory",
+        "source_name": "Latvia"
+      },
+      {
+        "id": "LTU",
+        "role": "original signatory",
+        "source_name": "Lithuania"
+      },
+      {
+        "id": "LUX",
+        "role": "original signatory",
+        "source_name": "Luxembourg"
+      },
+      {
+        "id": "MLT",
+        "role": "original signatory",
+        "source_name": "Malta"
+      },
+      {
+        "id": "NLD",
+        "role": "original signatory",
+        "source_name": "Netherlands"
+      },
+      {
+        "id": "PNG",
+        "role": "original signatory",
+        "source_name": "Papua New Guinea"
+      },
+      {
+        "id": "POL",
+        "role": "original signatory",
+        "source_name": "Poland"
+      },
+      {
+        "id": "PRT",
+        "role": "original signatory",
+        "source_name": "Portugal"
+      },
+      {
+        "id": "ROM",
+        "role": "original signatory",
+        "source_name": "Romania"
+      },
+      {
+        "id": "SVK",
+        "role": "original signatory",
+        "source_name": "Slovak Republic"
+      },
+      {
+        "id": "SVN",
+        "role": "original signatory",
+        "source_name": "Slovenia"
+      },
+      {
+        "id": "SLB",
+        "role": "original signatory",
+        "source_name": "Solomon Islands"
+      },
+      {
+        "id": "ESP",
+        "role": "original signatory",
+        "source_name": "Spain"
+      },
+      {
+        "id": "SWE",
+        "role": "original signatory",
+        "source_name": "Sweden"
+      },
+      {
+        "id": "GBR",
+        "role": "original signatory",
+        "source_name": "United Kingdom"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "metadata only",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1094"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1094",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1094"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements1.html",
@@ -24793,15 +25884,152 @@
     "entry_into_force": "2007-01-01",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "AUT",
+        "role": "original signatory",
+        "source_name": "Austria"
+      },
+      {
+        "id": "BEL",
+        "role": "original signatory",
+        "source_name": "Belgium"
+      },
+      {
+        "id": "BGR",
+        "role": "original signatory",
+        "source_name": "Bulgaria"
+      },
+      {
+        "id": "CYP",
+        "role": "original signatory",
+        "source_name": "Cyprus"
+      },
+      {
+        "id": "CZE",
+        "role": "original signatory",
+        "source_name": "Czech Republic"
+      },
+      {
+        "id": "DNK",
+        "role": "original signatory",
+        "source_name": "Denmark"
+      },
+      {
+        "id": "EST",
+        "role": "original signatory",
+        "source_name": "Estonia"
+      },
+      {
+        "id": "FIN",
+        "role": "original signatory",
+        "source_name": "Finland"
+      },
+      {
+        "id": "FRA",
+        "role": "original signatory",
+        "source_name": "France"
+      },
+      {
+        "id": "DEU",
+        "role": "original signatory",
+        "source_name": "Germany"
+      },
+      {
+        "id": "GRC",
+        "role": "original signatory",
+        "source_name": "Greece"
+      },
+      {
+        "id": "HUN",
+        "role": "original signatory",
+        "source_name": "Hungary"
+      },
+      {
+        "id": "IRL",
+        "role": "original signatory",
+        "source_name": "Ireland"
+      },
+      {
+        "id": "ITA",
+        "role": "original signatory",
+        "source_name": "Italy"
+      },
+      {
+        "id": "LVA",
+        "role": "original signatory",
+        "source_name": "Latvia"
+      },
+      {
+        "id": "LTU",
+        "role": "original signatory",
+        "source_name": "Lithuania"
+      },
+      {
+        "id": "LUX",
+        "role": "original signatory",
+        "source_name": "Luxembourg"
+      },
+      {
+        "id": "MLT",
+        "role": "original signatory",
+        "source_name": "Malta"
+      },
+      {
+        "id": "NLD",
+        "role": "original signatory",
+        "source_name": "Netherlands"
+      },
+      {
+        "id": "POL",
+        "role": "original signatory",
+        "source_name": "Poland"
+      },
+      {
+        "id": "PRT",
+        "role": "original signatory",
+        "source_name": "Portugal"
+      },
+      {
+        "id": "ROM",
+        "role": "original signatory",
+        "source_name": "Romania"
+      },
+      {
+        "id": "SVK",
+        "role": "original signatory",
+        "source_name": "Slovak Republic"
+      },
+      {
+        "id": "SVN",
+        "role": "original signatory",
+        "source_name": "Slovenia"
+      },
+      {
+        "id": "ESP",
+        "role": "original signatory",
+        "source_name": "Spain"
+      },
+      {
+        "id": "SWE",
+        "role": "original signatory",
+        "source_name": "Sweden"
+      },
+      {
+        "id": "GBR",
+        "role": "original signatory",
+        "source_name": "United Kingdom"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "metadata only",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=6"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=6",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=6"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements2.html",
@@ -27768,15 +28996,37 @@
     "entry_into_force": "1970-03-01",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "ISL",
+        "role": "original signatory",
+        "source_name": "Iceland"
+      },
+      {
+        "id": "LIE",
+        "role": "original signatory",
+        "source_name": "Liechtenstein"
+      },
+      {
+        "id": "NOR",
+        "role": "original signatory",
+        "source_name": "Norway"
+      },
+      {
+        "id": "CHE",
+        "role": "original signatory",
+        "source_name": "Switzerland"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "metadata only",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=149"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=149",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=149"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements3.html",
@@ -29663,15 +30913,122 @@
     "entry_into_force": "2019-06-19",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "BDI",
+        "role": "original signatory",
+        "source_name": "Burundi"
+      },
+      {
+        "id": "COM",
+        "role": "original signatory",
+        "source_name": "Comoros"
+      },
+      {
+        "id": "COD",
+        "role": "original signatory",
+        "source_name": "Democratic Republic of the Congo"
+      },
+      {
+        "id": "DJI",
+        "role": "original signatory",
+        "source_name": "Djibouti"
+      },
+      {
+        "id": "EGY",
+        "role": "original signatory",
+        "source_name": "Egypt"
+      },
+      {
+        "id": "RTA-P-eea67e4f9ca3",
+        "role": "original signatory",
+        "source_name": "Eritrea"
+      },
+      {
+        "id": "SWZ",
+        "role": "original signatory",
+        "source_name": "Eswatini"
+      },
+      {
+        "id": "RTA-P-4ac53897ac29",
+        "role": "original signatory",
+        "source_name": "Ethiopia"
+      },
+      {
+        "id": "KEN",
+        "role": "original signatory",
+        "source_name": "Kenya"
+      },
+      {
+        "id": "RTA-P-f6b323fdd9f9",
+        "role": "original signatory",
+        "source_name": "Libya"
+      },
+      {
+        "id": "MDG",
+        "role": "original signatory",
+        "source_name": "Madagascar"
+      },
+      {
+        "id": "MWI",
+        "role": "original signatory",
+        "source_name": "Malawi"
+      },
+      {
+        "id": "MUS",
+        "role": "original signatory",
+        "source_name": "Mauritius"
+      },
+      {
+        "id": "RWA",
+        "role": "original signatory",
+        "source_name": "Rwanda"
+      },
+      {
+        "id": "SYC",
+        "role": "original signatory",
+        "source_name": "Seychelles"
+      },
+      {
+        "id": "RTA-P-7d28ff3bd433",
+        "role": "original signatory",
+        "source_name": "Somalia"
+      },
+      {
+        "id": "RTA-P-eb2230485d2d",
+        "role": "original signatory",
+        "source_name": "Sudan"
+      },
+      {
+        "id": "TUN",
+        "role": "original signatory",
+        "source_name": "Tunisia"
+      },
+      {
+        "id": "UGA",
+        "role": "original signatory",
+        "source_name": "Uganda"
+      },
+      {
+        "id": "ZMB",
+        "role": "original signatory",
+        "source_name": "Zambia"
+      },
+      {
+        "id": "ZWE",
+        "role": "original signatory",
+        "source_name": "Zimbabwe"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "official text linked",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1075"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1075",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1075"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements1.html",
@@ -29898,15 +31255,92 @@
     "entry_into_force": "1995-01-01",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "AUT",
+        "role": "original signatory",
+        "source_name": "Austria"
+      },
+      {
+        "id": "BEL",
+        "role": "original signatory",
+        "source_name": "Belgium"
+      },
+      {
+        "id": "DNK",
+        "role": "original signatory",
+        "source_name": "Denmark"
+      },
+      {
+        "id": "FIN",
+        "role": "original signatory",
+        "source_name": "Finland"
+      },
+      {
+        "id": "FRA",
+        "role": "original signatory",
+        "source_name": "France"
+      },
+      {
+        "id": "DEU",
+        "role": "original signatory",
+        "source_name": "Germany"
+      },
+      {
+        "id": "GRC",
+        "role": "original signatory",
+        "source_name": "Greece"
+      },
+      {
+        "id": "IRL",
+        "role": "original signatory",
+        "source_name": "Ireland"
+      },
+      {
+        "id": "ITA",
+        "role": "original signatory",
+        "source_name": "Italy"
+      },
+      {
+        "id": "LUX",
+        "role": "original signatory",
+        "source_name": "Luxembourg"
+      },
+      {
+        "id": "NLD",
+        "role": "original signatory",
+        "source_name": "Netherlands"
+      },
+      {
+        "id": "PRT",
+        "role": "original signatory",
+        "source_name": "Portugal"
+      },
+      {
+        "id": "ESP",
+        "role": "original signatory",
+        "source_name": "Spain"
+      },
+      {
+        "id": "SWE",
+        "role": "original signatory",
+        "source_name": "Sweden"
+      },
+      {
+        "id": "GBR",
+        "role": "original signatory",
+        "source_name": "United Kingdom"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "metadata only",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=123"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=123",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=123"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements3.html",
@@ -30458,15 +31892,182 @@
     "entry_into_force": "2019-02-07",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "AUT",
+        "role": "original signatory",
+        "source_name": "Austria"
+      },
+      {
+        "id": "BEL",
+        "role": "original signatory",
+        "source_name": "Belgium"
+      },
+      {
+        "id": "BGR",
+        "role": "original signatory",
+        "source_name": "Bulgaria"
+      },
+      {
+        "id": "COM",
+        "role": "original signatory",
+        "source_name": "Comoros"
+      },
+      {
+        "id": "HRV",
+        "role": "original signatory",
+        "source_name": "Croatia"
+      },
+      {
+        "id": "CYP",
+        "role": "original signatory",
+        "source_name": "Cyprus"
+      },
+      {
+        "id": "CZE",
+        "role": "original signatory",
+        "source_name": "Czech Republic"
+      },
+      {
+        "id": "DNK",
+        "role": "original signatory",
+        "source_name": "Denmark"
+      },
+      {
+        "id": "EST",
+        "role": "original signatory",
+        "source_name": "Estonia"
+      },
+      {
+        "id": "FIN",
+        "role": "original signatory",
+        "source_name": "Finland"
+      },
+      {
+        "id": "FRA",
+        "role": "original signatory",
+        "source_name": "France"
+      },
+      {
+        "id": "DEU",
+        "role": "original signatory",
+        "source_name": "Germany"
+      },
+      {
+        "id": "GRC",
+        "role": "original signatory",
+        "source_name": "Greece"
+      },
+      {
+        "id": "HUN",
+        "role": "original signatory",
+        "source_name": "Hungary"
+      },
+      {
+        "id": "IRL",
+        "role": "original signatory",
+        "source_name": "Ireland"
+      },
+      {
+        "id": "ITA",
+        "role": "original signatory",
+        "source_name": "Italy"
+      },
+      {
+        "id": "LVA",
+        "role": "original signatory",
+        "source_name": "Latvia"
+      },
+      {
+        "id": "LTU",
+        "role": "original signatory",
+        "source_name": "Lithuania"
+      },
+      {
+        "id": "LUX",
+        "role": "original signatory",
+        "source_name": "Luxembourg"
+      },
+      {
+        "id": "MDG",
+        "role": "original signatory",
+        "source_name": "Madagascar"
+      },
+      {
+        "id": "MLT",
+        "role": "original signatory",
+        "source_name": "Malta"
+      },
+      {
+        "id": "MUS",
+        "role": "original signatory",
+        "source_name": "Mauritius"
+      },
+      {
+        "id": "NLD",
+        "role": "original signatory",
+        "source_name": "Netherlands"
+      },
+      {
+        "id": "POL",
+        "role": "original signatory",
+        "source_name": "Poland"
+      },
+      {
+        "id": "PRT",
+        "role": "original signatory",
+        "source_name": "Portugal"
+      },
+      {
+        "id": "ROM",
+        "role": "original signatory",
+        "source_name": "Romania"
+      },
+      {
+        "id": "SYC",
+        "role": "original signatory",
+        "source_name": "Seychelles"
+      },
+      {
+        "id": "SVK",
+        "role": "original signatory",
+        "source_name": "Slovak Republic"
+      },
+      {
+        "id": "SVN",
+        "role": "original signatory",
+        "source_name": "Slovenia"
+      },
+      {
+        "id": "ESP",
+        "role": "original signatory",
+        "source_name": "Spain"
+      },
+      {
+        "id": "SWE",
+        "role": "original signatory",
+        "source_name": "Sweden"
+      },
+      {
+        "id": "GBR",
+        "role": "original signatory",
+        "source_name": "United Kingdom"
+      },
+      {
+        "id": "ZWE",
+        "role": "original signatory",
+        "source_name": "Zimbabwe"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "metadata only",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1148"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1148",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1148"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements1.html",
@@ -32077,15 +33678,47 @@
     "entry_into_force": "2013-05-06",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "CRI",
+        "role": "original signatory",
+        "source_name": "Costa Rica"
+      },
+      {
+        "id": "SLV",
+        "role": "original signatory",
+        "source_name": "El Salvador"
+      },
+      {
+        "id": "GTM",
+        "role": "original signatory",
+        "source_name": "Guatemala"
+      },
+      {
+        "id": "HND",
+        "role": "original signatory",
+        "source_name": "Honduras"
+      },
+      {
+        "id": "NIC",
+        "role": "original signatory",
+        "source_name": "Nicaragua"
+      },
+      {
+        "id": "PAN",
+        "role": "original signatory",
+        "source_name": "Panama"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "official text linked",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=878"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=878",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=878"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements1.html",
@@ -34207,15 +35840,37 @@
     "entry_into_force": "2015-01-02",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "ARM",
+        "role": "original signatory",
+        "source_name": "Armenia"
+      },
+      {
+        "id": "RTA-P-0b778819fc27",
+        "role": "original signatory",
+        "source_name": "Belarus"
+      },
+      {
+        "id": "KAZ",
+        "role": "original signatory",
+        "source_name": "Kazakhstan"
+      },
+      {
+        "id": "RUS",
+        "role": "original signatory",
+        "source_name": "Russian Federation"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "official text linked",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=910"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=910",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=910"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements2.html",
@@ -34477,15 +36132,62 @@
     "entry_into_force": "1973-01-01",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "BEL",
+        "role": "original signatory",
+        "source_name": "Belgium"
+      },
+      {
+        "id": "DNK",
+        "role": "original signatory",
+        "source_name": "Denmark"
+      },
+      {
+        "id": "FRA",
+        "role": "original signatory",
+        "source_name": "France"
+      },
+      {
+        "id": "DEU",
+        "role": "original signatory",
+        "source_name": "Germany"
+      },
+      {
+        "id": "IRL",
+        "role": "original signatory",
+        "source_name": "Ireland"
+      },
+      {
+        "id": "ITA",
+        "role": "original signatory",
+        "source_name": "Italy"
+      },
+      {
+        "id": "LUX",
+        "role": "original signatory",
+        "source_name": "Luxembourg"
+      },
+      {
+        "id": "NLD",
+        "role": "original signatory",
+        "source_name": "Netherlands"
+      },
+      {
+        "id": "GBR",
+        "role": "original signatory",
+        "source_name": "United Kingdom"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "metadata only",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=145"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=145",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=145"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements3.html",
@@ -34964,15 +36666,47 @@
     "entry_into_force": "2002-01-01",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "BGD",
+        "role": "original signatory",
+        "source_name": "Bangladesh"
+      },
+      {
+        "id": "CHN",
+        "role": "original signatory",
+        "source_name": "China"
+      },
+      {
+        "id": "IND",
+        "role": "original signatory",
+        "source_name": "India"
+      },
+      {
+        "id": "KOR",
+        "role": "original signatory",
+        "source_name": "Korea, Republic of"
+      },
+      {
+        "id": "LAO",
+        "role": "original signatory",
+        "source_name": "Lao People's Democratic Republic"
+      },
+      {
+        "id": "LKA",
+        "role": "original signatory",
+        "source_name": "Sri Lanka"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "metadata only",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=46"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=46",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=46"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements3.html",
@@ -39589,15 +41323,77 @@
     "entry_into_force": "2024-12-15",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "AUS",
+        "role": "original signatory",
+        "source_name": "Australia"
+      },
+      {
+        "id": "BRN",
+        "role": "original signatory",
+        "source_name": "Brunei Darussalam"
+      },
+      {
+        "id": "CAN",
+        "role": "original signatory",
+        "source_name": "Canada"
+      },
+      {
+        "id": "CHL",
+        "role": "original signatory",
+        "source_name": "Chile"
+      },
+      {
+        "id": "JPN",
+        "role": "original signatory",
+        "source_name": "Japan"
+      },
+      {
+        "id": "MYS",
+        "role": "original signatory",
+        "source_name": "Malaysia"
+      },
+      {
+        "id": "MEX",
+        "role": "original signatory",
+        "source_name": "Mexico"
+      },
+      {
+        "id": "NZL",
+        "role": "original signatory",
+        "source_name": "New Zealand"
+      },
+      {
+        "id": "PER",
+        "role": "original signatory",
+        "source_name": "Peru"
+      },
+      {
+        "id": "SGP",
+        "role": "original signatory",
+        "source_name": "Singapore"
+      },
+      {
+        "id": "GBR",
+        "role": "original signatory",
+        "source_name": "United Kingdom"
+      },
+      {
+        "id": "VNM",
+        "role": "original signatory",
+        "source_name": "Viet Nam"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "metadata only",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1218"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1218",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1218"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements1.html",
@@ -40836,15 +42632,67 @@
     "entry_into_force": "1981-01-01",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "BEL",
+        "role": "original signatory",
+        "source_name": "Belgium"
+      },
+      {
+        "id": "DNK",
+        "role": "original signatory",
+        "source_name": "Denmark"
+      },
+      {
+        "id": "FRA",
+        "role": "original signatory",
+        "source_name": "France"
+      },
+      {
+        "id": "DEU",
+        "role": "original signatory",
+        "source_name": "Germany"
+      },
+      {
+        "id": "GRC",
+        "role": "original signatory",
+        "source_name": "Greece"
+      },
+      {
+        "id": "IRL",
+        "role": "original signatory",
+        "source_name": "Ireland"
+      },
+      {
+        "id": "ITA",
+        "role": "original signatory",
+        "source_name": "Italy"
+      },
+      {
+        "id": "LUX",
+        "role": "original signatory",
+        "source_name": "Luxembourg"
+      },
+      {
+        "id": "NLD",
+        "role": "original signatory",
+        "source_name": "Netherlands"
+      },
+      {
+        "id": "GBR",
+        "role": "original signatory",
+        "source_name": "United Kingdom"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "metadata only",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=137"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=137",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=137"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements3.html",
@@ -40893,15 +42741,57 @@
     "entry_into_force": "2011-08-07",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "AFG",
+        "role": "original signatory",
+        "source_name": "Afghanistan"
+      },
+      {
+        "id": "BGD",
+        "role": "original signatory",
+        "source_name": "Bangladesh"
+      },
+      {
+        "id": "RTA-P-65a4745d1eaa",
+        "role": "original signatory",
+        "source_name": "Bhutan"
+      },
+      {
+        "id": "IND",
+        "role": "original signatory",
+        "source_name": "India"
+      },
+      {
+        "id": "MDV",
+        "role": "original signatory",
+        "source_name": "Maldives"
+      },
+      {
+        "id": "NPL",
+        "role": "original signatory",
+        "source_name": "Nepal"
+      },
+      {
+        "id": "PAK",
+        "role": "original signatory",
+        "source_name": "Pakistan"
+      },
+      {
+        "id": "LKA",
+        "role": "original signatory",
+        "source_name": "Sri Lanka"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "official text linked",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=966"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=966",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=966"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements1.html",
@@ -41985,15 +43875,157 @@
     "entry_into_force": "2013-07-01",
     "verified_on": "2026-12-10",
     "verification": "partial",
-    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date.",
+    "verification_note": "WTO agreement card matched by title and signature or entry-into-force date. Original signatories are listed as reported on the WTO agreement card.",
     "parties": [],
-    "signatories": [],
+    "signatories": [
+      {
+        "id": "AUT",
+        "role": "original signatory",
+        "source_name": "Austria"
+      },
+      {
+        "id": "BEL",
+        "role": "original signatory",
+        "source_name": "Belgium"
+      },
+      {
+        "id": "BGR",
+        "role": "original signatory",
+        "source_name": "Bulgaria"
+      },
+      {
+        "id": "HRV",
+        "role": "original signatory",
+        "source_name": "Croatia"
+      },
+      {
+        "id": "CYP",
+        "role": "original signatory",
+        "source_name": "Cyprus"
+      },
+      {
+        "id": "CZE",
+        "role": "original signatory",
+        "source_name": "Czech Republic"
+      },
+      {
+        "id": "DNK",
+        "role": "original signatory",
+        "source_name": "Denmark"
+      },
+      {
+        "id": "EST",
+        "role": "original signatory",
+        "source_name": "Estonia"
+      },
+      {
+        "id": "FIN",
+        "role": "original signatory",
+        "source_name": "Finland"
+      },
+      {
+        "id": "FRA",
+        "role": "original signatory",
+        "source_name": "France"
+      },
+      {
+        "id": "DEU",
+        "role": "original signatory",
+        "source_name": "Germany"
+      },
+      {
+        "id": "GRC",
+        "role": "original signatory",
+        "source_name": "Greece"
+      },
+      {
+        "id": "HUN",
+        "role": "original signatory",
+        "source_name": "Hungary"
+      },
+      {
+        "id": "IRL",
+        "role": "original signatory",
+        "source_name": "Ireland"
+      },
+      {
+        "id": "ITA",
+        "role": "original signatory",
+        "source_name": "Italy"
+      },
+      {
+        "id": "LVA",
+        "role": "original signatory",
+        "source_name": "Latvia"
+      },
+      {
+        "id": "LTU",
+        "role": "original signatory",
+        "source_name": "Lithuania"
+      },
+      {
+        "id": "LUX",
+        "role": "original signatory",
+        "source_name": "Luxembourg"
+      },
+      {
+        "id": "MLT",
+        "role": "original signatory",
+        "source_name": "Malta"
+      },
+      {
+        "id": "NLD",
+        "role": "original signatory",
+        "source_name": "Netherlands"
+      },
+      {
+        "id": "POL",
+        "role": "original signatory",
+        "source_name": "Poland"
+      },
+      {
+        "id": "PRT",
+        "role": "original signatory",
+        "source_name": "Portugal"
+      },
+      {
+        "id": "ROM",
+        "role": "original signatory",
+        "source_name": "Romania"
+      },
+      {
+        "id": "SVK",
+        "role": "original signatory",
+        "source_name": "Slovak Republic"
+      },
+      {
+        "id": "SVN",
+        "role": "original signatory",
+        "source_name": "Slovenia"
+      },
+      {
+        "id": "ESP",
+        "role": "original signatory",
+        "source_name": "Spain"
+      },
+      {
+        "id": "SWE",
+        "role": "original signatory",
+        "source_name": "Sweden"
+      },
+      {
+        "id": "GBR",
+        "role": "original signatory",
+        "source_name": "United Kingdom"
+      }
+    ],
     "documents": [],
     "provisions": [],
     "region": "not-verified",
     "text_coverage": "metadata only",
     "provenance": {
-      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=869"
+      "source": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=869",
+      "signatories": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=869"
     },
     "source_evidence": {
       "filename": "WTO _ Regional trade agreements2.html",

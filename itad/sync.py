@@ -17,6 +17,7 @@ import requests
 
 from wto_party_audit import fetch, session
 from . import DB, ROOT
+from .accessions import attach_accessions
 from wto_members import MEMBERS
 
 HOST = "https://www.wto.org"
@@ -194,7 +195,7 @@ def collect(checked, *, probe_alternatives=True):
     attach_unctad_export(records, sources)
     sources["wto-legal"] = dict(url=INDEX, inventory=None, selected=len(catalog), imported=len(catalog),
                                 status="Selected instrument scope; index also includes ancillary instruments")
-    sources["wto-saudi-accession"] = dict(url=ACCESSION, inventory=1, imported=1, status="verified package index")
+    attach_accessions(records, sources)
     return records, dict(verified_on=checked, sources=sources, failed_imports=0)
 
 

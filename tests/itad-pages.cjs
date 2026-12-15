@@ -37,6 +37,10 @@ for(const file of ["pages.js","itad.js"])vm.runInContext(fs.readFileSync(path.jo
   assert.notEqual(snapshot.members.HKG.english_name,snapshot.members.CHN.english_name);
   assert.notEqual(snapshot.members.EC.english_name,snapshot.members.EU.english_name);
   assert.equal(results({parties:["SAU"]}).length,36);
+  const wtoAccessions = {source:"https://www.wto.org/english/thewto_e/acc_e/",types:["accession"]};
+  assert.equal(results(wtoAccessions).length,38);
+  assert.deepEqual(results({...wtoAccessions,parties:["TLS"]}),["WTO-TLS-ACCESSION"]);
+  assert.deepEqual(results({...wtoAccessions,parties:["CHT"]}),["WTO-CHT-ACCESSION"]);
   const regionalIds=results({source:"https://rtais.wto.org/"});
   assert.equal(regionalIds.length,417);
   assert.equal(results({source:"https://rtais.wto.org/",types:["accession"]}).length,26);

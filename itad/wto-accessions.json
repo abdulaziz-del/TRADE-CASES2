@@ -1,0 +1,1715 @@
+{
+  "index": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm",
+  "sha256": "78ff2bdb8755af7a829727c54f46e79c8e98df0e6f9c20752c2d74af83040654",
+  "checked_on": "2026-12-15",
+  "records": [
+    {
+      "member": "AFG",
+      "name": "Afghanistan",
+      "date": "2016-07-29",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_afghanistan_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#afg",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/AFG/36",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FAFG36.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/AFG/36/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/afg.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/AFG/36/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FAFG36A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/974",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMIN15%2F39.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/974",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMIN15%2F39.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "dbebb7072d09b5e8c7cffe72be2b5af247bfefef71c6f98cbaf22aa1f9a50327",
+      "heading": "WTO | Accessions: Afghanistan"
+    },
+    {
+      "member": "ALB",
+      "name": "Albania",
+      "date": "2000-09-08",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_albania_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#alb",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/ALB/51",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FALB51.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "working-party-report",
+          "title": "Corr.1",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FALB51C1.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/ALB/51/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/alb.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/ALB/51/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FALB51A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "Corr.1",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FALB51A2C1.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "Corr.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FALB51A2C2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/ACC/ALB/53",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FALB53.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "Corr.1",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FALB53C1.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/ACC/ALB/52",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FALB52.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "Corr.1",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FALB52C1.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "a9a37824d293bc1a17fe44742915a8da7c10c66eea42fab9567cec2aaba20ba2",
+      "heading": "WTO | Accessions: Albania"
+    },
+    {
+      "member": "ARM",
+      "name": "Armenia",
+      "date": "2003-02-05",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_armenie_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#arm",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/ARM/23",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FARM23.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/ARM/23/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/arm.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/ARM/23/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2Fwt%2Facc%2Farm23a2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/506",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2Fwt%2Fl%2F506.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/506",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2Fwt%2Fl%2F506.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "e9cd46ceb61d552e700daff2715e6b2bd9c664f109125f4f0b68e36668be8797",
+      "heading": "WTO | Accessions: Republic of Armenia"
+    },
+    {
+      "member": "BGR",
+      "name": "Bulgaria",
+      "date": "1996-12-01",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_bulgaria_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#bgr",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/BGR/5",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FBGR5.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "working-party-report",
+          "title": "Corr.1",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FBGR5C1.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/BGR/5/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/bgr.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/BGR/5/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FBGR5A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/ACC/BGR/7",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FBGR7.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/ACC/BGR/6",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FBGR6.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "2dcf5338d804b6ccc1605d22df28ae4a1c15ab7531bd5146a01fac814833bd05",
+      "heading": "WTO | Accessions: Bulgaria"
+    },
+    {
+      "member": "KHM",
+      "name": "Cambodia",
+      "date": "2004-10-13",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_cambodge_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#cam",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/KHM/21",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FKHM21.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/KHM/21/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/khm.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/KHM/21/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FKHM21A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/MIN(03)/18",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMin03%2F18.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/MIN(03)/18",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMin03%2F18.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "03422da59b8742f01d88504230c426f2a22214b650e46915c1fb0663026628f8",
+      "heading": "WTO | Accessions: Cambodia"
+    },
+    {
+      "member": "CPV",
+      "name": "Cabo Verde",
+      "date": "2008-07-23",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_capvert_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#cpv",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/CPV/30",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FCPV30.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/CPV/30/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/cpv.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/CPV/30/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FCPV30A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/715",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F715.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/715",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F715.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "23da39ee418f543da2b100bb50e910d67fdc6755176fa7620361be89d2dcc14b",
+      "heading": "WTO | Accessions: Cabo Verde"
+    },
+    {
+      "member": "CHN",
+      "name": "China",
+      "date": "2001-12-11",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_chine_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#chn",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/CHN/49",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FCHN49.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "working-party-report",
+          "title": "Corr.1",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FCHN49C1.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "working-party-report",
+          "title": "WT/MIN(01)/3",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2Fmin01%2F3.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/CHN/49/Add.1 WT/MIN(01)/3/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/chn.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/CHN/49/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FCHN49A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/MIN(01)/3/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2Fmin01%2F3A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/432",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F432.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/432",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F432.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "633a46c851a01f540354aad47573554e07a13bcf2b7ac619b0dfe1af228d8531",
+      "heading": "WTO | Accessions: China"
+    },
+    {
+      "member": "COM",
+      "name": "Comoros",
+      "date": "2024-08-21",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_comoros_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#com",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/COM/51; WT/MIN(24)/3",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FCOM51.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/COM/51/Add.1; WT/MIN(24)/3/Add.1",
+          "url": "https://docs.wto.org/dol2fe/Pages/FE_Search/MultiDDFDocuments/302681/q:/WT/ACC/COM51A1-01.pdf;q:/WT/ACC/COM51A1-02.pdf/",
+          "destination_check": "collection"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/COM/51/Add.2; WT/MIN(24)/3/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FCOM51A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/MIN(24)/31; WT/L/1186",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMIN24%2F31.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/MIN(24)/31; WT/L/1186",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMIN24%2F31.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "45991c12733514e03636b113b54751c7a722a0083889ccc4f17f5d50b0d7bbed",
+      "heading": "WTO | Accessions: Comoros"
+    },
+    {
+      "member": "HRV",
+      "name": "Croatia",
+      "date": "2000-11-30",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_croatia_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#hrv",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/HRV/59",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FHRV59.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/HRV/59/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/hrv.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/HRV/59/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FHRV59A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "Corr.1",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FHRV59A2C1.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "Corr.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FHRV59A2C2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/ACC/HRV/61",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FHRV61.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/ACC/HRV/60",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FHRV60.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "3559c86090d273b2e48e5454833fc5763c071a51a862647bbc271439a9e78289",
+      "heading": "WTO | Accessions: Croatia"
+    },
+    {
+      "member": "ECU",
+      "name": "Ecuador",
+      "date": "1996-01-21",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_ecuador_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#ecu",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/L/77",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F77.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "working-party-report",
+          "title": "Corr.1",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F77C1.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/L/77/Add.1 + Corr.1 + Corr.2",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/ecu.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/L/77/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F77A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/ACC/ECU/6",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FECU6.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/ACC/ECU/5",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FECU5.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "3fca47e17df911cf90130787eb2366fe7011457c38cd06bc51f4cddf11465815",
+      "heading": "WTO | Accessions: Ecuador"
+    },
+    {
+      "member": "EST",
+      "name": "Estonia",
+      "date": "1999-11-13",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_estonia_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#est",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/EST/28",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FEST28.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/EST/28/Add.1 (Part 1, 2, 3, 4)",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/est.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/EST/28/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FEST28A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "Corr.1",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FEST28A2C1.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/ACC/EST/30",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FEST30.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/ACC/EST/29",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FEST29.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "5e9d4159ab01ca799bc39fa239b76ef90f1e05e25a5a8a60e80671eb3550ea34",
+      "heading": "WTO | Accessions: Estonia"
+    },
+    {
+      "member": "GEO",
+      "name": "Georgia",
+      "date": "2000-06-14",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_georgia_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#geo",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/GEO/31",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2Fgeo31.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/GEO/31/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/geo.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/GEO/31/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FGEO31A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/ACC/GEO/33",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FGEO33.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/ACC/GEO/32",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FGEO32.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "a8d4e8743c9a52927166bdf94af62ab82c5e89cc0912440e8f3759fb3d7a378b",
+      "heading": "WTO | Accessions: Georgia"
+    },
+    {
+      "member": "JOR",
+      "name": "Jordan",
+      "date": "2000-04-11",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_jordan_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#jor",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/JOR/33",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FJOR33.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "working-party-report",
+          "title": "Corr.1",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FJOR33C1.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/JOR/33/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/jor.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/JOR/33/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FJOR33A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/ACC/JOR/35",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FJOR35.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/ACC/JOR/34",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FJOR34.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "663d4d746ab4a2e83eb36c21329e2695f8f3ec86810c9382d27002d1bfd75155",
+      "heading": "WTO | Accessions: Jordan"
+    },
+    {
+      "member": "KAZ",
+      "name": "Kazakhstan",
+      "date": "2015-11-30",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_kazakhstan_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#kaz",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/KAZ/93",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FKAZ93.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/KAZ/93/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/kaz.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/KAZ/93/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FKAZ93A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/957",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F957.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/957",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F957.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "9ba4291ac1bab51802343732207c099a1c73d5f2b2e108f4c1612808842f8fc8",
+      "heading": "WTO | Accessions: Kazakhstan"
+    },
+    {
+      "member": "KGZ",
+      "name": "Kyrgyz Republic",
+      "date": "1998-12-20",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_kyrgyz_republic_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#kgz",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/KGZ/26",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FKGZ26.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "working-party-report",
+          "title": "Corr.1",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FKGZ26C1.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/KGZ/26/Add.1 + Corr.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/kgz.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/KGZ/26/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FKGZ26A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/ACC/KGZ/29",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FKGZ29.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/ACC/KGZ/28",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FKGZ28.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "c01ccdfcaab9a8270e7e581da94f8ca4e5f0c75aca0cb26038c4bf493f478bae",
+      "heading": "WTO | Accessions: Kyrgyz Republic"
+    },
+    {
+      "member": "LAO",
+      "name": "Lao People's Democratic Republic",
+      "date": "2013-02-02",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_laos_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#lao",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/LAO/45",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FLAO45.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/LAO/45/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/lao.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/LAO/45/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FLAO45A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/865",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F865.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/865",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2Fwt%2Fl%2F865.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "93a6e334e3d1117ed6b4f80ae6152d1cacc3f1e01604248ea49b50abca3b6023",
+      "heading": "WTO | Accessions: Lao People’s Democratic Republic"
+    },
+    {
+      "member": "LVA",
+      "name": "Latvia",
+      "date": "1999-02-10",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_latvia_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#lva",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/LVA/32",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FLVA32.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/LVA/32/Add.1 + Corr.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/lva.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/LVA/32/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FLVA32A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/ACC/LVA/35",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FLVA35.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/ACC/LVA/34",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FLVA34.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "d7a25a76a9fbc396d29d32ebe2d194bb9320a4dd3aaa17909284aa8b35ba0135",
+      "heading": "WTO | Accessions: Latvia"
+    },
+    {
+      "member": "LBR",
+      "name": "Liberia, Republic of",
+      "date": "2016-07-14",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_liberia_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#lbr",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/LBR/23",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FLBR23.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/LBR/23/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/lbr.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/LBR/23/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FLBR23A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/973 WT/MIN(15)/38",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMIN15%2F38.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/973 WT/MIN(15)/38",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMIN15%2F38.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "29425a4c85465a09487b41c3f8410aac54ed6316c11e4c6e728e74f25bb68b6d",
+      "heading": "WTO | Accessions: Liberia"
+    },
+    {
+      "member": "LTU",
+      "name": "Lithuania",
+      "date": "2001-05-31",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_lituanie_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#ltu",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/LTU/52",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FLTU52.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/LTU/52/Add.1 + Corr.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/ltu.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/LTU/52/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FLTU52A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/ACC/LTU/54",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FLTU54.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/ACC/LTU/53",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FLTU53.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "e9ccdcfabd958490299d019f38d8ed90dcbe22cf2534026cff5c260634f30686",
+      "heading": "WTO | Accessions: Lithuania"
+    },
+    {
+      "member": "MDA",
+      "name": "Moldova",
+      "date": "2001-07-26",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_moldova_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#mda",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/MOL/37",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FMOL37.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "working-party-report",
+          "title": "Corr.1",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FMOL37C1.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "working-party-report",
+          "title": "Corr.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FMOL37C2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "working-party-report",
+          "title": "Corr.3",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FMOL37C3.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "working-party-report",
+          "title": "Corr.4",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FMOL37C4.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/MOL/37/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/mda.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/MOL/37/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FMOL37A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/ACC/MOL/40",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FMOL40.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/ACC/MOL/39",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FMOL39.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "0f627687a63e74774b26abdae73cf9ab6d2bdaaa2dd08bd8f004690f3beb3cc9",
+      "heading": "WTO | Accessions: Republic of Moldova"
+    },
+    {
+      "member": "MNG",
+      "name": "Mongolia",
+      "date": "1997-01-29",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_mongolia_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#mng",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/MNG/9",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FMNG9.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "working-party-report",
+          "title": "Corr.1",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FMNG9C1.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/MNG/9/Add.1 + Corr.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/mng.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/MNG/9/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FMNG9A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/ACC/MNG/11",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FMNG11.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/ACC/MNG/10",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FMNG10.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "a41dd3cf39dc1fdb9c99c5bdb9525e9480fb67635869cc2bea065b6a51e0d2e3",
+      "heading": "WTO | Accessions: Mongolia"
+    },
+    {
+      "member": "MNE",
+      "name": "Montenegro",
+      "date": "2012-04-29",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_montenegro_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#cgr",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/CGR/38 WT/MIN(11)/7",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2Fmin11%2F7.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/CGR/38/Add.1 WT/MIN(11)/7/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/mne.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/CGR/38/Add.2 WT/MIN(11)/7/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2Fmin11%2F7A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/841 WT/MIN(11)/28",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F841.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/841 WT/MIN(11)/28",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F841.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "6d65a96ce208a2c2e6f2aaf43f63ffb06b647efb84ed2e78a6119c82b80a5e1e",
+      "heading": "WTO | Accessions: Montenegro"
+    },
+    {
+      "member": "NPL",
+      "name": "Nepal",
+      "date": "2004-04-23",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_nepal_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#npl",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/NPL/16",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FNPL16.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/NPL/16/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/npl.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/NPL/16/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FNPL16A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/MIN(03)/19",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMin03%2F19.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/MIN(03)/19",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMin03%2F19.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "5113d62f5c0d424c1023dee9927650072ac010d1f4a92530cb8a71974b0f9fa2",
+      "heading": "WTO | Accessions: Nepal"
+    },
+    {
+      "member": "MKD",
+      "name": "North Macedonia",
+      "date": "2003-04-04",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_macedoine_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#807",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/807/27",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2Fwt%2Facc%2F807-27.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/807/27/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/807.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/807/27/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2Fwt%2Facc%2F807-27a2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/494",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2Fwt%2Fl%2F494.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/494",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2Fwt%2Fl%2F494.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "cb743ae5de232ac93dc898468108b1d37aa1358281189104853a87cbc7e30031",
+      "heading": "WTO | Accessions: North Macedonia"
+    },
+    {
+      "member": "OMN",
+      "name": "Oman",
+      "date": "2000-11-09",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_oman_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#omn",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/OMN/26",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FOMN26.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/OMN/26/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/omn.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/OMN/26/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FOMN26A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/ACC/OMN/28",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FOMN28.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/ACC/OMN/27",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FOMN27.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "702bc3df743e33d21c726459337415019b59cbec169dab658cc4f14898f7de3a",
+      "heading": "WTO | Accessions: Oman"
+    },
+    {
+      "member": "PAN",
+      "name": "Panama",
+      "date": "1997-09-06",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_panama_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#pan",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/PAN/19",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FPAN19.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "working-party-report",
+          "title": "Corr.1",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FPAN19C1.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/PAN/19/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/pan.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/PAN/19/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FPAN19A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/ACC/PAN/21",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FPAN21.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/ACC/PAN/20",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FPAN20.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "5e81e70618b46e3812182e43e9d3adf399481616b661658cb1c5e3008b539162",
+      "heading": "WTO | Accessions: Panama"
+    },
+    {
+      "member": "RUS",
+      "name": "Russian Federation",
+      "date": "2012-08-22",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_russie_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#rus",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/RUS/70 WT/MIN(11)/2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2Fmin11%2F2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/RUS/70/Add.1 WT/MIN(11)/2/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/rus.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/RUS/70/Add.2 WT/MIN(11)/2/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2Fmin11%2F2A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/839 WT/MIN(11)/24",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F839.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/839 WT/MIN(11)/24",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F839.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "abce8b38f3733ef61d1a6ef45d4174160d4d6f3e0e7054a093eca1e02ade2fad",
+      "heading": "WTO | Accessions: Russian Federation"
+    },
+    {
+      "member": "WSM",
+      "name": "Samoa",
+      "date": "2012-05-10",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_samoa_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#sam",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/SAM/30 WT/MIN(11)/1",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2Fmin11%2F1.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/SAM/30/Add.1 WT/MIN(11)/1/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/wsm.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/SAM/30/Add.2 WT/MIN(11)/1/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2Fmin11%2F1A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/840 WT/MIN(11)/27",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F840.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/840 WT/MIN(11)/27",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F840.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "fc0cc05af56ec678f3b5d9883fa78833f4e529c643e06d4db3ce01a4a407e2fe",
+      "heading": "WTO | Accessions: Samoa"
+    },
+    {
+      "member": "SAU",
+      "name": "Saudi Arabia",
+      "date": "2005-12-11",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_arabie_saoudite_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#sau",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/SAU/61",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FSAU61.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/SAU/61/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/sau.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/SAU/61/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FSAU61A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/627",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F627.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/627",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F627.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "89fc9c8a1c9f1e3f3c9cb2a83d0a523ce39c6a94ba83aef7d1780885611d39b1",
+      "heading": "WTO | Accessions: Saudi Arabia"
+    },
+    {
+      "member": "SYC",
+      "name": "Seychelles",
+      "date": "2015-04-26",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_seychelles_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#syc",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/SYC/64",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FSYC64.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/SYC/64/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/syc.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/SYC/64/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FSYC64A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/944",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F944.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/944",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F944.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "dc5f2601dd898e2aad589e4501e15b510918b1a83009c55c464e4fdd9bc926fa",
+      "heading": "WTO | Accession status: Seychelles"
+    },
+    {
+      "member": "CHT",
+      "name": "Chinese Taipei",
+      "date": "2002-01-01",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_taipei_chinois_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#tpkm",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/TPKM/18",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FTPKM18.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "working-party-report",
+          "title": "WT/MIN(01)/4",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2Fmin01%2F4.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/TPKM/18/Add.1 WT/MIN(01)/4/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/tpkm.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/TPKM/18/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FTPKM18A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/MIN(01)/4/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2Fmin01%2F4A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/433",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F433.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/433",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F433.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "660ef92a652804afad1d8aa5821c4fe111ded6af7b7d2172fb44f8f25c540285",
+      "heading": "WTO | Accessions: Chinese Taipei"
+    },
+    {
+      "member": "TJK",
+      "name": "Tajikistan",
+      "date": "2013-03-02",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_tajikistan_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#tjk",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/TJK/30",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FTJK30.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/TJK/30/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/tjk.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/TJK/30/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FTJK30A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/872",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F872.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/872",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2Fwt%2Fl%2F872.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "0a28c78323df28583165b0c0fe0093ae8961d637f4e02512beb75b22d16fb099",
+      "heading": "WTO | Accessions: Tajikistan"
+    },
+    {
+      "member": "TLS",
+      "name": "Timor-Leste",
+      "date": "2024-08-30",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_timor_leste_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#tls",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/TLS/34; WT/MIN(24)/4",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FTLS34.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/TLS/34/Add.1; WT/MIN(24)/4/Add.1",
+          "url": "https://docs.wto.org/dol2fe/Pages/FE_Search/MultiDDFDocuments/302686/q:/WT/ACC/TLS34A1-01.pdf;q:/WT/ACC/TLS34A1-02.pdf/",
+          "destination_check": "collection"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/TLS/34/Add.2; WT/MIN(24)/4/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FTLS34A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/MIN(24)/32, WT/L/1187",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMIN24%2F32.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/MIN(24)/32, WT/L/1187",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMIN24%2F32.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "31787fc996546b62e140810b9ff3140fd2e031ea57f99efe1f49df441497c011",
+      "heading": "WTO | Accessions: Timor-Leste"
+    },
+    {
+      "member": "TON",
+      "name": "Tonga",
+      "date": "2007-07-27",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_tonga_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#ton",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/TON/17",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMIN05%2F4.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "working-party-report",
+          "title": "WT/MIN(05)/4",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMIN05%2F4.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/TON/17/Add.1 WT/MIN(05)/4/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/ton.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/TON/17/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMIN05%2F4A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/MIN(05)/4/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMIN05%2F4A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/644",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F644.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/644",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F644.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "f6941478cff5478ffbdd91a72a0cf7b9ccd695d7d9fc8cf60b0b887e582f80d8",
+      "heading": "WTO | Accessions: Tonga"
+    },
+    {
+      "member": "UKR",
+      "name": "Ukraine",
+      "date": "2008-05-16",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_ukraine_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#ukr",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/UKR/152",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FUKR152.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/UKR/152/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/ukr.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/UKR/152/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FUKR152A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/718",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F718.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/718",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F718.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "267e2ca87f8f7e82655d66c0bb2e55afe8850068e243957461b3c474112cec71",
+      "heading": "WTO | Accessions: Ukraine"
+    },
+    {
+      "member": "VUT",
+      "name": "Vanuatu",
+      "date": "2012-08-24",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_vanuatu_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#vut",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/VUT/17",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FVUT17.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/VUT/17/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/vut.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/VUT/17/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FVUT17A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/823",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F823.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/823",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F823.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "42962a49bf1e6be89cb6058a14cbfee8d775256a6b5f0d32c797519f979d4c8a",
+      "heading": "WTO | Accessions: Vanuatu"
+    },
+    {
+      "member": "VNM",
+      "name": "Viet Nam",
+      "date": "2007-01-11",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_vietnam_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#vnm",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/VNM/48",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FVNM48.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/VNM/48/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/vnm.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/VNM/48/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FVNM48A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/L/662",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F662.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/L/662",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FL%2F662.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "13a2881a6169f13a08539f60da6524c936ce2755a141fc9b15dff2da1f03928f",
+      "heading": "WTO | Accessions: Viet Nam"
+    },
+    {
+      "member": "YEM",
+      "name": "Yemen",
+      "date": "2014-06-26",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/a1_yemen_e.htm",
+      "index_url": "https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm#yem",
+      "links": [
+        {
+          "kind": "working-party-report",
+          "title": "WT/ACC/YEM/42",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FYEM42.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "goods-schedule",
+          "title": "WT/ACC/YEM/42/Add.1",
+          "url": "https://www.wto.org/english/tratop_e/schedules_e/yem.zip",
+          "destination_check": "file"
+        },
+        {
+          "kind": "services-schedule",
+          "title": "WT/ACC/YEM/42/Add.2",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FACC%2FYEM42A2.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "protocol",
+          "title": "WT/MIN(13)/24 WT/L/905",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMIN13%2F24.pdf&Open=True",
+          "destination_check": "file"
+        },
+        {
+          "kind": "decision",
+          "title": "WT/MIN(13)/24 WT/L/905",
+          "url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc2.aspx?filename=q%3A%2FWT%2FMIN13%2F24.pdf&Open=True",
+          "destination_check": "file"
+        }
+      ],
+      "sha256": "ff7dee8ce7695f5565f2c1ca25763d69f75cd0c5910edf52a388780695d4e67b",
+      "heading": "WTO | Accessions: Yemen"
+    }
+  ]
+}

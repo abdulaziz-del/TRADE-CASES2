@@ -81,6 +81,12 @@ const ITAD = (() => {
       text:t("النص","Text"),
       annex:t("الملاحق","Annexes"),
       catalog:t("صفحة الوثائق","Documents page"),
+      "official document index":t("صفحة ملف الانضمام","Accession package page"),
+      "working-party-report":t("تقرير فريق العمل","Working party report"),
+      "goods-schedule":t("جدول السلع","Goods schedule"),
+      "services-schedule":t("جدول الخدمات","Services schedule"),
+      protocol:t("بروتوكول الانضمام","Accession protocol"),
+      decision:t("قرار الانضمام","Accession decision"),
     };
     const code = item.label || item.language;
     const languageLabel = /^[a-z]{2,3}$/i.test(code || "") ? languageNames.of(code) : code;
@@ -282,6 +288,8 @@ const ITAD = (() => {
     field(dialog,t("نطاق الفهرسة","Index coverage"),record.text_coverage);
     if (record.document_catalog) field(dialog,t("صفحة وثائق الاتفاقية","Agreement documents page"),
       official(record.document_catalog,t("صفحة الوثائق","Documents page")));
+    if (record.accession_inventory) field(dialog,t("فهرس الانضمامات المكتملة","Completed accessions index"),
+      official(record.accession_inventory,t("الفهرس الرسمي","Official index")));
     for (const item of record.document_links || []) {
       const label = agreementLinkLabel(item);
       field(dialog,label,official(item.url,item.title || label));
@@ -373,7 +381,7 @@ const ITAD = (() => {
         name.append(official(record.source_catalog,t("صفحة WTO العامة","WTO overview")));
       }
       const documents = new Map([...record.documents,...(record.document_links || [])]
-        .filter(item=>item.url?.startsWith("https://")).map(item=>[item.url,item]));
+        .filter(item=>item.url?.startsWith("https://")).map(item=>[record.accession_inventory ? item.kind+" "+item.url : item.url,item]));
       for (const item of documents.values()) {
         links.append(official(item.url,agreementLinkLabel(item,languageNames)));
       }

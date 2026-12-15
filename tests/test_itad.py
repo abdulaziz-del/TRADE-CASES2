@@ -92,7 +92,7 @@ class ITADTest(unittest.TestCase):
         records = [r for r in self.records.values() if r["id"].startswith("RTA-")]
         by_title = {r["title"]: r for r in records}
         self.assertEqual(len(by_title), 417)
-        self.assertEqual(sum(bool(r["signatories"]) for r in records), 391)
+        self.assertEqual(sum(bool(r["signatories"]) for r in records), 417)
         self.assertEqual(sum("card_index" in r["source_evidence"] for r in records), 96)
         efta_gcc = by_title["EFTA - GCC"]
         self.assertEqual(efta_gcc["source_id"], "462")
@@ -100,7 +100,12 @@ class ITADTest(unittest.TestCase):
         cptpp = by_title["CPTPP - Accession of the United Kingdom"]
         self.assertIn("accession", cptpp["types"])
         self.assertEqual(cptpp["source_dates"]["signature"], "16-Jul-2023")
-        self.assertEqual(cptpp["signatories"], [])
+        self.assertEqual({item["id"] for item in cptpp["signatories"]},
+                         {"AUS", "BRN", "CAN", "CHL", "GBR", "JPN", "MEX", "MYS", "NZL", "PER", "SGP", "VNM"})
+        for record in records:
+            if "accession" in record["types"]:
+                self.assertGreater(len(record["signatories"]), 1)
+                self.assertEqual(record["provenance"]["signatories"], record["source"])
         gcc = by_title["Gulf Cooperation Council (GCC)"]
         self.assertEqual(CARD.fullmatch(gcc["source_evidence"]["card_index"]["candidate_url"])[1], "17")
         self.assertIn("SAU", {p["id"] for p in gcc["signatories"]})
@@ -182,7 +187,7 @@ class ITADTest(unittest.TestCase):
 
     def test_supplied_export_preserves_signatories_and_reported_status(self):
         matches = [r for r in self.records.values() if r["id"].startswith("RTA-") and r["signatories"]]
-        self.assertEqual(len(matches),391)
+        self.assertEqual(len(matches),417)
         self.assertEqual(sum(r["legal_status"]=="partially-in-force" for r in matches),7)
         gcc = next(r for r in matches if r["title"]=="Gulf Cooperation Council (GCC)")
         self.assertEqual(next(p["source_name"] for p in gcc["signatories"] if p["id"]=="SAU"),

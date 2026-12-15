@@ -40,6 +40,10 @@ for(const file of ["pages.js","itad.js"])vm.runInContext(fs.readFileSync(path.jo
   const regionalIds=results({source:"https://rtais.wto.org/"});
   assert.equal(regionalIds.length,417);
   assert.equal(results({source:"https://rtais.wto.org/",types:["accession"]}).length,26);
+  const cptpp = snapshot.records.find(r=>r.title==="CPTPP - Accession of the United Kingdom");
+  assert.ok(results({parties:["JPN","GBR"],types:["accession"]}).includes(cptpp.id));
+  assert.ok(!results({parties:["USA"],types:["accession"]}).includes(cptpp.id));
+  assert.ok(results({parties:["IIA-countries-194"],types:["accession"]}).some(id=>snapshot.records.find(r=>r.id===id).title==="COMESA - Accession of Tunisia"));
   const eftaGcc = snapshot.records.find(r=>r.id==="RTA-ff4e7c9e2eeec2b6");
   assert.ok(regionalIds.includes(eftaGcc.id));
   assert.equal(eftaGcc.source,"https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=462");

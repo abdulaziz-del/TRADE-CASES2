@@ -254,7 +254,7 @@ const ITAD = (() => {
     const verificationNote = record.source_evidence?.card_screenshot ? t(
       "طوبق اسم الاتفاقية وتاريخا التوقيع والنفاذ مع صورة بطاقة WTO. رابطا البطاقة وصفحة EFTA وردا من المستخدم، ولم يُختبرا مباشرةً.",
       record.verification_note) : regional(record) ? t(
-      "البيانات من قائمة منظمة التجارة العالمية المحفوظة. أسماء الموقّعين من ملف التصدير عند توفرها. تُعرض روابط البطاقات والنصوص عند التحقق منها.",
+      "البيانات من قائمة منظمة التجارة العالمية المحفوظة. أسماء الموقّعين من بطاقات الانضمام الرسمية أو ملف التصدير عند توفرها. تُعرض روابط البطاقات والنصوص عند التحقق منها.",
       record.verification_note) : record.verification_note;
     field(dialog,t("التحقق","Verification"),record.verification+" · "+record.verified_on+" · "+verificationNote);
     if (unctad(record)) field(dialog,t("العنوان المختصر كما ورد في المصدر","Reported short title"),record.short_title);
@@ -266,7 +266,10 @@ const ITAD = (() => {
       if (regional(record)) {
         const coverageLabels = {Goods:t("السلع","Goods"),Services:t("الخدمات","Services"),
           "Goods & Services":t("السلع والخدمات","Goods & Services")};
-        field(dialog,t("الموقّعون المدرجون","Listed signatories"),record.signatories.map(p=>memberName(p.id)).join("؛ ") || noData());
+        const signatoriesLabel = record.types.includes("accession")
+          ? t("الموقّعون الأصليون حسب بطاقة WTO","Original signatories on the WTO card")
+          : t("الموقّعون المدرجون","Listed signatories");
+        field(dialog,signatoriesLabel,record.signatories.map(p=>memberName(p.id)).join("؛ ") || noData());
         field(dialog,t("النطاق","Coverage"),coverageLabels[record.coverage] || record.coverage);
         field(dialog,t("نوع الاتفاقية","Agreement type"),record.types.map(key=>t(...typeNames[key])).join("، "));
       }

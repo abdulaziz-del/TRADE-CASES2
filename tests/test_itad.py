@@ -88,6 +88,18 @@ class ITADTest(unittest.TestCase):
             for document in record["documents"]:
                 self.assertRegex(document["sha256"],r"^[a-f0-9]{64}$")
 
+    def test_completed_wto_accession_packages(self):
+        rows = [r for r in self.records.values() if r.get("accession_inventory")]
+        self.assertEqual(len(rows), 38)
+        self.assertEqual(len({r["parties"][0]["id"] for r in rows}), 38)
+        self.assertEqual(self.records["WTO-TLS-ACCESSION"]["entry_into_force"], "2024-08-30")
+        self.assertEqual(self.records["WTO-COM-ACCESSION"]["entry_into_force"], "2024-08-21")
+        for row in rows:
+            self.assertEqual({link["kind"] for link in row["document_links"]},
+                             {"working-party-report", "goods-schedule", "services-schedule", "protocol", "decision"})
+            self.assertTrue(all(link["url"].startswith(("https://docs.wto.org/", "https://www.wto.org/"))
+                                for link in row["document_links"]))
+
     def test_rta_cards_keep_accessions_and_export_evidence(self):
         records = [r for r in self.records.values() if r["id"].startswith("RTA-")]
         by_title = {r["title"]: r for r in records}

@@ -220,7 +220,8 @@ class ITADTest(unittest.TestCase):
             result=client.get("/api/itad")
             self.assertEqual(result.status_code,200)
             self.assertTrue(any(x["reviewed_dispute_links"] for x in result.json["records"]))
-            self.assertIn(b"International Trade Agreements",client.get("/").data)
+            self.assertIn(b"Trade Intelligence",client.get("/").data)
+            self.assertIn(b'id="sec-itad"',client.get("/").data)
             self.assertEqual(client.post("/api/ai/legal-research",json={"mode":[]}).status_code,400)
             self.assertEqual(client.post("/api/ai/legal-research",json={"question":"Test","mode":"comparison",
                                                                      "agreements":["GATS","GATS"]}).status_code,400)

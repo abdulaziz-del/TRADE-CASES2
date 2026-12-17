@@ -1,0 +1,4 @@
+# Preserve bytes of official WTO CSV exports, including original line endings.
+data/services-itip/*.csv -text -diff
+# Large deterministic generated dataset; do not render huge one-line textual diffs.
+docs/services-itip.json -diff

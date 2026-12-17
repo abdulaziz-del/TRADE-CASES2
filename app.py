@@ -388,8 +388,8 @@ INDEX_HTML = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>International Trade Agreements &amp; Disputes Platform | منصة الاتفاقيات وقضايا التجارة الدولية</title>
-<meta name="description" content="International Trade Agreements &amp; Disputes Platform (ITAD): official treaty texts, WTO trade disputes and Saudi Watch.">
+<title>Trade Intelligence — International Trade Legal Intelligence Platform | منصة الذكاء القانوني للتجارة الدولية</title>
+<meta name="description" content="Trade Intelligence: Trade Agreements | Disputes | Services Commitments | Negotiation Intelligence. Saudi Watch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -725,6 +725,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 .itad-table td.itad-date{white-space:pre-line;text-align:center;font-variant-numeric:tabular-nums}
 
 </style>
+<link rel="stylesheet" href="./services.css?v=__SERVICES_VERSION__">
 </head>
 <body>
 <div class="app">
@@ -733,15 +734,16 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 <header>
   <div class="hdr">
     <a class="logo" href="#" onclick="showSec('dashboard')">
-      <div class="logo-em">ITAD</div>
+      <div class="logo-em">TI</div>
       <div class="logo-tx">
-        <span class="logo-main">منصة الاتفاقيات وقضايا التجارة الدولية</span>
-        <span class="logo-sub">International Trade Agreements &amp; Disputes Platform</span>
+        <span class="logo-main">منصة الذكاء القانوني للتجارة الدولية</span>
+        <span class="logo-sub">Trade Intelligence · الاتفاقيات | المنازعات | الخدمات | المفاوضات</span>
       </div>
     </a>
     <nav class="main-nav">
       <button class="nb" id="nb-dashboard" onclick="showSec('dashboard')">📊 لوحة التحكم</button>
       <button class="nb" id="nb-itad" onclick="showSec('itad')">الاتفاقيات الدولية</button>
+      <button class="nb" id="nb-services" onclick="TradeServices.open()">الخدمات ودعم المفاوضات</button>
       <button class="nb act" id="nb-search" onclick="showSec('search')">قضايا منظمة التجارة العالمية</button>
       <button class="nb sa" id="nb-saudi" onclick="showSec('saudi')">🇸🇦 Saudi Watch</button>
       <button class="nb" id="nb-country" onclick="showSec('country')">🌍 ملفات الدول</button>
@@ -761,6 +763,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 ═══════════════════════════════════════════════════════════ -->
 <div class="sec" id="sec-dashboard">
   <div id="itad-dashboard"></div>
+  <div class="card" id="services-dashboard"></div>
   <div class="sec-head">
     <div class="sec-title">📊 لوحة التحكم التحليلية</div>
     <div class="sec-sub">قاعدة بيانات تسوية المنازعات الرسمية لمنظمة التجارة العالمية</div>
@@ -1050,6 +1053,8 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
   <div id="itad-explorer"></div>
 </div>
 
+<div class="sec" id="sec-services"><div id="trade-services" aria-live="polite"></div></div>
+
 <div class="sec" id="sec-saudi">
   <div class="saudi-hero">
     <div class="saudi-flag"><div class="sf sfG"></div><div class="sf sfAu"></div><div class="sf sfG"></div></div>
@@ -1060,6 +1065,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
   <div class="card" id="itad-saudi">
     <button type="button" class="btn btn-ghost" onclick="openItad('saudi')">اتفاقيات السعودية والخليج</button>
   </div>
+  <div class="card" id="services-saudi"></div>
   <div id="saudi-intelligence" aria-live="polite"></div>
 
 </div>
@@ -1086,6 +1092,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
   <!-- Country profile (hidden until selected) -->
   <div id="country-profile" style="display:none">
     <div class="country-hdr" id="cp-header"></div>
+    <div id="services-country" class="ts-toolbar"></div>
     <div class="country-stats-grid" id="cp-stats"></div>
     <div class="grid-2" style="margin-bottom:1rem">
       <div class="card"><div class="card-title" style="margin-bottom:1rem">⚔️ الدول التي رفعت ضدها قضايا</div><div class="chart-bar" id="cp-vs"></div></div>
@@ -1278,6 +1285,7 @@ tbody td.year-col{font-family:var(--font-mo);color:var(--t2);text-align:center;w
 
 <script src="./saudi-watch.js"></script>
 <script src="./itad.js"></script>
+<script src="./services.js?v=__SERVICES_VERSION__"></script>
 <script>
 // ══════════════════════════════════════════════════════════
 // STATE
@@ -1296,6 +1304,7 @@ function showSec(n){
   document.getElementById('nb-'+n).classList.add('act');
   if(n==='dashboard'){loadDashboard();ITAD.dashboard(fetch,openItad);}
   if(n==='itad')ITAD.load(fetch,openModal);
+  if(n==='services')TradeServices.load(fetch,openModal);
   if(n==='saudi')loadSaudi();
   if(n==='src')loadSources();
   if(n==='country')buildCountryList();
@@ -1878,6 +1887,7 @@ function filterCountryList(){
 }
 
 async function loadCountry(id){
+  TradeServices.country(id);
   const name=allCountries.find(item=>item.id===id)?.english_name||id;
   document.getElementById('country-profile').style.display='block';
   document.getElementById('cp-header').innerHTML=`<div class="spin"></div><div style="font-size:14px;color:var(--t1);margin-right:10px">جارٍ تحميل ملف ${name}...</div>`;
@@ -2024,19 +2034,31 @@ document.addEventListener('DOMContentLoaded',async()=>{
   showSec('search');
 });
 </script>
-<footer class="itad-footer">منصة الاتفاقيات وقضايا التجارة الدولية · International Trade Agreements &amp; Disputes Platform</footer>
+<footer class="itad-footer">منصة الذكاء القانوني للتجارة الدولية · Trade Intelligence — International Trade Legal Intelligence Platform</footer>
 </body>
 </html>
 """
 
 @app.route("/")
 def index():
-    return Response(INDEX_HTML, mimetype="text/html")
+    from services import version
+    return Response(INDEX_HTML.replace("__SERVICES_VERSION__", version()), mimetype="text/html")
+
+@app.route("/services.js")
+@app.route("/services.css")
+@app.route("/services-data.json")
+@app.route("/services-itip.json")
+def services_assets():
+    from services import assets
+    name = request.path.lstrip("/")
+    mime = {"services.js": "application/javascript", "services.css": "text/css", "services-data.json": "application/json", "services-itip.json": "application/json"}[name]
+    return Response(assets()[name], mimetype=mime)
+
 
 @app.errorhandler(404)
 def not_found(e):
     if request.path.startswith("/api/"): return jsonify({"error":"Not found"}), 404
-    return Response(INDEX_HTML, mimetype="text/html")
+    return index()
 
 @app.errorhandler(500)
 def server_error(e):

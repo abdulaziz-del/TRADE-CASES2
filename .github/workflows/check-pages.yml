@@ -25,3 +25,5 @@ jobs:
       - run: node tests/pages-party-search.cjs "$RUNNER_TEMP/trade-pages"
       - run: node tests/saudi-watch-pages.cjs "$RUNNER_TEMP/trade-pages"
       - run: node tests/itad-pages.cjs "$RUNNER_TEMP/trade-pages"
+      - run: node tests/services-core.cjs "$RUNNER_TEMP/trade-pages"
+      - run: node tests/services-itip.cjs "$RUNNER_TEMP/trade-pages"

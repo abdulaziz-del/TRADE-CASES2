@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "coverage_note": "Initial verified extract; not a consolidated schedule. Absence of an entry means not yet verified, not 'unbound' or 'not scheduled'.",
+  "documents": [
+    {
+      "id": "SAU-GATS-SC-141",
+      "member_id": "SAU",
+      "symbol": "GATS/SC/141",
+      "title": "Kingdom of Saudi Arabia – Schedule of Specific Commitments",
+      "status": "final",
+      "verification": "catalog_only",
+      "source_url": "https://www.wto.org/english/tratop_e/serv_e/serv_commitments_e.htm",
+      "link_type": "official_directory",
+      "document_date": null,
+      "note_ar": "الجدول الأساسي؛ لم يتم التحقق من نصه الكامل بعد. لا يجوز استنتاج الالتزامات من المسودة."
+    },
+    {
+      "id": "SAU-ACC-61-A2",
+      "member_id": "SAU",
+      "symbol": "WT/ACC/SAU/61/Add.2",
+      "title": "Saudi Arabia accession – Schedule of Specific Commitments in Services and List of Article II MFN Exemptions",
+      "status": "final",
+      "verification": "catalog_only",
+      "source_url": "https://www.wto.org/english/thewto_e/gcounc_e/meeting_nov05_e.htm",
+      "link_type": "official_directory",
+      "document_date": "2005-11-01",
+      "note_ar": "وثيقة الانضمام النهائية المدرجة في جدول أعمال المجلس العام؛ تعذر استخراج النص الكامل في بيئة التطوير. رابط الفهرس يتضمن رابط الوثيقة الأصلية."
+    },
+    {
+      "id": "SAU-GATS-SC-141-S1",
+      "member_id": "SAU",
+      "symbol": "GATS/SC/141/Suppl.1",
+      "title": "Kingdom of Saudi Arabia – Schedule of Specific Commitments – Supplement 1",
+      "status": "final",
+      "verification": "verified_extract",
+      "source_url": "https://docs.wto.org/dol2fe/Pages/SS/directdoc.aspx?Open=True&filename=q%3A%2FSCHD%2FGATS-SC%2FSC141S1.pdf",
+      "link_type": "official_document",
+      "document_date": "2024-12-14",
+      "verified_on": "2026-12-17",
+      "note_ar": "ملحق التنظيم المحلي للخدمات؛ ليس بديلاً عن الجدول الأساسي ولا يحدد قيود النفاذ إلى الأسواق أو المعاملة الوطنية."
+    }
+  ],
+  "records": [
+    {
+      "id": "SAU-S1-DR-NONFIN",
+      "document_id": "SAU-GATS-SC-141-S1",
+      "member_id": "SAU",
+      "sector": "ALL_EXCEPT_7",
+      "subsector": "All sectors included in this schedule, except financial services",
+      "cpc": null,
+      "mode": null,
+      "obligation": "additional",
+      "classification": "qualified",
+      "scope": "scheduled_sectors_except_financial",
+      "original_text": "The Kingdom of Saudi Arabia undertakes as additional commitments the attached \"Disciplines on Services Domestic Regulation\" for all sectors included in this schedule, except financial services.",
+      "summary_ar": "التزامات إضافية بشأن ضوابط التنظيم المحلي للخدمات للقطاعات المدرجة في الجدول باستثناء الخدمات المالية.",
+      "page": 2,
+      "verification": "verified_extract"
+    },
+    {
+      "id": "SAU-S1-DR-FIN",
+      "document_id": "SAU-GATS-SC-141-S1",
+      "member_id": "SAU",
+      "sector": "7",
+      "subsector": "Financial services sectors included in this schedule",
+      "cpc": null,
+      "mode": null,
+      "obligation": "additional",
+      "classification": "qualified",
+      "scope": "scheduled_financial_sectors",
+      "original_text": "The Kingdom of Saudi Arabia undertakes as additional commitments the attached \"Alternative Disciplines on Services Domestic Regulation for Financial Services\" for financial services sectors included in this schedule.",
+      "summary_ar": "التزامات إضافية بشأن الضوابط البديلة للتنظيم المحلي للخدمات المالية المدرجة في الجدول.",
+      "page": 2,
+      "verification": "verified_extract"
+    }
+  ]
+}

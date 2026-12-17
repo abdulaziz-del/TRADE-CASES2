@@ -102,6 +102,8 @@ def build(output):
         html = html.replace('src="./pages.js"', f'src="./pages.js?v={version}"', 1)
         html = html.replace('src="./saudi-watch.js"', f'src="./saudi-watch.js?v={version}"', 1)
         html = html.replace('src="./itad.js"', f'src="./itad.js?v={version}"', 1)
+        from services import write_assets
+        write_assets(output)
         (output / "index.html").write_text(html, encoding="utf-8")
         (output / ".nojekyll").touch()
         print(f"Built GitHub Pages site with {len(cases)} official WTO disputes")

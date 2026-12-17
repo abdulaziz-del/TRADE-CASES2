@@ -1,0 +1,24 @@
+.ts-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:12px 0}
+.ts-toolbar .btn[aria-pressed="true"]{border-color:var(--ag);color:var(--ag)}
+.ts-card{margin-bottom:14px;min-width:0}
+.ts-card h3{margin-bottom:10px}
+.ts-field{display:flex;flex-direction:column;gap:5px;flex:1 1 210px;min-width:0;font-size:13px}
+.ts-field select{width:100%;max-width:100%}
+.ts-note{color:var(--t1);font-size:13px;line-height:1.7;margin:8px 0;overflow-wrap:anywhere}
+.ts-evidence,.ts-source{margin:12px 0;padding:12px;border:1px solid var(--b1);border-radius:9px;overflow-wrap:anywhere}
+.ts-evidence blockquote{font-size:13px;line-height:1.7;margin:10px 0;padding:8px;border-inline-start:3px solid var(--ag);white-space:pre-wrap}
+.ts-card a{color:var(--ae);text-decoration:underline}
+.ts-evidence summary{cursor:pointer;color:var(--ae)}
+.ts-card .btn{max-width:100%;white-space:normal}
+.ts-related .btn{display:block;margin:6px 0;text-align:start}
+.ts-original{margin:8px 0;padding:8px 10px;border-inline-start:2px solid var(--b1);background:var(--bg3);border-radius:6px}
+.ts-original p{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0;line-height:1.55}
+.ts-chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.ts-chip{border:1px solid var(--b1);padding:4px 8px;border-radius:6px;font-size:11px;overflow-wrap:anywhere}
+.ts-evidence{min-width:0;overflow-wrap:anywhere}
+.ts-evidence summary{cursor:pointer}
+.ts-matrix{width:100%;table-layout:fixed}
+.ts-matrix th:first-child{width:54%}
+.ts-matrix td{overflow-wrap:anywhere}
+.ts-matrix td:not(:first-child),.ts-matrix th:not(:first-child){text-align:center;white-space:normal}
+.ts-card bdi{unicode-bidi:isolate}

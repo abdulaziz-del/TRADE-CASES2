@@ -1,1 +1,80 @@
-[]
+[
+  {
+    "id": "c08506d57516726e",
+    "ds_number": "DS27",
+    "date": "2026-12-21",
+    "observed_on": "2026-12-21",
+    "kind": "source-update",
+    "code": "verified-record-change",
+    "fields": [
+      "parties"
+    ],
+    "source": "case",
+    "text": "تغيرت البيانات المصدرية؛ تاريخ الرصد لا يمثل موعد إجراء رسمي."
+  },
+  {
+    "id": "78e12860d735f3e5",
+    "ds_number": "DS265",
+    "date": "2026-12-21",
+    "observed_on": "2026-12-21",
+    "kind": "source-update",
+    "code": "verified-record-change",
+    "fields": [
+      "parties"
+    ],
+    "source": "case",
+    "text": "تغيرت البيانات المصدرية؛ تاريخ الرصد لا يمثل موعد إجراء رسمي."
+  },
+  {
+    "id": "4a030fa1b94792c9",
+    "ds_number": "DS266",
+    "date": "2026-12-21",
+    "observed_on": "2026-12-21",
+    "kind": "source-update",
+    "code": "verified-record-change",
+    "fields": [
+      "parties"
+    ],
+    "source": "case",
+    "text": "تغيرت البيانات المصدرية؛ تاريخ الرصد لا يمثل موعد إجراء رسمي."
+  },
+  {
+    "id": "c67e9c9a03e0e9fd",
+    "ds_number": "DS283",
+    "date": "2026-12-21",
+    "observed_on": "2026-12-21",
+    "kind": "source-update",
+    "code": "verified-record-change",
+    "fields": [
+      "parties"
+    ],
+    "source": "case",
+    "text": "تغيرت البيانات المصدرية؛ تاريخ الرصد لا يمثل موعد إجراء رسمي."
+  },
+  {
+    "id": "05f3ec68001d735e",
+    "ds_number": "DS639",
+    "date": "2026-12-21",
+    "observed_on": "2026-12-21",
+    "kind": "source-update",
+    "code": "verified-record-change",
+    "fields": [
+      "parties"
+    ],
+    "source": "case",
+    "text": "تغيرت البيانات المصدرية؛ تاريخ الرصد لا يمثل موعد إجراء رسمي."
+  },
+  {
+    "id": "3da496e26c4cc154",
+    "ds_number": "DS646",
+    "date": "2026-12-21",
+    "observed_on": "2026-12-21",
+    "kind": "source-update",
+    "code": "verified-record-change",
+    "fields": [
+      "parties"
+    ],
+    "source": "case",
+    "text": "تغيرت البيانات المصدرية؛ تاريخ الرصد لا يمثل موعد إجراء رسمي."
+  }
+]
